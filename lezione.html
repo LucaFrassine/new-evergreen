@@ -8,7 +8,7 @@
 <meta name="description" content="Video-guida gratuita di Luca Frassine: cos'è davvero il commerciale da remoto, quanto vale una vendita con i conti fatti bene e come affiancarlo al lavoro che hai già.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!--
   Seconda versione dell'opt-in Evergreen (stile «lezione gratuita»): non sostituisce index.html.
   Stesso modulo, stesso webhook GoHighLevel, stessa thank you page; nel payload funnel = "evergreen-lezione"
@@ -26,9 +26,9 @@
   --carta: #F5F2EC;
   --carta-2: #FBFAF7;
   --testo: #1B1F2A;
-  --muto: #626A79;
+  --muto: #4F5665;
   --linea: rgba(255,255,255,.09);
-  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --serif: 'Manrope', system-ui, sans-serif;
   --corpo: 'Manrope', system-ui, sans-serif;
   --grana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
@@ -285,6 +285,95 @@ footer p { max-width: 820px; margin: 0 auto 8px; line-height: 1.55; }
   * { transition: none !important; animation: none !important; }
   .rivela { opacity: 1; transform: none; }
 }
+
+/* ═══ Leggibilità e spazi (sovrascrive i valori sopra) ═══
+   Un solo carattere, Manrope: titoli in grassetto, parole chiave solo colorate (niente corsivo),
+   testi più scuri e spazi più stretti, soprattutto su telefono. */
+.hero h1, .scoprirai h2, .titolo-sezione, .loro h2, .optin-titolo, .prova b, .firma b, .marchio, .video-box p strong, .avatar { font-weight: 800; letter-spacing: -.02em; }
+em, .prova b i, .marchio span { font-style: normal; }
+.marchio { font-size: 17px; }
+.hero { padding: 36px 0 96px; }
+.hero h1 { font-size: clamp(28px, 3.5vw, 42px); line-height: 1.16; margin: 16px auto 30px; max-width: 900px; }
+.hero-griglia { gap: 32px; }
+.scoprirai { padding: 24px 24px 22px; }
+.scoprirai h2 { font-size: 21px; line-height: 1.25; margin-bottom: 16px; }
+.scoprirai ul { gap: 12px; margin-bottom: 20px; }
+.scoprirai li { font-size: 16px; color: #DCE1EA; padding-left: 42px; }
+.scoprirai li::before { width: 30px; height: 30px; }
+.sotto-video { margin-top: 12px; color: #B3BCCC; }
+.cta { font-size: 17px; padding: 18px 22px; }
+.prove { margin-top: -60px; }
+.prove-card { padding: 20px 8px; }
+.prova b { font-size: 30px; }
+.prova span { font-size: 13px; color: #4F5665; }
+.storia { padding: 56px 0 64px; }
+.storia-griglia { gap: 44px; }
+.titolo-sezione { font-size: clamp(26px, 3vw, 34px); line-height: 1.18; margin-bottom: 18px; }
+.storia-testo p { font-size: 17px; color: #2B303C; margin-bottom: 14px; }
+.storia-testo .citazione { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 20px 0; }
+.storia-testo .cta { margin-top: 24px; }
+.firma { margin-top: 22px; padding-top: 18px; }
+.firma b { font-size: 17px; }
+.persone { gap: 14px; }
+.persona { padding: 18px 20px; }
+.persona p { font-size: 16px; color: #353B48; }
+.avatar { font-size: 18px; }
+.loro { padding: 64px 0 56px; }
+.loro h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; }
+.loro .sotto { margin: 12px auto 30px; color: #C1C9D7; }
+.video-griglia { gap: 20px; }
+.video-box p strong { font-size: 16px; }
+.avvertenza { margin: 20px 0 26px; }
+.optin-titolo { font-size: 26px; line-height: 1.2; }
+
+@media (max-width: 900px) {
+  .hero { padding: 26px 0 86px; }
+  .hero h1 { margin-bottom: 22px; }
+  .hero-griglia { gap: 18px; }
+  .storia { padding: 44px 0 52px; }
+  .storia-griglia { gap: 28px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16.5px; }
+  .wrap { padding: 0 16px; }
+  .topbar { padding: 12px 16px; }
+  .occhiello { font-size: 12px; padding: 6px 12px 6px 10px; }
+  .hero h1 { font-size: 27px; line-height: 1.2; margin: 12px auto 18px; }
+  .cornice-video, .video-finto { border-radius: 14px; }
+  .etichetta-video { left: 10px; top: 10px; font-size: 11.5px; padding: 5px 10px; }
+  .scoprirai { padding: 18px 16px; border-radius: 18px; }
+  .scoprirai h2 { font-size: 19px; margin-bottom: 12px; }
+  .scoprirai li { font-size: 15.5px; padding-left: 38px; line-height: 1.5; }
+  .scoprirai li::before { width: 27px; height: 27px; font-size: 11px; border-radius: 8px; }
+  .cta { font-size: 16px; padding: 17px 16px; }
+  .prove { margin-top: -56px; }
+  .prove-card { padding: 16px 4px; row-gap: 14px; border-radius: 18px; }
+  .prova { padding: 0 8px; }
+  .prova b { font-size: 25px; }
+  .prova span { font-size: 12px; margin-top: 4px; }
+  .storia { padding: 36px 0 44px; }
+  .titolo-sezione { font-size: 25px; }
+  .storia-testo p { font-size: 16.5px; }
+  .storia-testo .citazione { font-size: 18.5px; padding-left: 14px; }
+  .persona { padding: 16px; border-radius: 16px; }
+  .persona-testa { flex-wrap: wrap; }
+  .tag { margin-left: 56px; }
+  .persona p { font-size: 15.5px; }
+  .loro { padding: 44px 0 40px; }
+  .loro h2 { font-size: 27px; }
+  .loro .sotto { font-size: 15.5px; margin-bottom: 22px; }
+  .video-griglia { gap: 14px; }
+  .video-box p { padding: 12px 14px 14px; font-size: 14.5px; }
+  .optin-box { padding: 26px 18px 18px; border-radius: 20px; }
+  .optin-titolo { font-size: 23px; margin-bottom: 16px; }
+}
+
+/* Anteprima muta che scorre nella copertina (come nel riferimento): il clic apre il modulo. */
+.video-finto video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.video-finto:hover video { transform: scale(1.035); }
+.etichetta-video { display: flex; align-items: center; gap: 7px; }
+.etichetta-video svg { width: 16px; height: 16px; fill: #fff; stroke: #fff; stroke-width: 2; stroke-linecap: round; flex: none; }
+.hero h1 em, .scoprirai h2 em, .titolo-sezione em, .loro h2 em, .optin-titolo em, .storia-testo .citazione { font-style: normal; }
 </style>
 
 <!-- Meta Pixel -->
@@ -313,7 +402,8 @@ fbq('track','PageView');
       <div>
         <div class="cornice-video"><button type="button" class="video-finto" onclick="apriModulo()" aria-label="Guarda la video-guida gratuita">
           <img src="img/videoguida.jpg" alt="Luca Frassine nella video-guida">
-          <span class="etichetta-video"><i>●</i> Guarda la video-guida</span>
+          <video class="anteprima" autoplay muted loop playsinline preload="auto" poster="img/videoguida.jpg" aria-hidden="true"><source src="img/anteprima.mp4" type="video/mp4"></video>
+          <span class="etichetta-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6" fill="none"/></svg>Clicca per guardarla con l'audio</span>
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
           <span class="durata">circa 9 min</span>
         </button></div>
