@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1120">
+<title>Video-guida gratuita: il Commerciale da Remoto — Luca Frassine</title>
+<meta name="description" content="Video-guida gratuita di Luca Frassine: cos'è davvero il commerciale da remoto, quanto vale una vendita con i conti fatti bene e come affiancarlo al lavoro che hai già.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<!--
+  Seconda versione dell'opt-in Evergreen (stile «lezione gratuita»): non sostituisce index.html.
+  Stesso modulo, stesso webhook GoHighLevel, stessa thank you page; nel payload funnel = "evergreen-lezione"
+  per distinguere i lead di questa pagina da quelli della landing principale.
+-->
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --rosso: #E0123A;
+  --rosso-scuro: #B00D2D;
+  --notte: #0B1120;
+  --notte-2: #111A2E;
+  --carta: #F6F4F1;
+  --testo: #1F2533;
+  --muto: #5B6475;
+  --serif: 'Playfair Display', Georgia, serif;
+  --corpo: 'Barlow', system-ui, sans-serif;
+  --condensato: 'Barlow Condensed', 'Barlow', sans-serif;
+}
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+.hero-griglia > *, .storia-griglia > *, .video-griglia > * { min-width: 0; }
+body { font-family: var(--corpo); color: var(--testo); background: var(--carta); line-height: 1.6; font-size: 17px; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+/* ── Barra in alto ── */
+.topbar { background: #05080F; text-align: center; padding: 14px 16px; }
+.marchio { font-family: var(--condensato); font-weight: 700; letter-spacing: .14em; font-size: 15px; color: #fff; text-transform: uppercase; }
+.marchio span { color: var(--rosso); }
+
+/* ── Apertura ── */
+.hero {
+  position: relative; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(60rem 30rem at 80% 0%, rgba(224,18,58,.28), transparent 60%),
+    radial-gradient(40rem 26rem at 0% 100%, rgba(224,18,58,.14), transparent 60%),
+    linear-gradient(180deg, #0B1120 0%, #121B31 100%);
+  padding: 54px 0 120px;
+}
+.hero > .wrap { position: relative; z-index: 1; }
+.occhiello { display: flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--condensato); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #FF5C7A; font-size: 17px; }
+.occhiello::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--rosso); box-shadow: 0 0 0 4px rgba(224,18,58,.25); }
+.hero h1 { font-family: var(--serif); font-weight: 800; text-align: center; font-size: clamp(28px, 4vw, 44px); line-height: 1.18; max-width: 940px; margin: 16px auto 40px; letter-spacing: -.01em; }
+.hero h1 em { font-style: normal; color: #FF4D6D; }
+
+.hero-griglia { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center; }
+.video-finto {
+  position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; cursor: pointer;
+  background: #000; box-shadow: 0 30px 60px -25px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08);
+  border: 0; width: 100%; display: block; color: #fff; font: inherit; text-align: left;
+}
+.video-finto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .5s ease; }
+.video-finto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,17,32,.15), rgba(11,17,32,.55)); }
+.video-finto:hover img { transform: scale(1.03); }
+.play { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 86px; height: 86px; border-radius: 50%; border: 4px solid #fff; display: grid; place-items: center; background: rgba(255,255,255,.08); backdrop-filter: blur(2px); transition: transform .2s, background .2s; }
+.video-finto:hover .play { transform: translate(-50%, -50%) scale(1.06); background: rgba(224,18,58,.85); border-color: rgba(224,18,58,.85); }
+.play svg { width: 34px; height: 34px; margin-left: 5px; fill: #fff; }
+.etichetta-video { position: absolute; z-index: 2; left: 14px; top: 14px; display: flex; align-items: center; gap: 8px; font-family: var(--condensato); font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.15; }
+.etichetta-video i { width: 34px; height: 34px; border-radius: 50%; background: var(--rosso); display: grid; place-items: center; font-style: normal; font-size: 15px; }
+.durata { position: absolute; z-index: 2; right: 14px; bottom: 12px; font-size: 13px; font-weight: 600; background: rgba(0,0,0,.55); padding: 3px 9px; border-radius: 6px; }
+.sotto-video { margin-top: 16px; text-align: center; font-size: 15px; color: #C9D1E0; }
+.sotto-video strong { color: #fff; }
+
+.scoprirai h2 { font-family: var(--condensato); font-weight: 700; font-size: 21px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 16px; }
+.scoprirai ul { list-style: none; display: grid; gap: 14px; margin-bottom: 26px; }
+.scoprirai li { position: relative; padding-left: 28px; font-size: 16px; color: #D5DBE7; line-height: 1.5; }
+.scoprirai li::before { content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--rosso); box-shadow: inset 0 0 0 4px #fff3; }
+.scoprirai li strong { color: #fff; }
+
+.cta {
+  display: block; width: 100%; border: 0; cursor: pointer; text-align: center;
+  background: var(--rosso); color: #fff; font-family: var(--condensato); font-weight: 700; font-size: 21px; letter-spacing: .04em; text-transform: uppercase;
+  padding: 20px 24px; border-radius: 6px; box-shadow: 0 14px 30px -12px rgba(224,18,58,.75); transition: transform .15s, background .15s, box-shadow .15s;
+}
+.cta:hover { background: var(--rosso-scuro); transform: translateY(-1px); box-shadow: 0 18px 34px -12px rgba(224,18,58,.85); }
+.cta-stretto { max-width: 460px; margin: 0 auto; }
+.nota-cta { margin-top: 10px; text-align: center; font-size: 14px; color: #8C97AB; }
+
+/* ── Striscia prove ── */
+.prove { position: relative; z-index: 2; margin-top: -58px; }
+.prove-card { background: #fff; border-radius: 14px; box-shadow: 0 20px 45px -25px rgba(11,17,32,.45); display: grid; grid-template-columns: repeat(4, 1fr); padding: 22px 10px; }
+.prova { text-align: center; padding: 4px 12px; border-right: 1px solid #ECEAE6; }
+.prova:last-child { border-right: 0; }
+.prova b { display: block; font-family: var(--serif); font-size: 30px; line-height: 1.1; color: var(--notte); }
+.prova span { font-size: 13px; font-weight: 600; letter-spacing: .03em; color: var(--muto); text-transform: uppercase; }
+
+/* ── Storia + persone ── */
+.storia { padding: 70px 0 80px; }
+.storia-griglia { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+.storia-testo p { margin-bottom: 18px; font-size: 18px; color: #333A48; }
+.storia-testo p strong { color: var(--notte); }
+.storia-testo .citazione { font-family: var(--serif); font-size: 22px; color: var(--notte); border-left: 4px solid var(--rosso); padding-left: 16px; line-height: 1.35; }
+.storia-testo .cta { margin-top: 30px; }
+.firma { display: flex; align-items: center; gap: 14px; margin: 26px 0 0; }
+.firma img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 43% 40%; transform: scale(1); }
+.firma b { display: block; color: var(--notte); }
+.firma span { font-size: 14px; color: var(--muto); }
+
+.persone { display: grid; gap: 16px; position: sticky; top: 24px; }
+.persona { background: #fff; border-radius: 12px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(11,17,32,.05), 0 12px 28px -18px rgba(11,17,32,.35); border: 1px solid #EEECE8; }
+.persona-testa { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--notte); font-size: 15px; flex: none; }
+.persona-testa b { display: block; color: var(--notte); font-size: 16px; line-height: 1.2; }
+.persona-testa span { font-size: 13px; color: var(--muto); }
+.tag { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--rosso); background: #FDEBEF; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+.persona p { font-size: 15.5px; color: #3D4452; line-height: 1.55; }
+.persona a { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--rosso); text-decoration: none; }
+.persona a:hover { text-decoration: underline; }
+
+/* ── Guarda loro ── */
+.loro { background: radial-gradient(50rem 26rem at 50% 0%, rgba(224,18,58,.22), transparent 70%), linear-gradient(180deg, #0B1120, #070B15); color: #fff; padding: 80px 0 70px; text-align: center; }
+.loro h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 4vw, 42px); line-height: 1.2; }
+.loro .sotto { color: #B9C2D3; margin: 12px auto 40px; max-width: 640px; }
+.video-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; text-align: left; }
+.video-box { background: #0F1729; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 24px 50px -30px #000; }
+.video-box .cornice { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-box p { padding: 14px 18px 18px; font-size: 15px; color: #C9D1E0; }
+.video-box p strong { color: #fff; }
+.avvertenza { margin: 26px 0 34px; font-size: 13px; color: #7F8AA0; }
+.chiusura { margin-top: 14px; font-size: 15px; color: #B9C2D3; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+/* ── Footer ── */
+footer { background: #05080F; color: #6B7488; font-size: 12.5px; padding: 36px 0 44px; text-align: center; }
+footer .link { margin-bottom: 18px; color: #8C97AB; }
+footer .link a { color: #C9D1E0; text-decoration: none; }
+footer .link a:hover { text-decoration: underline; }
+footer p { max-width: 820px; margin: 0 auto 8px; line-height: 1.55; }
+
+/* ── Modulo in finestra ── */
+.optin-modal { position: fixed; inset: 0; z-index: 100; background: rgba(5,8,15,.78); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+.optin-modal.aperto { display: flex; animation: entra .2s ease; }
+@keyframes entra { from { opacity: 0 } to { opacity: 1 } }
+.optin-box { position: relative; width: 100%; max-width: 460px; background: #fff; border-radius: 14px; padding: 30px 28px 24px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); max-height: calc(100vh - 32px); overflow-y: auto; }
+.optin-chiudi { position: absolute; right: 12px; top: 10px; width: 36px; height: 36px; border: 0; background: none; font-size: 26px; color: #8C97AB; cursor: pointer; border-radius: 50%; }
+.optin-chiudi:hover { background: #F2F2F4; color: var(--notte); }
+.optin-progresso { height: 8px; border-radius: 99px; background: #F0EEF2; overflow: hidden; margin: 0 0 16px; }
+.optin-progresso div { width: 50%; height: 100%; background: linear-gradient(90deg, var(--rosso), #FF4D6D); border-radius: 99px; }
+.optin-passo { font-size: 13px; font-weight: 600; color: var(--muto); text-align: center; margin-bottom: 4px; }
+.optin-titolo { font-family: var(--serif); font-size: 26px; text-align: center; color: var(--notte); line-height: 1.2; margin-bottom: 20px; }
+.form-group { margin-bottom: 14px; }
+.form-label { display: block; font-size: 14px; font-weight: 600; color: var(--notte); margin-bottom: 6px; }
+.form-input { width: 100%; font: inherit; font-size: 16px; padding: 13px 14px; border: 1.5px solid #DADDE3; border-radius: 8px; color: var(--notte); transition: border-color .15s, box-shadow .15s; }
+.form-input:focus { outline: none; border-color: var(--rosso); box-shadow: 0 0 0 4px rgba(224,18,58,.12); }
+.form-errore { display: none; margin-top: 6px; font-size: 13px; color: var(--rosso-scuro); }
+.form-nota-tel { margin-top: 6px; font-size: 12.5px; color: var(--muto); line-height: 1.45; }
+.form-immediate { margin-top: 10px; text-align: center; font-size: 13px; color: #2B7A4B; font-weight: 600; }
+.form-privacy { margin-top: 6px; text-align: center; font-size: 12px; color: #9AA3B2; line-height: 1.45; }
+.optin-box .cta { font-size: 19px; padding: 17px 18px; margin-top: 6px; }
+.optin-box .cta:disabled { opacity: .7; cursor: default; transform: none; }
+
+/* ── Cookie ── */
+.cookie-banner { position: fixed; left: 16px; bottom: 16px; z-index: 90; max-width: 420px; background: #0B1120; color: #B9C2D3; border-radius: 12px; padding: 16px 18px; font-size: 13px; line-height: 1.5; box-shadow: 0 20px 50px -20px #000; transform: translateY(140%); transition: transform .35s ease; }
+.cookie-banner.visible { transform: translateY(0); }
+.cookie-text strong { color: #fff; }
+.cookie-text a { color: #FF5C7A; }
+.cookie-actions { display: flex; gap: 8px; margin-top: 12px; }
+.cookie-accept, .cookie-reject { flex: 1; font: inherit; font-weight: 600; font-size: 13px; padding: 10px; border-radius: 8px; cursor: pointer; }
+.cookie-accept { background: var(--rosso); color: #fff; border: 0; }
+.cookie-reject { background: none; color: #B9C2D3; border: 1px solid #2A3550; }
+
+/* ── Telefono ── */
+@media (max-width: 900px) {
+  .hero { padding: 34px 0 96px; }
+  .hero h1 { margin-bottom: 24px; }
+  .hero-griglia, .storia-griglia, .video-griglia { grid-template-columns: 1fr; }
+  .hero-griglia { gap: 26px; }
+  .persone { position: static; }
+  .prove-card { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
+  .prova:nth-child(2) { border-right: 0; }
+  .storia { padding: 50px 0 60px; }
+  .storia-griglia { gap: 36px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  .occhiello { font-size: 14px; }
+  .cta { font-size: 18px; padding: 18px 14px; }
+  .play { width: 70px; height: 70px; }
+  .prova b { font-size: 25px; }
+  .storia-testo p { font-size: 17px; }
+  .cookie-banner { left: 10px; right: 10px; bottom: 10px; max-width: none; padding: 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1453532389593829');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1453532389593829&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+
+<div class="topbar"><div class="marchio">Luca <span>Frassine</span></div></div>
+
+<!-- ══════════ APERTURA ══════════ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="occhiello">Video-guida gratuita con Luca Frassine</div>
+    <h1>Costruisci <em>una seconda entrata</em> come commerciale da remoto, accanto al lavoro che hai già e senza lasciarlo.</h1>
+
+    <div class="hero-griglia">
+      <div>
+        <button type="button" class="video-finto" onclick="apriModulo()" aria-label="Guarda la video-guida gratuita">
+          <img src="img/videoguida.jpg" alt="Luca Frassine nella video-guida">
+          <span class="etichetta-video"><i>▶</i>Clicca per<br>guardare il video</span>
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="durata">circa 9 min</span>
+        </button>
+        <p class="sotto-video"><strong>200+ persone formate</strong> · Sales coach dal 2021</p>
+      </div>
+
+      <div class="scoprirai">
+        <h2>Scoprirai in questa video-guida gratuita:</h2>
+        <ul>
+          <li><strong>Cos'è davvero il commerciale da remoto:</strong> aziende italiane che vendono servizi, hanno già i contatti e non trovano chi sappia gestire una trattativa al telefono. Non è trading, non è dropshipping, non è il solito lavoro online.</li>
+          <li><strong>Quanto vale una vendita, con i conti fatti bene:</strong> la provvigione media, un esempio concreto e nessun numero gonfiato.</li>
+          <li><strong>Come lo affianchi al tuo lavoro:</strong> 2-3 ore al giorno, un metodo che si impara come una patente e, quando sei pronto, ti presento io alle aziende che mi chiedono venditori.</li>
+        </ul>
+        <button type="button" class="cta" onclick="apriModulo()">Sì, voglio vedere la video-guida gratuita</button>
+        <p class="nota-cta">Gratis · Accesso immediato</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROVE ══════════ -->
+<div class="prove">
+  <div class="wrap">
+    <div class="prove-card">
+      <div class="prova"><b>200+</b><span>Persone formate</span></div>
+      <div class="prova"><b>4M€+</b><span>Venduti personalmente</span></div>
+      <div class="prova"><b>2021</b><span>Sales coach dal</span></div>
+      <div class="prova"><b>Ogni giorno</b><span>Vendo ancora sul campo</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ STORIA + PERSONE ══════════ -->
+<section class="storia">
+  <div class="wrap storia-griglia">
+    <div class="storia-testo">
+      <p>Facevo traslochi e lavoravo in fabbrica. <strong>Tornavo a casa con la schiena a pezzi</strong> e, prima di dormire, avevo un solo pensiero: «Domani devo tornare in fabbrica».</p>
+      <p class="citazione">Una notte l'ho detto ad alta voce, da solo: «Farei qualsiasi cosa pur di non tornarci».</p>
+      <p>Ho cercato un'alternativa e ho fatto gli errori di tutti: trading, dropshipping, corsi che promettevano tutto. <strong>Ho perso 17.000 euro.</strong></p>
+      <p>Poi ho scoperto un mestiere che esiste da sempre: il commerciale. Solo che oggi si fa da remoto, per <strong>aziende italiane che hanno i contatti ma non trovano chi sappia chiudere una trattativa.</strong></p>
+      <p>Le prime chiamate erano imbarazzanti. Poi ho smesso di improvvisare e ho seguito uno schema preciso: 7 domande, nell'ordine giusto. <strong>Il secondo mese ho fatto 2.500 euro di provvigioni. Il primo anno, 29.000.</strong></p>
+      <p>Oggi ho formato più di 200 persone e vendo ancora, ogni giorno. Niente screenshot di guadagni, niente promesse da «tot euro al mese». <strong>Nella video-guida ti faccio vedere come funziona, quanto lavoro serve e chi l'ha già fatto.</strong></p>
+      <div class="firma">
+        <img src="img/videoguida.jpg" alt="" loading="lazy">
+        <div><b>Luca Frassine</b><span>Sales coach · vende ancora ogni giorno sul campo</span></div>
+      </div>
+      <button type="button" class="cta" onclick="apriModulo()">Sì, voglio vedere la video-guida gratuita</button>
+    </div>
+
+    <div class="persone">
+      <div class="persona">
+        <div class="persona-testa">
+          <div class="avatar">M</div>
+          <div><b>Manuel, 45 anni</b><span>Dipendente, lavoro a turni</span></div>
+          <span class="tag">Senza lasciare il lavoro</span>
+        </div>
+        <p>Due bambini piccoli e un lavoro a turni. Aveva già speso soldi in un corso di vendita tutto teoria, senza nessuno che lo seguisse. Con me ha fatto <strong>5 settimane di simulazioni in videochiamata</strong>, nelle ore libere.</p>
+        <a href="#guarda-loro">Guarda la sua testimonianza →</a>
+      </div>
+      <div class="persona">
+        <div class="persona-testa">
+          <div class="avatar" style="background:#B00D2D">D</div>
+          <div><b>Daniele, 55 anni</b><span>Una vita nella vendita</span></div>
+          <span class="tag">Venditore esperto</span>
+        </div>
+        <p>Vendeva da anni e pensava di andare a naturalezza. Nelle simulazioni ha scoperto cosa gli mancava: <strong>un metodo per guidare la chiamata</strong>, invece di subirla.</p>
+        <a href="#guarda-loro">Guarda la sua testimonianza →</a>
+      </div>
+      <div class="persona">
+        <div class="persona-testa">
+          <div class="avatar" style="background:#E0123A">L</div>
+          <div><b>Il mio metodo</b><span>Il Sistema delle 7 Domande</span></div>
+        </div>
+        <p>Non convincere, ma capire cosa vuole davvero il cliente. Lo impari, poi ti alleni con me finché la trattativa non ti viene naturale. <strong>Il percorso finisce quando lavori con un'azienda vera</strong>, non con un video e un «in bocca al lupo».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GUARDA LORO ══════════ -->
+<section class="loro" id="guarda-loro">
+  <div class="wrap">
+    <h2>Non credere a me. Guarda loro.</h2>
+    <p class="sotto">Testimonianze vere di chi ha fatto il percorso accanto al proprio lavoro, raccontate con le loro parole.</p>
+    <div class="video-griglia">
+      <div class="video-box">
+        <div class="cornice"><iframe loading="lazy" src="https://www.youtube.com/embed/MEFPuR38Dkc?rel=0&modestbranding=1" title="Testimonianza di Manuel — Luca Frassine" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <p><strong>Manuel</strong> — dipendente, lavoro a turni, due bambini. Ha fatto il percorso senza lasciare il lavoro.</p>
+      </div>
+      <div class="video-box">
+        <div class="cornice"><iframe loading="lazy" src="https://www.youtube.com/embed/mqNGUvzMru8?rel=0&modestbranding=1" title="Testimonianza di Daniele — Luca Frassine" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <p><strong>Daniele</strong> — 55 anni, una vita nella vendita. Pensava di non aver bisogno di un metodo.</p>
+      </div>
+    </div>
+    <p class="avvertenza">Risultati individuali: variano da persona a persona e dipendono dall'impegno di ciascuno.</p>
+    <button type="button" class="cta cta-stretto" onclick="apriModulo()">Sì, voglio vedere la video-guida gratuita</button>
+    <p class="chiusura">È gratis e dura circa 9 minuti. Alla fine ti spiego anche come funziona il percorso a pagamento con me: te lo dico adesso, così non ci sono sorprese.</p>
+  </div>
+</section>
+
+<!-- ══════════ MODULO IN FINESTRA ══════════ -->
+<div class="optin-modal" id="optin-modal" aria-hidden="true" onclick="if(event.target===this)chiudiModulo()">
+  <div class="optin-box" role="dialog" aria-modal="true" aria-labelledby="optin-titolo">
+    <button type="button" class="optin-chiudi" onclick="chiudiModulo()" aria-label="Chiudi">×</button>
+    <div class="optin-progresso" aria-hidden="true"><div></div></div>
+    <p class="optin-passo">Passo 1 di 2</p>
+    <h2 class="optin-titolo" id="optin-titolo">Dove ti mando la video-guida?</h2>
+    <form onsubmit="submitLeadForm(event)" novalidate id="guida">
+      <div class="form-group">
+        <label class="form-label" for="lead-name">Nome e cognome *</label>
+        <input class="form-input" type="text" id="lead-name" placeholder="Mario Rossi" required autocomplete="name">
+        <div class="form-errore" id="lead-name-errore" role="alert"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="lead-email">Email *</label>
+        <input class="form-input" type="email" id="lead-email" placeholder="mario@email.it" required autocomplete="email">
+        <div class="form-errore" id="lead-email-errore" role="alert"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="lead-phone">Numero WhatsApp *</label>
+        <input class="form-input" type="tel" id="lead-phone" placeholder="+39 333 123 4567" required autocomplete="tel">
+        <div class="form-errore" id="lead-phone-errore" role="alert"></div>
+        <p class="form-nota-tel">Usa il numero che usi davvero: ti scrivo io, personalmente, su WhatsApp. Niente call center, niente pubblicità.</p>
+      </div>
+      <button type="submit" class="cta" id="lead-submit-btn">Guarda la video-guida →</button>
+      <p class="form-immediate">Accesso immediato: appena invii vedi subito il video.</p>
+      <p class="form-privacy">Nessuno spam. I tuoi dati sono al sicuro e vengono usati solo per inviarti la guida e ricontattarti.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="wrap">
+    <div class="link">
+      © 2026 Luca Frassine — Tutti i diritti riservati &nbsp;·&nbsp;
+      <a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" rel="noopener">Privacy Policy</a> &nbsp;·&nbsp;
+      <a href="https://docs.google.com/document/d/1V9-z7tf6dZW7sQOv6s7376In8VPD3TxdzeaU8ynjfuc/edit" rel="noopener">Termini e Condizioni</a> &nbsp;·&nbsp;
+      <a href="https://docs.google.com/document/d/1LqYkz9saGNPjY5Xi_R4_JUgPIa0f58wKjiAPFfpzNrc/edit" rel="noopener">Cookie Policy</a> &nbsp;·&nbsp;
+      <a href="https://instagram.com/lucafrassine.venditori">@lucafrassine.venditori</a>
+    </div>
+    <p><strong>Risultati:</strong> i risultati presentati sono indicativi. Dipendono da condizioni di mercato, capacità individuali, impegno e costanza. Nessun risultato può essere garantito.</p>
+    <p><strong>Meta:</strong> questo sito non fa parte di Facebook o di Meta Platforms, Inc., né è approvato da essa in alcun modo. Facebook è un marchio registrato di Meta Platforms, Inc.</p>
+  </div>
+</footer>
+
+<script>
+// Opt-in a due passi: ogni pulsante (e il video) apre il modulo in una finestra sopra la pagina.
+function apriModulo() {
+  var m = document.getElementById('optin-modal');
+  m.classList.add('aperto'); m.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  setTimeout(function() { document.getElementById('lead-name').focus(); }, 50);
+}
+function chiudiModulo() {
+  var m = document.getElementById('optin-modal');
+  m.classList.remove('aperto'); m.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') chiudiModulo(); });
+
+// Da dove arriva la persona (inserzione e UTM): salvato al primo arrivo, così resta anche se cambia pagina.
+var ATTRIBUZIONE = (function() {
+  var chiavi = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+  var salvata = null;
+  try { salvata = JSON.parse(sessionStorage.getItem('eg_attribuzione') || 'null'); } catch (err) {}
+  var params = new URLSearchParams(window.location.search);
+  if (!salvata || chiavi.some(function(k) { return params.get(k); })) {
+    salvata = { landingUrl: window.location.href, referrer: document.referrer || '' };
+    chiavi.forEach(function(k) { salvata[k] = params.get(k) || ''; });
+    try { sessionStorage.setItem('eg_attribuzione', JSON.stringify(salvata)); } catch (err) {}
+  }
+  return salvata;
+})();
+
+function leggiCookie(nome) {
+  var m = document.cookie.match(new RegExp('(?:^|; )' + nome + '=([^;]*)'));
+  return m ? decodeURIComponent(m[1]) : '';
+}
+
+// Cellulare valido: italiano (3xx, 9-10 cifre, con o senza +39) o internazionale con prefisso (+NN, 8-15 cifre).
+function normalizzaTelefono(t) {
+  var n = t.replace(/[\s.\-()\/]/g, '');
+  if (/^00/.test(n)) n = '+' + n.slice(2);
+  if (/^\+39/.test(n)) n = n.slice(3);
+  if (/^3\d{8,9}$/.test(n)) n = '+39' + n;
+  else if (!/^\+(?!39)[1-9]\d{7,14}$/.test(n)) return null;
+  var cifre = n.slice(-9);
+  if (/^(\d)\1+$/.test(cifre) || '0123456789'.indexOf(cifre.slice(0, 7)) >= 0 || '9876543210'.indexOf(cifre.slice(0, 7)) >= 0) return null;
+  return n;
+}
+
+function erroreCampo(id, testo) {
+  var input = document.getElementById(id);
+  var box = document.getElementById(id + '-errore');
+  input.style.borderColor = testo ? 'var(--rosso)' : '';
+  if (box) { box.textContent = testo || ''; box.style.display = testo ? 'block' : 'none'; }
+  if (testo) input.focus();
+}
+
+function submitLeadForm(e) {
+  e.preventDefault();
+  var name  = document.getElementById('lead-name').value.trim().replace(/\s+/g, ' ');
+  var email = document.getElementById('lead-email').value.trim();
+  var phoneScritto = document.getElementById('lead-phone').value.trim();
+
+  erroreCampo('lead-name', ''); erroreCampo('lead-email', ''); erroreCampo('lead-phone', '');
+  if (name.length < 2) return erroreCampo('lead-name', 'Scrivi il tuo nome e cognome.');
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return erroreCampo('lead-email', 'Controlla l’email: sembra incompleta.');
+  var phone = normalizzaTelefono(phoneScritto);
+  if (!phone) return erroreCampo('lead-phone', 'Scrivi un numero di cellulare valido (es. 333 123 4567): ti serve per ricevere la chiamata.');
+
+  var btn = document.getElementById('lead-submit-btn');
+  btn.textContent = 'Invio in corso...';
+  btn.disabled = true;
+
+  var nameParts = name.split(' ');
+  var payload = {
+    firstName: nameParts[0],
+    lastName:  nameParts.slice(1).join(' '),
+    email:     email,
+    phone:     phone,
+    funnel:    'evergreen-lezione',
+    tags:      'evergreen',
+    landingUrl:   ATTRIBUZIONE.landingUrl,
+    referrer:     ATTRIBUZIONE.referrer,
+    utm_source:   ATTRIBUZIONE.utm_source,
+    utm_medium:   ATTRIBUZIONE.utm_medium,
+    utm_campaign: ATTRIBUZIONE.utm_campaign,
+    utm_content:  ATTRIBUZIONE.utm_content,
+    utm_term:     ATTRIBUZIONE.utm_term,
+    fbclid:       ATTRIBUZIONE.fbclid,
+    fbp:          leggiCookie('_fbp'),
+    fbc:          leggiCookie('_fbc')
+  };
+
+  // Nome ed email passano alla thank you page senza finire nell'indirizzo (il pixel di Meta legge l'indirizzo).
+  try { sessionStorage.setItem('eg_lead', JSON.stringify({ name: name, email: email, phone: phone })); } catch (err) {}
+
+  function showThankyou() { window.location.href = 'thankyou.html'; }
+
+  // L'evento "Lead" a Meta lo manda il workflow di GoHighLevel (API di conversione): qui non lo ripetiamo.
+  fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/e143354b-ca09-4520-bca9-7a04ec3e3be0', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(showThankyou).catch(showThankyou);
+}
+</script>
+
+<!-- ══════════ COOKIE BANNER ══════════ -->
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Consenso cookie">
+  <div class="cookie-text">
+    <strong>Utilizziamo i cookie</strong> per migliorare la tua esperienza e mostrarti contenuti pertinenti tramite il pixel di Meta. Continuando accetti l'utilizzo dei cookie in conformità con la nostra <a href="https://docs.google.com/document/d/1LqYkz9saGNPjY5Xi_R4_JUgPIa0f58wKjiAPFfpzNrc/edit" rel="noopener">Cookie Policy</a> e <a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" rel="noopener">Privacy Policy</a>.
+  </div>
+  <div class="cookie-actions">
+    <button class="cookie-accept" onclick="acceptCookies()">Accetta</button>
+    <button class="cookie-reject" onclick="rejectCookies()">Solo necessari</button>
+  </div>
+</div>
+<script>
+(function() {
+  var banner = document.getElementById('cookie-banner');
+  if (!localStorage.getItem('cookie_consent')) setTimeout(function() { banner.classList.add('visible'); }, 800);
+  window.acceptCookies = function() { localStorage.setItem('cookie_consent', 'accepted'); banner.classList.remove('visible'); };
+  window.rejectCookies = function() { localStorage.setItem('cookie_consent', 'rejected'); banner.classList.remove('visible'); };
+})();
+</script>
+
+</body>
+</html>
