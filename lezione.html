@@ -645,7 +645,7 @@ function submitLeadForm(e) {
   // Nome ed email passano alla thank you page senza finire nell'indirizzo (il pixel di Meta legge l'indirizzo).
   try { sessionStorage.setItem('eg_lead', JSON.stringify({ name: name, email: email, phone: phone })); } catch (err) {}
 
-  function showThankyou() { window.location.href = 'thankyou.html'; }
+  function showThankyou() { window.location.href = 'grazie.html'; }
 
   // L'evento "Lead" a Meta lo manda il workflow di GoHighLevel (API di conversione): qui non lo ripetiamo.
   fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/e143354b-ca09-4520-bca9-7a04ec3e3be0', {

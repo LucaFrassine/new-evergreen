@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070A12">
+<meta name="robots" content="noindex">
+<title>Fatto: la tua video-guida — Luca Frassine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  Thank you page della seconda optin (lezione.html), nello stesso stile. Non sostituisce thankyou.html.
+  Sondaggio, calendario, video ed eventi del pixel funzionano come in thankyou.html; il sondaggio
+  arriva a GoHighLevel identico (funnel = "evergreen"): la provenienza del lead è già segnata nella optin.
+-->
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --rosso: #E5173F; --rosso-chiaro: #FF5D7A; --rosso-scuro: #B70F30;
+  --inchiostro: #070A12; --notte: #0C1120; --notte-2: #131A2C;
+  --carta: #F5F2EC; --carta-2: #FBFAF7; --testo: #1B1F2A; --muto: #4F5665;
+  --linea: rgba(255,255,255,.09);
+  --font: 'Manrope', system-ui, sans-serif;
+  --grana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+body { font-family: var(--font); color: var(--testo); background: var(--carta); line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+::selection { background: rgba(229,23,63,.22); }
+.wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 24px; }
+em { font-style: normal; color: var(--rosso-chiaro); }
+
+.topbar { background: var(--inchiostro); border-bottom: 1px solid var(--linea); text-align: center; padding: 14px 16px; }
+.marchio { font-weight: 800; font-size: 17px; letter-spacing: -.02em; color: #fff; }
+.marchio span { color: var(--rosso-chiaro); }
+
+/* ── Conferma ── */
+.conferma {
+  position: relative; isolation: isolate; overflow: hidden; color: #fff; text-align: center;
+  background:
+    radial-gradient(40rem 22rem at 80% -10%, rgba(229,23,63,.34), transparent 62%),
+    radial-gradient(30rem 20rem at 0% 110%, rgba(229,23,63,.14), transparent 60%),
+    linear-gradient(180deg, var(--inchiostro), var(--notte-2));
+  padding: 34px 0 96px;
+}
+.conferma::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--linea) 1px, transparent 1px), linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 64px 64px; opacity: .5;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 20%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 20%, #000 20%, transparent 75%);
+}
+.conferma::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grana); opacity: .07; mix-blend-mode: overlay; }
+.occhiello {
+  display: flex; width: fit-content; align-items: center; gap: 9px; margin: 0 auto;
+  font-size: 13px; font-weight: 700; color: #D9F5E4;
+  padding: 7px 14px 7px 11px; border-radius: 99px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+}
+.occhiello::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; box-shadow: 0 0 0 4px rgba(61,220,132,.2), 0 0 12px rgba(61,220,132,.8); }
+.conferma h1 { font-weight: 800; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -.02em; margin: 14px auto 12px; max-width: 640px; text-wrap: balance; }
+.conferma p { color: #C9D0DD; font-size: 16.5px; max-width: 580px; margin: 0 auto; }
+.conferma p strong { color: #fff; }
+
+/* tre passi */
+.passi { display: flex; justify-content: center; gap: 8px; margin: 22px auto 0; flex-wrap: wrap; }
+.passo { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #AEB7C8; padding: 7px 13px 7px 8px; border-radius: 99px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+.passo b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; background: rgba(255,255,255,.1); color: #fff; }
+.passo.fatto b { background: #3DDC84; color: #062012; }
+.passo.ora { color: #fff; border-color: rgba(229,23,63,.55); background: rgba(229,23,63,.12); }
+.passo.ora b { background: linear-gradient(140deg, var(--rosso-chiaro), var(--rosso-scuro)); }
+
+/* ── Sondaggio ── */
+.sondaggio { position: relative; z-index: 2; margin-top: -64px; padding-bottom: 56px; }
+.scheda {
+  background: var(--carta-2); border-radius: 24px; border: 1px solid #ECE6DB;
+  box-shadow: 0 1px 2px rgba(12,17,32,.05), 0 30px 60px -30px rgba(12,17,32,.45);
+  padding: 28px 28px 26px;
+}
+.etichetta { font-size: 13px; font-weight: 800; color: var(--rosso); margin-bottom: 6px; }
+.scheda h2 { font-weight: 800; font-size: clamp(23px, 2.6vw, 28px); line-height: 1.2; letter-spacing: -.02em; color: var(--notte); margin-bottom: 8px; }
+.scheda h2 em { color: var(--rosso); }
+.intro { font-size: 15.5px; color: #3A4050; margin-bottom: 14px; }
+.intro strong { color: var(--notte); }
+.survey-skip { font-size: 14px; color: var(--muto); margin-bottom: 18px; }
+.survey-skip a { color: var(--rosso); font-weight: 700; text-decoration: none; }
+.survey-skip a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.survey-progress-wrap { height: 8px; border-radius: 99px; background: #ECE7DE; overflow: hidden; }
+.survey-progress-fill { width: 20%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--rosso-scuro), var(--rosso-chiaro)); transition: width .4s cubic-bezier(.2,.8,.2,1); }
+.survey-progress-label { margin: 8px 0 14px; font-size: 13px; font-weight: 700; color: var(--muto); }
+.survey-step { display: none; }
+.survey-step.active { display: block; animation: sale .35s cubic-bezier(.2,.8,.2,1); }
+@keyframes sale { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.survey-question { font-weight: 800; font-size: 20px; line-height: 1.3; letter-spacing: -.01em; color: var(--notte); margin-bottom: 14px; }
+.survey-options { display: grid; gap: 10px; }
+.survey-option {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+  font: inherit; font-size: 16px; font-weight: 600; color: #2B303C; line-height: 1.4;
+  padding: 15px 16px; border-radius: 16px; background: #fff; border: 1.5px solid #E5DFD4;
+  transition: border-color .15s, background .15s, transform .15s, box-shadow .15s;
+}
+.survey-option:hover { border-color: #D2C8B8; transform: translateY(-1px); box-shadow: 0 10px 22px -16px rgba(12,17,32,.5); }
+.survey-dot { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #C9C1B3; display: grid; place-items: center; transition: all .15s; }
+.survey-option.selected { border-color: var(--rosso); background: #FFF3F5; }
+.survey-option.selected .survey-dot { border-color: var(--rosso); background: var(--rosso); }
+.survey-option.selected .survey-dot::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.survey-back-btn { border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--muto); cursor: pointer; margin-bottom: 10px; padding: 0; }
+.survey-back-btn:hover { color: var(--notte); }
+
+/* ── Calendario ── */
+.booking-section { padding: 0 0 56px; }
+.booking-section .scheda { padding: 28px 18px 10px; }
+.booking-testa { text-align: center; padding: 0 10px 14px; }
+.booking-testa p { font-size: 15.5px; color: #3A4050; max-width: 520px; margin: 0 auto; }
+.booking-testa p strong { color: var(--notte); }
+#booking-iframe { border: none; width: 100%; min-height: 700px; display: block; }
+.calendario-in-preparazione { display: block !important; position: fixed; left: 0; top: 0; width: 100%; opacity: 0; pointer-events: none; z-index: -1; }
+
+/* ── Video ── */
+.video {
+  position: relative; isolation: isolate; overflow: hidden; color: #fff; text-align: center; padding: 60px 0 56px;
+  background: radial-gradient(40rem 22rem at 50% -6%, rgba(229,23,63,.3), transparent 70%), linear-gradient(180deg, var(--notte), var(--inchiostro));
+}
+.video::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grana); opacity: .07; mix-blend-mode: overlay; }
+.video .wrap { max-width: 900px; }
+.video .etichetta { color: var(--rosso-chiaro); }
+.video h2 { font-weight: 800; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.18; letter-spacing: -.02em; margin-bottom: 10px; text-wrap: balance; }
+.video .sotto { color: #C1C9D7; font-size: 16px; max-width: 600px; margin: 0 auto 28px; }
+.video .sotto strong { color: #fff; }
+.cornice-video { border-radius: 20px; padding: 1px; background: linear-gradient(140deg, rgba(255,255,255,.35), rgba(255,255,255,.04) 40%, rgba(229,23,63,.55)); box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 60px -20px rgba(229,23,63,.45); }
+.cornice-video > div { position: relative; aspect-ratio: 16 / 9; border-radius: 19px; overflow: hidden; background: #000; }
+.cornice-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 30px;
+  background: linear-gradient(180deg, #F0254C, var(--rosso-scuro)); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 17px; padding: 17px 28px; border-radius: 99px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 16px 34px -14px rgba(229,23,63,.85);
+  transition: transform .2s, filter .2s;
+}
+.cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.nota { margin-top: 10px; font-size: 13px; color: #8692A8; }
+
+footer { background: var(--inchiostro); color: #7E89A0; font-size: 12.5px; padding: 32px 16px 40px; text-align: center; border-top: 1px solid var(--linea); }
+footer a { color: #C3CBDA; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ── Telefono: la prima domanda dentro la prima schermata ── */
+@media (max-width: 600px) {
+  body { font-size: 16.5px; }
+  .wrap { padding: 0 14px; }
+  .topbar { padding: 12px 16px; }
+  .conferma { padding: 20px 0 76px; }
+  .occhiello { font-size: 12px; }
+  .conferma h1 { font-size: 26px; margin: 10px auto 8px; }
+  .conferma p { font-size: 14.5px; line-height: 1.5; }
+  .passi { margin-top: 14px; gap: 6px; }
+  .passo { font-size: 12px; padding: 5px 10px 5px 6px; }
+  .passo b { width: 19px; height: 19px; font-size: 10.5px; }
+  .sondaggio { margin-top: -56px; padding-bottom: 40px; }
+  .scheda { padding: 20px 16px 18px; border-radius: 20px; }
+  .scheda h2 { font-size: 21px; }
+  .intro { font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
+  .survey-skip { font-size: 13px; margin-bottom: 14px; }
+  .survey-question { font-size: 18px; margin-bottom: 12px; }
+  .survey-options { gap: 8px; }
+  .survey-option { font-size: 15px; padding: 13px 14px; border-radius: 14px; }
+  .booking-section { padding-bottom: 40px; }
+  .booking-section .scheda { padding: 22px 6px 6px; }
+  .video { padding: 44px 0 44px; }
+  .video h2 { font-size: 24px; }
+  .video .sotto { font-size: 15px; margin-bottom: 20px; }
+  .cornice-video, .cornice-video > div { border-radius: 14px; }
+  .cta { width: 100%; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1453532389593829');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1453532389593829&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+
+<div class="topbar"><div class="marchio">Luca <span>Frassine</span></div></div>
+
+<!-- ══════════ CONFERMA ══════════ -->
+<section class="conferma">
+  <div class="wrap">
+    <div class="occhiello">Registrazione completata</div>
+    <h1>Fatto. <em>La video-guida è qui sotto.</em></h1>
+    <p>Prima, <strong>5 domande veloci</strong> (meno di un minuto): così, se vuoi parlarne con me, arrivo alla chiamata già preparato sulla tua situazione. <strong>Il video lo trovi subito dopo</strong>, e ti arriva anche per email.</p>
+    <div class="passi" aria-hidden="true">
+      <span class="passo fatto"><b>✓</b>Iscrizione</span>
+      <span class="passo ora"><b>2</b>5 domande</span>
+      <span class="passo"><b>3</b>Video e chiamata</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SONDAGGIO ══════════ -->
+<section class="sondaggio" id="candidatura">
+  <div class="wrap">
+    <div class="scheda">
+      <div class="etichetta">Candidatura</div>
+      <h2>Aiutami a prepararmi <em>per la tua chiamata</em></h2>
+      <p class="intro"><strong>5 domande veloci</strong> per capire la tua situazione prima di vederci. La chiamata non è una vendita a sorpresa: se il percorso fa per te, ti parlo anche dell'investimento. <strong>Rispondi con sincerità</strong>, così ti indirizzo nel modo giusto, anche se oggi il budget è basso.</p>
+      <p class="survey-skip" id="salta-questionario">Hai poco tempo? <a href="#booking-section" onclick="event.preventDefault(); mostraCalendario(false);">Prenota direttamente la chiamata →</a></p>
+
+      <div class="survey-wrapper" id="survey-wrapper">
+        <div class="survey-progress-wrap"><div class="survey-progress-fill" id="survey-progress-bar"></div></div>
+        <div class="survey-progress-label" id="survey-progress-label">Domanda 1 di 5</div>
+
+    <!-- D1 -->
+    <div class="survey-step active" id="ss-1">
+      <div class="survey-question">Cosa ti ha spinto a scaricare la video-guida oggi?</div>
+      <div class="survey-options">
+        <button class="survey-option" onclick="surveySelect(1,'seconda-entrata',this)"><div class="survey-dot"></div>Ho un lavoro, ma voglio una seconda entrata</button>
+        <button class="survey-option" onclick="surveySelect(1,'stanco-cambiare',this)"><div class="survey-dot"></div>Sono stanco della mia situazione e ho bisogno di cambiare adesso</button>
+        <button class="survey-option" onclick="surveySelect(1,'qualcosa-mio',this)"><div class="survey-dot"></div>Voglio costruire qualcosa di mio, non lavorare per altri tutta la vita</button>
+        <button class="survey-option" onclick="surveySelect(1,'famiglia',this)"><div class="survey-dot"></div>Ho una famiglia e i soldi non bastano mai</button>
+        <button class="survey-option" onclick="surveySelect(1,'esplorare',this)"><div class="survey-dot"></div>Sto esplorando, ma sento che è il momento giusto</button>
+      </div>
+    </div>
+
+    <!-- D2 -->
+    <div class="survey-step" id="ss-2">
+      <button class="survey-back-btn" onclick="surveyGoTo(1,1)">← Domanda precedente</button>
+      <div class="survey-question">Entro quanto tempo vorresti vedere i primi risultati?</div>
+      <div class="survey-options">
+        <button class="survey-option" onclick="surveySelect(2,'subito',this)"><div class="survey-dot"></div>Il prima possibile — non posso aspettare</button>
+        <button class="survey-option" onclick="surveySelect(2,'3mesi',this)"><div class="survey-dot"></div>Entro 3 mesi</button>
+        <button class="survey-option" onclick="surveySelect(2,'6mesi',this)"><div class="survey-dot"></div>Entro 6 mesi</button>
+        <button class="survey-option" onclick="surveySelect(2,'no-fretta',this)"><div class="survey-dot"></div>Non ho fretta, voglio farlo per bene</button>
+      </div>
+    </div>
+
+    <!-- D3 -->
+    <div class="survey-step" id="ss-3">
+      <button class="survey-back-btn" onclick="surveyGoTo(2,2)">← Domanda precedente</button>
+      <div class="survey-question">Se il percorso fa per te, quando vorresti iniziare?</div>
+      <div class="survey-options">
+        <button class="survey-option" onclick="surveySelect(3,'subito',this)"><div class="survey-dot"></div>Subito</button>
+        <button class="survey-option" onclick="surveySelect(3,'entro-1-mese',this)"><div class="survey-dot"></div>Entro un mese</button>
+        <button class="survey-option" onclick="surveySelect(3,'entro-3-mesi',this)"><div class="survey-dot"></div>Entro 3 mesi</button>
+        <button class="survey-option" onclick="surveySelect(3,'guardando',this)"><div class="survey-dot"></div>Per ora sto solo guardando</button>
+      </div>
+    </div>
+
+    <!-- D4 -->
+    <div class="survey-step" id="ss-4">
+      <button class="survey-back-btn" onclick="surveyGoTo(3,3)">← Domanda precedente</button>
+      <div class="survey-question">Qual è la cosa che ti frena di più adesso?</div>
+      <div class="survey-options">
+        <button class="survey-option" onclick="surveySelect(4,'paura-vendita',this)"><div class="survey-dot"></div>Ho paura di non essere capace di vendere</button>
+        <button class="survey-option" onclick="surveySelect(4,'gia-provato',this)"><div class="survey-dot"></div>Ho già provato cose simili e non ha funzionato</button>
+        <button class="survey-option" onclick="surveySelect(4,'tempo',this)"><div class="survey-dot"></div>Non so se riesco a trovare il tempo</button>
+        <button class="survey-option" onclick="surveySelect(4,'budget',this)"><div class="survey-dot"></div>Temo di non potermi permettere un percorso di formazione</button>
+      </div>
+    </div>
+
+    <!-- D5 -->
+    <div class="survey-step" id="ss-5">
+      <button class="survey-back-btn" onclick="surveyGoTo(4,4)">← Domanda precedente</button>
+      <div class="survey-question">Se il percorso fa per te, quanto potresti investire per imparare questa professione?</div>
+      <div class="survey-options">
+        <button class="survey-option" onclick="surveySelect(5,'meno-500',this)"><div class="survey-dot"></div>Meno di 500 € — preferisco iniziare da solo, con un corso</button>
+        <button class="survey-option" onclick="surveySelect(5,'500-1500',this)"><div class="survey-dot"></div>500 – 1.500 €</button>
+        <button class="survey-option" onclick="surveySelect(5,'1500-2500',this)"><div class="survey-dot"></div>1.500 – 2.500 €, anche a rate</button>
+        <button class="survey-option" onclick="surveySelect(5,'oltre-2500',this)"><div class="survey-dot"></div>Oltre 2.500 €, se il percorso è serio</button>
+      </div>
+    </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CALENDARIO ══════════ -->
+<section class="booking-section" id="booking-section" style="display:none;">
+  <div class="wrap">
+    <div class="scheda">
+      <div class="booking-testa">
+        <div class="etichetta">Ultimo passo</div>
+        <h2>Prenota la tua <em>chiamata gratuita</em></h2>
+        <p>Scegli giorno e orario. Ricevi l'invito sul calendario e <strong>ci vediamo su Google Meet</strong>: arrivo preparato sulla tua situazione.</p>
+      </div>
+      <iframe scrolling="no" id="booking-iframe" title="Prenota chiamata"></iframe>
+    <script>
+    // Calendario già compilato con i dati lasciati nella landing (nome, email, telefono), così la prenotazione
+    // si collega al suo contatto. I dati restano dentro il calendario, non nell'indirizzo della pagina.
+    (function() {
+      var src = 'https://go.automatoai.it/widget/booking/jKxXkAFXjEx4s6r3wTm2';
+      var lead = null;
+      try { lead = JSON.parse(sessionStorage.getItem('eg_lead') || 'null'); } catch (err) {}
+      if (lead) {
+        var parti = (lead.name || '').split(' ');
+        var q = new URLSearchParams();
+        if (parti[0]) q.set('first_name', parti[0]);
+        if (parti.length > 1) q.set('last_name', parti.slice(1).join(' '));
+        if (lead.email) q.set('email', lead.email);
+        if (lead.phone) q.set('phone', lead.phone);
+        src += '?' + q.toString();
+      }
+      document.getElementById('booking-iframe').src = src;
+      // Il calendario di GoHighLevel si disegna solo quando è sullo schermo: nascosto restava vuoto per 10–20 secondi
+      // dopo il sondaggio. Lo prepariamo subito, invisibile e non cliccabile, così quando serve è già pronto.
+      var sezione = document.getElementById('booking-section');
+      sezione.classList.add('calendario-in-preparazione');
+      sezione.setAttribute('aria-hidden', 'true');
+    })();
+    </script>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ VIDEO ══════════ -->
+<section class="video" id="video">
+  <div class="wrap">
+    <div class="etichetta">La tua video-guida · guardala prima della chiamata</div>
+    <h2>Come funziona davvero il mestiere del <em>commerciale da remoto</em></h2>
+    <p class="sotto">Non è trading, non è dropshipping, non è affiliate marketing. È una competenza che si impara, <strong>anche partendo da zero</strong>. In questi minuti ti spiego cos'è, come funziona e per chi non è.</p>
+    <div class="cornice-video"><div>
+      <iframe loading="lazy" src="https://www.youtube.com/embed/1dwu91I3Tww?rel=0&modestbranding=1" title="Luca Frassine — Video-guida" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div></div>
+    <a class="cta" href="#candidatura">Non hai ancora prenotato? Candidati ↑</a>
+    <p class="nota">5 domande veloci · poi scegli giorno e ora</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Luca Frassine — Tutti i diritti riservati &nbsp;·&nbsp;
+  <a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" rel="noopener">Privacy Policy</a> &nbsp;·&nbsp;
+  <a href="https://docs.google.com/document/d/1V9-z7tf6dZW7sQOv6s7376In8VPD3TxdzeaU8ynjfuc/edit" rel="noopener">Termini e Condizioni</a>
+</footer>
+
+<script src="https://go.automatoai.it/js/form_embed.js"></script>
+
+<script>
+var surveyAnswers = {};
+var leadEmail = '';
+var leadName  = '';
+var leadPhone = '';
+
+// Nome, email e telefono arrivano dalla landing in modo nascosto (non nell'indirizzo della pagina).
+(function() {
+  var lead = null;
+  try { lead = JSON.parse(sessionStorage.getItem('eg_lead') || 'null'); } catch (err) {}
+  var params = new URLSearchParams(window.location.search);
+  leadEmail = (lead && lead.email) || params.get('email') || '';
+  leadName  = (lead && lead.name)  || params.get('name')  || '';
+  leadPhone = (lead && lead.phone) || '';
+  if (params.get('email') || params.get('name')) history.replaceState(null, '', window.location.pathname);
+
+})();
+
+// Mostra il calendario: dopo il questionario oppure subito, per chi preferisce prenotare senza rispondere.
+function mostraCalendario(dalQuestionario) {
+  var bookingSection = document.getElementById('booking-section');
+  bookingSection.classList.remove('calendario-in-preparazione');
+  bookingSection.removeAttribute('aria-hidden');
+  bookingSection.style.display = 'block';
+  var salta = document.getElementById('salta-questionario');
+  if (salta) salta.style.display = 'none';
+  if (!dalQuestionario && typeof fbq !== 'undefined') fbq('trackCustom', 'PrenotaSenzaQuestionario');
+  setTimeout(function() {
+    bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 200);
+}
+
+function surveySelect(step, value, el) {
+  el.closest('.survey-options').querySelectorAll('.survey-option').forEach(function(o) {
+    o.classList.remove('selected');
+  });
+  el.classList.add('selected');
+  // In GHL i campi sono a scelta singola: va mandato il testo esatto dell'opzione, non il codice
+  surveyAnswers['s' + step] = el.textContent.trim();
+  setTimeout(function() {
+    if (step < 5) {
+      surveyGoTo(step + 1, step + 1);
+    } else {
+      surveyComplete();
+    }
+  }, 380);
+}
+
+function surveyGoTo(stepId, progressStep) {
+  document.querySelectorAll('.survey-step').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById('ss-' + stepId).classList.add('active');
+  var labels = { 1:'Domanda 1 di 5', 2:'Domanda 2 di 5', 3:'Domanda 3 di 5', 4:'Domanda 4 di 5', 5:'Domanda 5 di 5' };
+  document.getElementById('survey-progress-label').textContent = labels[progressStep] || '';
+  document.getElementById('survey-progress-bar').style.width = ((progressStep / 5) * 100) + '%';
+  document.getElementById('candidatura').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function surveyComplete() {
+  var payload = {
+    email: leadEmail,
+    name:  leadName,
+    phone: leadPhone,
+    funnel: 'evergreen',
+    s1: surveyAnswers.s1 || '',
+    s2: surveyAnswers.s2 || '',
+    s3: surveyAnswers.s3 || '',
+    s4: surveyAnswers.s4 || '',
+    s5: surveyAnswers.s5 || ''
+  };
+
+  var webhookUrl = 'https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/adeb6e90-a00c-4ffb-9d9b-dca89c828aca';
+  fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).catch(function(){});
+
+  document.getElementById('survey-progress-bar').style.width = '100%';
+  document.getElementById('survey-progress-label').textContent = '';
+  document.querySelectorAll('.survey-step').forEach(function(s) { s.classList.remove('active'); });
+
+  // "Schedule" parte solo a prenotazione confermata (pagina prenotato.html): qui segniamo solo il questionario.
+  if (typeof fbq !== 'undefined') fbq('track', 'SubmitApplication'); // evento standard: il nome personalizzato "QuestionarioCompletato" veniva bloccato da Meta
+  mostraCalendario(true);
+}
+</script>
+
+</body>
+</html>
