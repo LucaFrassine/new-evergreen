@@ -3,14 +3,15 @@ const assert = require('assert');
 const dir = require('path').join(__dirname, '..', 'api');
 process.env.STRIPE_SECRET_KEY = 'sk_test_x'; process.env.SUPABASE_URL = 'https://sb.test'; process.env.SUPABASE_SERVICE_ROLE_KEY = 'k'; process.env.GHL_API_KEY = 'g'; process.env.GHL_LOCATION_ID = 'L';
 const chiamate = [];
-let upgradeFallisce = false, giaUpgrade = false;
+let upgradeFallisce = false, giaUpgrade = false, segnato = false;
 global.fetch = async (url, o = {}) => {
   chiamate.push({ url, o });
   const ok = (j) => ({ ok: true, json: async () => j });
   if (url.includes('checkout/sessions') && o.method === 'POST') return ok({ url: 'https://checkout.stripe.com/x' });
-  if (url.includes('checkout/sessions/cs_test_')) return ok({ payment_status: 'paid', metadata: { funnel: 'gennaio', prodotti: 'kit,bump', nome: 'Mario' }, customer: 'cus_1', payment_intent: { payment_method: 'pm_1' }, amount_total: 7400, customer_details: { email: 'm@x.it' } });
+  if (url.includes('checkout/sessions/cs_test_')) return ok({ payment_status: 'paid', metadata: { funnel: 'gennaio', prodotti: 'kit,bump', nome: 'Mario' }, customer: 'cus_1', payment_intent: { id: 'pi_1', payment_method: 'pm_1', metadata: segnato ? { upgrade: 'pi_2' } : {} }, amount_total: 7400, customer_details: { email: 'm@x.it' } });
+  if (url.endsWith('/payment_intents/pi_1') && o.method === 'POST') { segnato = true; return ok({}); }
   if (url.includes('payment_intents/search')) return ok({ data: giaUpgrade ? [{}] : [] });
-  if (url.endsWith('/payment_intents')) return upgradeFallisce ? { ok: false, json: async () => ({ error: { code: 'authentication_required', message: 'auth' } }) } : ok({ status: 'succeeded' });
+  if (url.endsWith('/payment_intents')) return upgradeFallisce ? { ok: false, json: async () => ({ error: { code: 'authentication_required', message: 'auth' } }) } : ok({ id: 'pi_2', status: 'succeeded' });
   if (url.includes('/contacts/search/duplicate')) return ok({ contact: url.includes('nuovo') ? null : { id: 'c1' } });
   if (url.endsWith('/contacts/c1') && o.method === 'PUT') return ok({});
   if (url.includes('/object/sign/')) return ok({ signedURL: '/object/sign/materials/f?token=t' });
@@ -28,7 +29,9 @@ const req = (body, query) => ({ method: body ? 'POST' : 'GET', body, query: quer
   r = res(); await require(dir + '/materiali.js')(req(null, { s: "cs_test_x' OR" }), r); assert.equal(r.code, 404);
   r = res(); await require(dir + '/upgrade.js')(req({ s: 'cs_test_abcdefghijkl' }), r); assert.deepEqual(r.body, { ok: true });
   assert.equal(chiamate.filter(c => c.url.endsWith('/payment_intents')).at(-1).o.headers['Idempotency-Key'], 'upgrade-cs_test_abcdefghijkl');
-  upgradeFallisce = true; r = res(); await require(dir + '/upgrade.js')(req({ s: 'cs_test_abcdefghijkl' }), r); assert.equal(r.body.url, 'https://checkout.stripe.com/x');
+  assert(segnato); r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r); assert.equal(r.body.file.length, 7);
+  segnato = false; upgradeFallisce = true; r = res(); await require(dir + '/upgrade.js')(req({ s: 'cs_test_abcdefghijkl' }), r); assert.equal(r.body.url, 'https://checkout.stripe.com/x');
+  assert(decodeURIComponent(chiamate.filter(c => c.url.endsWith('checkout/sessions')).at(-1).o.body).includes('&u={CHECKOUT_SESSION_ID}'));
   giaUpgrade = true; upgradeFallisce = false; r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r); assert.equal(r.body.file.length, 7); assert.equal(r.body.completo, true);
   r = res(); await require(dir + '/domande.js')(req({ email: 'm@x.it', lavoro: 'Sì, part-time', tempo: '1-2 ore' }), r); assert.deepEqual(r.body, { ok: true });
   assert(chiamate.at(-1).o.body.includes('KlotPlNEfr6g1XcyLkvc') && chiamate.at(-1).o.body.includes('1-2 ore'));

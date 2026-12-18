@@ -4,7 +4,7 @@ const { PRODOTTI, acquisto, linkFirmato } = require('./_lib');
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   let a;
-  try { a = await acquisto(req.query.s); } catch (e) { a = null; }
+  try { a = await acquisto(req.query.s, req.query.u); } catch (e) { a = null; }
   if (!a) return res.status(404).json({ errore: 'Acquisto non trovato.' });
   try {
     const file = [];

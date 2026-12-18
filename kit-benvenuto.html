@@ -57,7 +57,8 @@ fbq('init','1453532389593829');fbq('track','PageView');
   var s = new URLSearchParams(location.search).get('s') || '';
   var box = document.getElementById('file');
   box.innerHTML = '<p class="muted" style="text-align:center">Carico i tuoi materiali…</p>';
-  fetch('/api/materiali?s=' + encodeURIComponent(s)).then(function (r) { return r.json(); }).then(function (j) {
+  var u = new URLSearchParams(location.search).get('u') || '';
+  fetch('/api/materiali?s=' + encodeURIComponent(s) + (u ? '&u=' + encodeURIComponent(u) : '')).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.file) throw new Error(j.errore);
     box.innerHTML = '';
     j.file.forEach(function (f) {

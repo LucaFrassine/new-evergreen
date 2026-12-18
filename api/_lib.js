@@ -40,14 +40,25 @@ async function stripe(metodo, percorso, dati, idempotenza) {
 
 const SESSIONE_VALIDA = /^cs_(test|live)_[A-Za-z0-9]{10,}$/;
 
+// Segna l'upgrade pagato sul pagamento del Kit: lo si legge subito, senza aspettare la ricerca di Stripe.
+const segnaUpgrade = (pi, idUpgrade) => stripe('POST', `payment_intents/${pi}`, { metadata: { upgrade: idUpgrade } });
+
 // Sessione di checkout pagata, con i prodotti comprati (kit, bump e, se c'è, l'upgrade pagato dopo).
-async function acquisto(s) {
+// u: sessione del pagamento dell'upgrade quando la banca ha chiesto la conferma (3D Secure).
+async function acquisto(s, u) {
   if (!SESSIONE_VALIDA.test(s || '')) return null;
   const sess = await stripe('GET', `checkout/sessions/${s}`, { expand: ['payment_intent'] });
   if (sess.payment_status !== 'paid' || sess.metadata?.funnel !== 'gennaio') return null;
   const prodotti = (sess.metadata.prodotti || 'kit').split(',');
-  const up = await stripe('GET', 'payment_intents/search', { query: `metadata['sessione']:'${s}' AND status:'succeeded'` });
-  if (up.data.length) prodotti.push('upgrade');
+  let up = !!sess.payment_intent?.metadata?.upgrade;
+  if (!up && SESSIONE_VALIDA.test(u || '')) {
+    const su = await stripe('GET', `checkout/sessions/${u}`, { expand: ['payment_intent'] });
+    up = su.payment_status === 'paid' && su.payment_intent?.metadata?.sessione === s;
+    if (up) await segnaUpgrade(sess.payment_intent.id, su.payment_intent.id);
+  }
+  // la ricerca di Stripe si aggiorna con circa un minuto di ritardo: resta come ultima verifica
+  if (!up) up = (await stripe('GET', 'payment_intents/search', { query: `metadata['sessione']:'${s}' AND status:'succeeded'` })).data.length > 0;
+  if (up) prodotti.push('upgrade');
   return { sess, prodotti };
 }
 
@@ -64,4 +75,4 @@ async function linkFirmato(percorso) {
 
 const origine = (req) => `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
 
-module.exports = { PRODOTTI, stripe, acquisto, linkFirmato, origine, SESSIONE_VALIDA };
+module.exports = { PRODOTTI, stripe, acquisto, segnaUpgrade, linkFirmato, origine, SESSIONE_VALIDA };
