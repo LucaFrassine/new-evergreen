@@ -92,13 +92,20 @@ async function trovaContatto(email) {
 
 // Tag dell'acquisto sulla scheda GHL (la crea se chi compra non c'è). In Automato i workflow partono da questi tag.
 const TAG = { kit: 'kit-gennaio', bump: 'kit-bump', upgrade: 'kit-completo' };
-async function taggaAcquisto(a) {
+// Prima il link personale ai materiali (campo «Link Kit gennaio»), poi i tag: così l'email del workflow trova già il link.
+const CAMPO_LINK = 'AaaNR35rNejNdRUCpqqZ';
+async function taggaAcquisto(a, base) {
   const email = (a.sess.customer_details?.email || '').trim().toLowerCase();
   if (!email) return;
   const tags = a.prodotti.map((p) => TAG[p]);
+  const customFields = [{ id: CAMPO_LINK, field_value: `${base}/kit-benvenuto.html?s=${a.sess.id}` }];
   const c = await trovaContatto(email);
-  if (c) await ghl('POST', `/contacts/${c.id}/tags`, { tags });
-  else await ghl('POST', '/contacts/', { locationId: process.env.GHL_LOCATION_ID, email, firstName: a.sess.metadata?.nome || '', tags, source: 'Kit gennaio (Stripe)' });
+  if (c) {
+    await ghl('PUT', `/contacts/${c.id}`, { customFields });
+    await ghl('POST', `/contacts/${c.id}/tags`, { tags });
+  } else {
+    await ghl('POST', '/contacts/', { locationId: process.env.GHL_LOCATION_ID, email, firstName: a.sess.metadata?.nome || '', tags, customFields, source: 'Kit gennaio (Stripe)' });
+  }
 }
 
 const origine = (req) => `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
