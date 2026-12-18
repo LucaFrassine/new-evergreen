@@ -97,7 +97,13 @@ Come funziona il venditore da remoto, in pratica:
 
 I settori che cercano venditori adesso: formazione online, immobiliare e affitti brevi, agenzie di marketing, servizi digitali per aziende, e-commerce, software, consulenza fiscale.
 
-[MOSTRA: i loghi o i nomi delle aziende partner, solo con il loro consenso]
+Qualche esempio, senza nomi:
+- un'agenzia di marketing che lavora con consulenti e aziende: ti passa appuntamenti già fissati, tu fai la chiamata e chiudi;
+- un'accademia sugli affitti brevi, quella che insegna a gestire appartamenti su Airbnb e Booking senza averli di proprietà;
+- un metodo per le imprese edili, per aiutarle a far firmare più preventivi;
+- una nutrizionista che vende percorsi online per la gravidanza.
+
+I nomi non li metto in un video pubblico: sono aziende che lavorano con me, e li vedi in chiamata, quando capiamo insieme se sei il profilo giusto.
 
 Ti dico anche quello che non è: non compri un magazzino, non investi in pubblicità, non crei un prodotto. Ti servono un telefono, un computer e un metodo.
 
@@ -144,9 +150,6 @@ Perché così poco? Perché voglio che tu provi il metodo prima di decidere qual
 
 E se un giorno decidi di fare il percorso completo con me, **quello che spendi nel Kit te lo scalo**, se entri entro 14 giorni.
 
-[SE LUCA CONFERMA LA GARANZIA]
-In più: se entro 30 giorni il Kit non ti è utile, mi scrivi e ti restituisco i 47 euro. Il rischio è mio.
-
 ## 9. LA RICHIESTA, UNA SOLA (15:30-16:30)
 
 Sotto questo video trovi il pulsante **«Voglio il Kit Seconda Entrata»**.
@@ -162,7 +165,7 @@ Ci vediamo dentro.
 ---
 
 ### Note per Luca
-- **[MOSTRA]**: servono i nomi o i loghi veri delle aziende partner, e il loro consenso a mostrarli. Senza, si dicono solo i settori.
+- **Aziende partner (decisione di Luca, 18/12):** nel video solo i settori e qualche indizio; i nomi li dice Luca in call.
 - **Testimonianze:** se possibile, metti dei pezzi dei video (Manuel e Mauro sono su YouTube).
-- **La garanzia di 30 giorni sul Kit** (Hormozi: per i prodotti economici la garanzia senza condizioni costa poco e convince molto) va confermata da Luca. Se non la confermi, la frase si toglie.
+- **Nessuna garanzia sui materiali** (decisione di Luca, 18/12).
 - Il copione è scritto «da dire». Va letto ad alta voce e adattato alle tue parole, poi passato con humanizer se serve.

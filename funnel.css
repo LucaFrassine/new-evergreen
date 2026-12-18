@@ -33,8 +33,6 @@ section{padding:48px 0}
 .prezzo .barrato{text-decoration:line-through;color:var(--muted);font-size:20px}
 .prezzo .ora{font-family:var(--h);font-size:56px;font-weight:800;color:var(--red);line-height:1}
 .prezzo .nota{color:var(--muted);font-size:14px}
-.garanzia{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:10px;padding:16px 18px;margin-top:18px;font-size:15px}
-.garanzia .ic{flex:0 0 40px;height:40px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
 .check{list-style:none;padding:0;margin:0 0 14px}.check li{padding-left:28px;position:relative;margin-bottom:8px}
 .check li:before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
 .sondaggio{background:#fff;border:1px solid #dcdee3;box-shadow:0 8px 28px rgba(13,13,16,.07);border-radius:10px;padding:18px 20px;margin:22px 0}
