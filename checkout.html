@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Completa l'ordine · Kit Seconda Entrata</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="funnel.css">
+<script src="funnel-config.js"></script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1453532389593829');fbq('track','PageView');
+</script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><div class="logo"><b>VENDORA</b>Luca Frassine</div><div class="help">Hai bisogno di aiuto? Scrivici su WhatsApp <a href="https://wa.me/393482596299">348 259 6299</a></div></div></div>
+<!-- Modulo d'ordine (Brunson: prodotto + aggiunta al carrello). Il pagamento avviene sulla pagina sicura di Stripe. -->
+<section style="background:var(--soft)">
+  <div class="wrap" style="max-width:620px">
+    <div class="eyebrow" style="text-align:center">Passo 1 di 2 · i tuoi dati</div>
+    <h1 style="font-size:clamp(30px,5vw,42px);text-align:center;margin:8px 0 20px">Completa l'ordine del Kit</h1>
+    <form class="card" id="ordine" novalidate>
+      <ul class="stack" style="margin-bottom:6px">
+        <li><div><b>Kit Seconda Entrata</b><span class="d">Manuale «Da Zero a Venditore» + Script del Primo Approccio</span></div><div class="v" style="color:var(--ink)">47 €</div></li>
+      </ul>
+      <label style="display:block;margin:16px 0 6px;font-weight:600">Nome</label>
+      <input id="nome" autocomplete="name" style="width:100%;padding:13px;border:1px solid var(--line);border-radius:6px;font:inherit">
+      <label style="display:block;margin:12px 0 6px;font-weight:600">Email (qui ricevi la ricevuta)</label>
+      <input id="email" type="email" autocomplete="email" required style="width:100%;padding:13px;border:1px solid var(--line);border-radius:6px;font:inherit">
+
+      <label id="box-bump" style="display:block;margin:20px 0;border:2px dashed var(--red);background:#fff6f7;border-radius:8px;padding:14px 16px;cursor:pointer">
+        <span style="display:flex;gap:10px;align-items:flex-start">
+          <input type="checkbox" id="bump" style="width:22px;height:22px;margin-top:2px;accent-color:var(--red)">
+          <span><b style="color:var(--red)">Sì, aggiungi gli script delle chiamate a 27 €.</b><br>
+          <span style="font-size:15px">Il Kit ti insegna ad aprire la telefonata. Con questi due script sai cosa dire anche quando chiami chi non ti conosce (chiamata a freddo) e chi ha già prenotato (chiamata calda), parola per parola. Li trovi solo qui.</span></span>
+        </span>
+      </label>
+
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:19px;border-top:1px solid var(--line);padding-top:12px;margin-bottom:16px"><span>Totale</span><span id="totale">47 €</span></div>
+
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:16px">
+        <input type="checkbox" id="consenso" style="width:18px;height:18px;margin-top:2px">
+        <span>Chiedo di ricevere subito i contenuti digitali e prendo atto che, una volta iniziato lo scaricamento, perdo il diritto di recesso (art. 59, lett. o, Codice del Consumo). Ho letto i <a href="https://docs.google.com/document/d/1V9-z7tf6dZW7sQOv6s7376In8VPD3TxdzeaU8ynjfuc/edit" rel="noopener">Termini e Condizioni</a>.</span>
+      </label>
+      <p id="errore" style="color:var(--red);font-weight:600;display:none"></p>
+      <button class="btn" type="submit" id="paga">Vai al pagamento sicuro<small>Carta, Apple Pay o Google Pay · pagina protetta di Stripe</small></button>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>I risultati dipendono dall'impegno, dall'esperienza e dalla situazione di ogni persona, e non sono garantiti. Vendere è una professione che richiede studio e pratica.</p>
+    <p><a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" rel="noopener">Privacy Policy</a> · <a href="https://docs.google.com/document/d/1V9-z7tf6dZW7sQOv6s7376In8VPD3TxdzeaU8ynjfuc/edit" rel="noopener">Termini e Condizioni</a></p>
+    <p>© 2026 Luca Frassine. Questo sito non fa parte di Meta e non è da essa approvato o sponsorizzato.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var lead = null; try { lead = JSON.parse(sessionStorage.getItem('eg_lead') || 'null'); } catch (e) {}
+  if (lead) { document.getElementById('nome').value = lead.name || ''; document.getElementById('email').value = lead.email || ''; }
+  var bump = document.getElementById('bump'), tot = document.getElementById('totale');
+  bump.addEventListener('change', function () { tot.textContent = bump.checked ? '74 €' : '47 €'; });
+  document.getElementById('ordine').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = document.getElementById('errore'), btn = document.getElementById('paga');
+    err.style.display = 'none';
+    if (!document.getElementById('consenso').checked) { err.textContent = 'Per continuare, spunta la casella sui contenuti digitali.'; err.style.display = 'block'; return; }
+    btn.disabled = true; btn.style.opacity = .7;
+    if (window.fbq) fbq('track', 'InitiateCheckout', { value: bump.checked ? 74 : 47, currency: 'EUR' });
+    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ bump: bump.checked, nome: document.getElementById('nome').value, email: document.getElementById('email').value, consenso: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j.url) location.href = j.url; else throw new Error(j.errore); })
+      .catch(function (e) { err.textContent = (e && e.message) || 'Qualcosa è andato storto. Riprova.'; err.style.display = 'block'; btn.disabled = false; btn.style.opacity = 1; });
+  });
+})();
+</script>
+</body>
+</html>

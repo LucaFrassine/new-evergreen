@@ -1,0 +1,19 @@
+// Consegna: dato l'acquisto (id della sessione Stripe), restituisce i link per scaricare i materiali comprati.
+const { PRODOTTI, acquisto, linkFirmato } = require('./_lib');
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  let a;
+  try { a = await acquisto(req.query.s); } catch (e) { a = null; }
+  if (!a) return res.status(404).json({ errore: 'Acquisto non trovato.' });
+  try {
+    const file = [];
+    for (const p of a.prodotti) for (const [nome, percorso] of PRODOTTI[p].file) file.push({ nome, url: await linkFirmato(percorso) });
+    res.status(200).json({
+      nome: a.sess.metadata.nome || '', email: a.sess.customer_details?.email || '',
+      prodotti: a.prodotti, totaleKit: a.sess.amount_total / 100, completo: a.prodotti.includes('upgrade'), file,
+    });
+  } catch (e) {
+    res.status(502).json({ errore: 'Materiali momentaneamente non disponibili. Scrivici su WhatsApp.' });
+  }
+};
