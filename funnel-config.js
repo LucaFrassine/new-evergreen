@@ -4,7 +4,7 @@ window.FUNNEL = {
   checkoutKit: 'checkout.html', // modulo d'ordine: Kit 47 € + aggiunta al carrello 27 €, poi Stripe
   calendarioAnalisi: '',  // calendario GHL dell'Analisi 1:1 (45 minuti, massimo 15 a settimana)
   candidatura: 'thankyou.html#candidatura', // per ora: il questionario e il calendario che esistono già
-  webhookSondaggio: ''    // webhook GHL per le 2 domande di domande.html (campi: email, name, phone, lavoro, tempo)
+  webhookSondaggio: '/api/domande'    // salva le 2 risposte di domande.html nei campi GHL «Lavoro gennaio» e «Tempo sera gennaio»
 };
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-link]').forEach(function (a) {
