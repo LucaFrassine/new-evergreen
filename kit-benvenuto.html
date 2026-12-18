@@ -67,7 +67,18 @@ fbq('init','1453532389593829');fbq('track','PageView');
       a.textContent = 'Scarica: ' + f.nome;
       box.appendChild(a);
     });
-    if (j.completo) document.getElementById('analisi').style.display = 'block';
+    if (j.completo) {
+      document.getElementById('analisi').style.display = 'block';
+      // calendario già compilato con i dati di chi ha comprato: deve solo scegliere l'orario
+      var lead = {}; try { lead = JSON.parse(sessionStorage.getItem('eg_lead') || '{}') || {}; } catch (e) {}
+      var parti = (j.nome || lead.name || '').trim().split(/\s+/), q = new URLSearchParams();
+      if (parti[0]) q.set('first_name', parti[0]);
+      if (parti.length > 1) q.set('last_name', parti.slice(1).join(' '));
+      if (j.email || lead.email) q.set('email', j.email || lead.email);
+      if (lead.phone) q.set('phone', lead.phone);
+      var cal = document.querySelector('[data-link="calendarioAnalisi"]');
+      if (cal && q.toString()) cal.href = window.FUNNEL.calendarioAnalisi + '?' + q.toString();
+    }
     // Purchase dell'upgrade (97 €) una volta sola per acquisto, anche dopo la conferma 3D Secure
     try {
       if (j.completo && window.fbq && !localStorage.getItem('eg_purchase_up_' + s)) {
