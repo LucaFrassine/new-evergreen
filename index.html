@@ -535,6 +535,9 @@ body.pop-aperto{overflow:hidden}
 
 <script>
 // Da dove arriva la persona (inserzione e UTM): salvato al primo arrivo, così resta anche se cambia pagina.
+var PERCORSO_NUOVO = (function(){ var q = new URLSearchParams(location.search).get('percorso');
+  try { if (q === 'nuovo') sessionStorage.setItem('eg_percorso', 'nuovo'); if (q === 'vecchio') sessionStorage.removeItem('eg_percorso');
+        return sessionStorage.getItem('eg_percorso') === 'nuovo'; } catch (e) { return q === 'nuovo'; } })();
 var ATTRIBUZIONE = (function() {
   var chiavi = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
   var salvata = null;
@@ -597,7 +600,8 @@ function optin(e, k){
     fbp: leggiCookie('_fbp'), fbc: leggiCookie('_fbc')
   };
   try { sessionStorage.setItem('eg_lead', JSON.stringify({ name: name, email: email, phone: phone })); } catch (err) {}
-  function avanti(){ window.location.href = 'thankyou.html'; }
+  // Percorso nuovo di gennaio (domande → video → Kit): per ora solo in prova, aprendo la landing con ?percorso=nuovo.
+  function avanti(){ window.location.href = PERCORSO_NUOVO ? 'domande.html' : 'thankyou.html'; }
   // Lo stesso webhook della pagina di prima: il workflow GHL crea il lead e manda il Lead a Meta (API di conversione).
   fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/e143354b-ca09-4520-bca9-7a04ec3e3be0', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
