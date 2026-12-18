@@ -50,10 +50,10 @@ a{color:inherit}
 .hero .sub{color:#c7cad2;font-size:clamp(16px,1.9vw,20px);max-width:42ch;margin-bottom:22px}
 .hcol{min-width:0}
 .herogrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:30px;row-gap:26px;align-items:start;
-  grid-template-areas:"head head" "vid form" "list list"}
+  grid-template-areas:"head head" "vid vid" "list list"}
 .hhead{grid-area:head;width:fit-content;max-width:100%}
 .hhead .sub{width:0;min-width:100%;max-width:none;margin-bottom:0}
-.hvid{grid-area:vid}
+.hvid{grid-area:vid;width:100%;max-width:680px;justify-self:center}
 .hform{grid-area:form;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
 .hform h3{margin-bottom:16px}
 .hlist{grid-area:list;border-top:1px solid #2a2b34;padding-top:24px}
@@ -160,7 +160,7 @@ h2{font-size:clamp(28px,4vw,42px);margin:10px 0 8px}
 
 @media(max-width:860px){
   .herogrid,.story{grid-template-columns:1fr}
-  .herogrid{grid-template-areas:"head" "vid" "form" "list"}
+  .herogrid{grid-template-areas:"head" "vid" "list"}
   .hlist .ul{grid-template-columns:1fr;gap:12px}
   .cards{grid-template-columns:1fr}
   .qual{grid-template-columns:1fr}
@@ -280,6 +280,16 @@ fbq('track','PageView');
 .cookie-banner{background:#000}
 .cookie-reject{color:#bbb;border-color:#555}
 .cookie-text{color:#aaa}
+.pop{position:fixed;inset:0;z-index:1000;background:rgba(5,6,10,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.pop[hidden]{display:none}
+.pop-box{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;animation:popin .2s ease}
+.pop-box h3{font-size:26px;margin:0 30px 6px 0;color:#fff}
+.pop-sub{font-size:15px;color:#b9bcc6;margin-bottom:14px}
+.pop-x{position:absolute;top:8px;right:10px;background:none;border:0;color:#b9bcc6;font-size:30px;line-height:1;cursor:pointer;padding:4px 8px}
+@keyframes popin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sticky-cta{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:900;width:calc(100% - 32px);max-width:420px;font-size:20px;padding:15px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s ease}
+.sticky-cta.on{transform:translate(-50%,0)}
+body.pop-aperto{overflow:hidden}
 </style>
 </head>
 <body>
@@ -300,26 +310,13 @@ fbq('track','PageView');
     </div>
 
     <div class="hvid">
-      <a class="video" href="#optin" aria-label="Guarda la video-guida">
+      <a class="video" href="#optin" data-popup aria-label="Guarda la video-guida">
         <div class="play"></div>
         <span>Guarda la video-guida</span>
       </a>
       <div class="proof nums"><div><b>40+</b>persone formate</div><div><b>360.000€</b>di contratti chiusi nel 2023</div><div><b>400.000€</b>di vendite mie dal 2024 al 2026</div></div>
-    </div>
-
-    <div class="card hform">
-      <h3>Accedi subito alla video-guida gratuita</h3>
-      <form onsubmit="return optin(event, 1)" novalidate>
-        <div class="f">
-          <input type="text" name="nome" id="nome1" placeholder="Nome completo" required>
-          <input type="email" name="email" id="email1" placeholder="La tua email" required>
-          <input type="tel" name="whatsapp" id="tel1" placeholder="Il tuo numero WhatsApp" required>
-        </div>
-        <label class="consent"><input type="checkbox" required> Ho letto la Privacy Policy e acconsento a essere ricontattato.</label>
-        <p class="errore" id="errore1" style="display:none;color:#C8102E;font-size:14px;margin:8px 0 0"></p>
-        <button class="btn block" type="submit" id="invia1">Guarda ora la video-guida gratuita</button>
-        <p class="micro">È gratis. Lasci nome, email e WhatsApp e la guardi subito. Zero spam.</p>
-      </form>
+      <a class="btn block" href="#optin" data-popup style="margin-top:18px">Guarda ora la video-guida gratuita</a>
+      <p class="micro" style="text-align:center;margin-top:8px">È gratis. Lasci nome, email e WhatsApp e la guardi subito.</p>
     </div>
 
     <div class="hlist">
@@ -396,7 +393,7 @@ fbq('track','PageView');
         <p>Le aziende con cui lavoro e che cercano commerciali adesso: cosa chiedono e come ci arrivi partendo da un lavoro dipendente.</p>
       </article>
     </div>
-    <div class="ctawrap"><a class="btn" href="#optin">Guarda ora la video-guida gratuita</a></div>
+    <div class="ctawrap"><a class="btn" href="#optin" data-popup>Guarda ora la video-guida gratuita</a></div>
   </div>
 </section>
 
@@ -454,7 +451,7 @@ fbq('track','PageView');
         <p>Nel tempo ho costruito un rapporto con aziende partner che cercano commerciali. Chi impara il metodo con me sa già dove metterlo in pratica.</p>
         <p><strong>Niente ville, niente orologi, niente promesse di migliaia di euro in una settimana.</strong></p>
         <p>Nella video-guida ti faccio vedere come funziona, quanto lavoro serve e chi l'ha già fatto.</p>
-        <div class="ctawrap" style="text-align:left"><a class="btn" href="#optin">Guarda ora la video-guida gratuita</a></div>
+        <div class="ctawrap" style="text-align:left"><a class="btn" href="#optin" data-popup>Guarda ora la video-guida gratuita</a></div>
       </div>
       <div class="rev">
         <div class="rcard"><div class="stelle" aria-label="5 stelle su 5">★★★★★</div><strong>Manuel Pierobon</strong><div class="chi">45 anni, Belluno · dipendente su turni, sposato con due bambini</div><p class="frase">«Avevo provato percorsi molto teorici che non riuscivo mai a portare a termine, perché il tempo è poco. Qui la teoria è poca e la pratica sono le videochiamate di role play con Luca, che ti corregge. Non serve essere un chiacchierone: venditore si può diventare. Ed è una cosa che posso fare anche facendo già un lavoro a tempo pieno.»</p><a class="vt" href="https://youtu.be/MEFPuR38Dkc" target="_blank" rel="noopener">Guarda la sua testimonianza →</a></div>
@@ -484,7 +481,7 @@ fbq('track','PageView');
         <div class="bbody"><h3>Un messaggio di Luca su WhatsApp</h3><p>Ti chiede da dove parti e ti indica il primo passo.</p></div>
       </div>
     </div>
-    <div class="ctawrap"><a class="btn" href="#optin">Guarda ora la video-guida gratuita</a></div>
+    <div class="ctawrap"><a class="btn" href="#optin" data-popup>Guarda ora la video-guida gratuita</a></div>
   </div>
 </section>
 
@@ -495,23 +492,33 @@ fbq('track','PageView');
     <h2>Pronto a costruirti una seconda entrata senza lasciare il posto?</h2>
     <p class="lead">Lascia i tuoi dati e guarda subito la video-guida gratuita. Poi, se sei il profilo giusto, potrai candidarti per parlare direttamente con Luca.</p>
     <div style="max-width:460px;margin:0 auto">
-      <div class="card">
-        <form onsubmit="return optin(event, 2)" novalidate>
-          <div class="f">
-            <input type="text" name="nome" id="nome2" placeholder="Nome completo" required>
-            <input type="email" name="email" id="email2" placeholder="La tua email" required>
-            <input type="tel" name="whatsapp" id="tel2" placeholder="Il tuo numero WhatsApp" required>
-          </div>
-          <label class="consent"><input type="checkbox" required> Ho letto la Privacy Policy e acconsento a essere ricontattato.</label>
-          <p class="errore" id="errore2" style="display:none;color:#C8102E;font-size:14px;margin:8px 0 0"></p>
-        <button class="btn block" type="submit" id="invia2">Guarda ora la video-guida gratuita</button>
-          <p class="micro">100% gratuito. Zero spam. Accesso immediato.</p>
-        </form>
-      </div>
+      <a class="btn block" href="#optin" data-popup>Guarda ora la video-guida gratuita</a>
+      <p class="micro">100% gratuito. Zero spam. Accesso immediato.</p>
     </div>
     <div class="sign">Luca Frassine</div>
   </div>
 </section>
+
+<!-- POPUP DI ISCRIZIONE: si apre cliccando il video o qualsiasi pulsante -->
+<div class="pop" id="popup" role="dialog" aria-modal="true" aria-labelledby="pop-t" hidden>
+  <div class="pop-box card">
+    <button type="button" class="pop-x" aria-label="Chiudi" data-chiudi>&times;</button>
+    <h3 id="pop-t">Dove ti mando la video-guida?</h3>
+    <p class="pop-sub">Lascia i tuoi dati e la guardi subito. Insieme ricevi la guida PDF e la scheda sul lavoro dipendente.</p>
+    <form onsubmit="return optin(event, 1)" novalidate>
+      <div class="f">
+        <input type="text" name="nome" id="nome1" placeholder="Nome completo" autocomplete="name" required>
+        <input type="email" name="email" id="email1" placeholder="La tua email" autocomplete="email" required>
+        <input type="tel" name="whatsapp" id="tel1" placeholder="Il tuo numero WhatsApp" autocomplete="tel" required>
+      </div>
+      <label class="consent"><input type="checkbox" required><span>Ho letto la <a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" target="_blank" rel="noopener">Privacy Policy</a> e acconsento a essere ricontattato.</span></label>
+      <p class="errore" id="errore1" style="display:none;color:#C8102E;font-size:14px;margin:8px 0 0"></p>
+      <button class="btn block" type="submit" id="invia1">Guarda ora la video-guida gratuita</button>
+      <p class="micro">È gratis. Zero spam. Accesso immediato.</p>
+    </form>
+  </div>
+</div>
+<a class="btn sticky-cta" id="sticky-cta" href="#optin" data-popup>Guarda la video-guida gratuita</a>
 
 <!-- FOOTER -->
 <footer class="foot"><div class="wrap">
@@ -597,7 +604,20 @@ function optin(e, k){
   }).then(avanti).catch(avanti);
   return false;
 }
-document.querySelectorAll('a[href^="#"]').forEach(function(a){
+// Popup di iscrizione: lo aprono il video e tutti i pulsanti con data-popup.
+var POPUP = document.getElementById('popup');
+function apriPopup(ev){ if(ev) ev.preventDefault(); POPUP.hidden = false; document.body.classList.add('pop-aperto');
+  setTimeout(function(){ document.getElementById('nome1').focus(); }, 50);
+  if (window.fbq && !apriPopup.fatto) { fbq('trackCustom', 'AperturaModulo'); apriPopup.fatto = true; } }
+function chiudiPopup(){ POPUP.hidden = true; document.body.classList.remove('pop-aperto'); }
+document.querySelectorAll('[data-popup]').forEach(function(a){ a.addEventListener('click', apriPopup); });
+POPUP.addEventListener('click', function(ev){ if (ev.target === POPUP || ev.target.hasAttribute('data-chiudi')) chiudiPopup(); });
+document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && !POPUP.hidden) chiudiPopup(); });
+// Pulsante sempre visibile: compare quando il video esce dallo schermo.
+(function(){ var sticky = document.getElementById('sticky-cta'), video = document.querySelector('.hvid');
+  if (!('IntersectionObserver' in window)) { sticky.classList.add('on'); return; }
+  new IntersectionObserver(function(e){ sticky.classList.toggle('on', !e[0].isIntersecting); }).observe(video); })();
+document.querySelectorAll('a[href^="#"]:not([data-popup])').forEach(function(a){
   a.addEventListener('click',function(ev){var t=document.querySelector(a.getAttribute('href'));if(t){ev.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
 });
 </script>
