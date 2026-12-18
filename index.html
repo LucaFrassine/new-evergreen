@@ -295,6 +295,31 @@ fbq('track','PageView');
 .sticky-cta{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:900;width:calc(100% - 32px);max-width:420px;font-size:20px;padding:15px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s ease}
 .sticky-cta.on{transform:translate(-50%,0)}
 body.pop-aperto{overflow:hidden}
+
+/* Tema chiaro: testo scuro su sfondo chiaro si legge al sole, al buio e col cielo nuvolo (18/12) */
+.topbar{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.topbar .help{color:#4a4e56}.topbar .help b{color:var(--ink)}
+.hero{background:linear-gradient(180deg,#fff1f3 0%,#fff 75%);color:var(--ink)}
+.badge{background:#fde8eb;border-color:#f1aab6;color:#9c0c23}
+.hero .sub,.proof{color:#3d4048}
+.ul li{color:#2b2d33}
+.nums b{color:var(--ink)}
+.card{background:#fff;border-color:#dcdee3;box-shadow:0 8px 28px rgba(13,13,16,.07)}
+section.dark{background:#fbf6f4;color:var(--ink)}
+.dark .lead,.dark p{color:#3d4048}
+.final h2{color:var(--ink)}.final .lead{color:#3d4048}
+form input[type=text],form input[type=email],form input[type=tel]{background:#fff;border:1px solid #b9bdc6;color:var(--ink)}
+form input::placeholder{color:#6b6f76}
+.consent{color:#4a4e56}.micro{color:#4a4e56}
+.btag .k{color:#5f636b}
+.foot{background:#f4f5f7;color:#4a4e56}.foot a{color:#4a4e56}.disc{color:#5f636b}
+.pop-box h3{color:var(--ink)}.pop-sub{color:#4a4e56}.pop-x{color:#4a4e56}
+.cookie-banner{background:#fff;border-top:3px solid var(--red)}.cookie-text{color:#3d4048}.cookie-text strong{color:var(--ink)}
+.cookie-reject{color:#3d4048;border-color:#b9bdc6}
+.hero .red,.hero .eyebrow,.dark .red,.dark .eyebrow{color:var(--red)}
+.qbox.yes{background:#effaf4;border:1px solid #bfe6cf;color:var(--ink)}
+.btag{background:#fde8eb;color:var(--ink)}.btag .k{color:#5f636b}
+.qbox.yes .qlist li::before{color:#12805c}
 </style>
 </head>
 <body>
@@ -370,9 +395,9 @@ body.pop-aperto{overflow:hidden}
 <section class="dark center">
   <div class="wrap">
     <span class="eyebrow">Cosa ti serve per iniziare</span>
-    <h2 style="color:#fff">Un telefono, un computer e la voglia di imparare un metodo</h2>
-    <p class="lead" style="color:#c7cad2;margin-inline:auto">Niente magazzino, niente investimenti in pubblicità, niente prodotto da creare. La vendita da remoto si fa al telefono e da computer. Il resto si impara, passo dopo passo.</p>
-    <p class="lead" style="color:#c7cad2;margin-inline:auto">Per imparare bastano <b style="color:#fff">3-4 ore a settimana</b>. Per vendere si parte da un'ora la sera.</p>
+    <h2>Un telefono, un computer e la voglia di imparare un metodo</h2>
+    <p class="lead" style="margin-inline:auto">Niente magazzino, niente investimenti in pubblicità, niente prodotto da creare. La vendita da remoto si fa al telefono e da computer. Il resto si impara, passo dopo passo.</p>
+    <p class="lead" style="margin-inline:auto">Per imparare bastano <b>3-4 ore a settimana</b>. Per vendere si parte da un'ora la sera.</p>
   </div>
 </section>
 
@@ -381,10 +406,10 @@ body.pop-aperto{overflow:hidden}
 <section class="dark">
   <div class="wrap center">
     <span class="eyebrow">Cosa cambia davvero</span>
-    <h2 style="color:#fff">Cosa cambia quando la seconda entrata esiste</h2>
-    <p class="lead" style="color:#c7cad2;margin-inline:auto">Immagina una giornata normale: finisci il turno, apri il computer a casa e fai le tue chiamate nelle ore che scegli tu. Ogni provvigione che incassi è un'entrata che non dipende dal tuo capo.</p>
-    <p class="lead" style="color:#c7cad2;margin:14px auto 0">A fine mese smetti di tirare la cinghia e dormi più sereno. Hai una competenza tua, che nessuno ti può togliere, e la calma di sapere che se qualcosa va storto te la cavi lo stesso.</p>
-    <p class="lead" style="color:#c7cad2;margin:14px auto 0">E quello che conta di più: smetti di dipendere da un solo stipendio. Puoi scegliere come vivere le tue giornate, esserci per le persone a cui tieni e guardare ai prossimi anni senza l'ansia dei soldi addosso.</p>
+    <h2>Cosa cambia quando la seconda entrata esiste</h2>
+    <p class="lead" style="margin-inline:auto">Immagina una giornata normale: finisci il turno, apri il computer a casa e fai le tue chiamate nelle ore che scegli tu. Ogni provvigione che incassi è un'entrata che non dipende dal tuo capo.</p>
+    <p class="lead" style="margin:14px auto 0">A fine mese smetti di tirare la cinghia e dormi più sereno. Hai una competenza tua, che nessuno ti può togliere, e la calma di sapere che se qualcosa va storto te la cavi lo stesso.</p>
+    <p class="lead" style="margin:14px auto 0">E quello che conta di più: smetti di dipendere da un solo stipendio. Puoi scegliere come vivere le tue giornate, esserci per le persone a cui tieni e guardare ai prossimi anni senza l'ansia dei soldi addosso.</p>
   </div>
 </section>
 
@@ -502,7 +527,7 @@ body.pop-aperto{overflow:hidden}
 
 <!-- FOOTER -->
 <footer class="foot"><div class="wrap">
-  <div class="logo" style="justify-content:center;color:#fff"><b>VENDORA</b><span>Luca Frassine</span></div>
+  <div class="logo" style="justify-content:center"><b>VENDORA</b><span>Luca Frassine</span></div>
   <div class="flinks">
     <a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" target="_blank" rel="noopener">Privacy Policy</a>
     <a href="https://docs.google.com/document/d/1V9-z7tf6dZW7sQOv6s7376In8VPD3TxdzeaU8ynjfuc/edit" target="_blank" rel="noopener">Termini e Condizioni</a>
