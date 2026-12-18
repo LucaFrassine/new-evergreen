@@ -14,6 +14,7 @@ global.fetch = async (url, o = {}) => {
   if (url.endsWith('/payment_intents')) return upgradeFallisce ? { ok: false, json: async () => ({ error: { code: 'authentication_required', message: 'auth' } }) } : ok({ id: 'pi_2', status: 'succeeded' });
   if (url.includes('/contacts/search/duplicate')) return ok({ contact: url.includes('nuovo') ? null : { id: 'c1' } });
   if (url.endsWith('/contacts/c1') && o.method === 'PUT') return ok({});
+  if (url.endsWith('/contacts/c1/tags')) return ok({});
   if (url.includes('/object/sign/')) return ok({ signedURL: '/object/sign/materials/f?token=t' });
   throw new Error('url inattesa ' + url);
 };
@@ -25,7 +26,8 @@ const req = (body, query) => ({ method: body ? 'POST' : 'GET', body, query: quer
   assert.equal(r.code, 200); const corpo = decodeURIComponent(chiamate.at(-1).o.body);
   assert(corpo.includes('line_items[1][price_data][unit_amount]=2700') && corpo.includes('setup_future_usage]=off_session') && corpo.includes('upgrade.html?s={CHECKOUT_SESSION_ID}'));
   r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r);
-  assert.equal(r.code, 200); assert.equal(r.body.file.length, 4); assert.equal(r.body.completo, false); assert.equal(r.body.totaleKit, 74);
+  assert.equal(r.code, 200); assert.equal(r.body.file.length, 4);
+  assert.deepEqual(JSON.parse(chiamate.find(c => c.url.endsWith('/contacts/c1/tags')).o.body).tags, ['kit-gennaio', 'kit-bump']); assert.equal(r.body.completo, false); assert.equal(r.body.totaleKit, 74);
   r = res(); await require(dir + '/materiali.js')(req(null, { s: "cs_test_x' OR" }), r); assert.equal(r.code, 404);
   r = res(); await require(dir + '/upgrade.js')(req({ s: 'cs_test_abcdefghijkl' }), r); assert.deepEqual(r.body, { ok: true });
   assert.equal(chiamate.filter(c => c.url.endsWith('/payment_intents')).at(-1).o.headers['Idempotency-Key'], 'upgrade-cs_test_abcdefghijkl');

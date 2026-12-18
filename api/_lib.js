@@ -73,6 +73,34 @@ async function linkFirmato(percorso) {
   return `${base}/storage/v1${signedURL}`;
 }
 
+// GoHighLevel (Automato): variabili GHL_API_KEY e GHL_LOCATION_ID.
+const GHL = 'https://services.leadconnectorhq.com';
+async function ghl(metodo, percorso, corpo) {
+  const r = await fetch(GHL + percorso, {
+    method: metodo,
+    headers: { Authorization: `Bearer ${process.env.GHL_API_KEY}`, Version: '2021-07-28', 'Content-Type': 'application/json' },
+    body: corpo ? JSON.stringify(corpo) : undefined,
+  });
+  if (!r.ok) throw new Error(`GHL ${r.status}`);
+  return r.json();
+}
+
+async function trovaContatto(email) {
+  const q = new URLSearchParams({ locationId: process.env.GHL_LOCATION_ID, email });
+  return (await ghl('GET', `/contacts/search/duplicate?${q}`)).contact;
+}
+
+// Tag dell'acquisto sulla scheda GHL (la crea se chi compra non c'è). In Automato i workflow partono da questi tag.
+const TAG = { kit: 'kit-gennaio', bump: 'kit-bump', upgrade: 'kit-completo' };
+async function taggaAcquisto(a) {
+  const email = (a.sess.customer_details?.email || '').trim().toLowerCase();
+  if (!email) return;
+  const tags = a.prodotti.map((p) => TAG[p]);
+  const c = await trovaContatto(email);
+  if (c) await ghl('POST', `/contacts/${c.id}/tags`, { tags });
+  else await ghl('POST', '/contacts/', { locationId: process.env.GHL_LOCATION_ID, email, firstName: a.sess.metadata?.nome || '', tags, source: 'Kit gennaio (Stripe)' });
+}
+
 const origine = (req) => `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
 
-module.exports = { PRODOTTI, stripe, acquisto, segnaUpgrade, linkFirmato, origine, SESSIONE_VALIDA };
+module.exports = { PRODOTTI, stripe, acquisto, segnaUpgrade, ghl, trovaContatto, taggaAcquisto, linkFirmato, origine, SESSIONE_VALIDA };

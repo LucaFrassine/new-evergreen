@@ -1,28 +1,13 @@
 // Le 2 domande di domande.html: scrive le risposte sulla scheda del contatto in GHL (Automato), cercata per email.
 // Aggiorna solo contatti che esistono già (creati dall'iscrizione), non ne crea di nuovi.
 // Variabili d'ambiente su Vercel: GHL_API_KEY, GHL_LOCATION_ID.
-const GHL = 'https://services.leadconnectorhq.com';
 const CAMPI = { lavoro: 'KlotPlNEfr6g1XcyLkvc', tempo: 'MLXOmu4M6Pq7yhk9jYMH' }; // «Lavoro gennaio», «Tempo sera gennaio»
 const RISPOSTE = {
   lavoro: ['Sì, dipendente a tempo pieno', 'Sì, part-time', 'Sono autonomo', 'Al momento no'],
   tempo: ['Meno di 1 ora', '1-2 ore', 'Più di 2 ore'],
 };
+const { ghl, trovaContatto } = require('./_lib');
 const attendi = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function ghl(metodo, percorso, corpo) {
-  const r = await fetch(GHL + percorso, {
-    method: metodo,
-    headers: { Authorization: `Bearer ${process.env.GHL_API_KEY}`, Version: '2021-07-28', 'Content-Type': 'application/json' },
-    body: corpo ? JSON.stringify(corpo) : undefined,
-  });
-  if (!r.ok) throw new Error(`GHL ${r.status}`);
-  return r.json();
-}
-
-async function trovaContatto(email) {
-  const q = new URLSearchParams({ locationId: process.env.GHL_LOCATION_ID, email });
-  return (await ghl('GET', `/contacts/search/duplicate?${q}`)).contact;
-}
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
