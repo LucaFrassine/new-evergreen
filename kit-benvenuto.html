@@ -68,6 +68,13 @@ fbq('init','1453532389593829');fbq('track','PageView');
       box.appendChild(a);
     });
     if (j.completo) document.getElementById('analisi').style.display = 'block';
+    // Purchase dell'upgrade (97 €) una volta sola per acquisto, anche dopo la conferma 3D Secure
+    try {
+      if (j.completo && window.fbq && !localStorage.getItem('eg_purchase_up_' + s)) {
+        fbq('track', 'Purchase', { value: 97, currency: 'EUR', content_name: 'Kit Completo' });
+        localStorage.setItem('eg_purchase_up_' + s, '1');
+      }
+    } catch (e) {}
   }).catch(function (e) {
     box.innerHTML = '<p style="text-align:center;color:#ffb3bd">' + ((e && e.message) || 'Acquisto non trovato.') + ' Scrivici su WhatsApp al 348 259 6299 e ti mandiamo tutto.</p>';
   });
