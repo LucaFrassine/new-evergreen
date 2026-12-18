@@ -1,5 +1,5 @@
 /* Stile comune delle pagine dello step 3 (video, upgrade, benvenuto). Stessi colori e caratteri della landing. */
-:root{--red:#C8102E;--red-dark:#9c0c23;--ink:#0d0d10;--muted:#5f636b;--soft:#f4f5f7;--line:#e6e7ea;--dark:#0c0d12;--dark2:#15161d;--ok:#12805c;
+:root{--red:#C8102E;--red-dark:#9c0c23;--ink:#0d0d10;--muted:#4a4e56;--soft:#f4f5f7;--line:#e6e7ea;--dark:#0c0d12;--dark2:#15161d;--ok:#12805c;
   --h:"Barlow Condensed",Impact,sans-serif;--b:"Barlow",system-ui,Arial,sans-serif}
 *{box-sizing:border-box}html,body{margin:0}
 body{font-family:var(--b);color:var(--ink);background:#fff;line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
@@ -49,7 +49,7 @@ section{padding:48px 0}
 .cit{border-left:3px solid var(--red);padding:4px 0 4px 16px;margin:18px 0;font-style:italic}
 .cit .chi{font-style:normal;font-size:14px;color:var(--muted);margin-top:6px}
 .daconfigurare{display:none}
-footer{background:var(--dark);color:#8a8d96;font-size:13px;padding:28px 0;text-align:center}
+footer{background:var(--dark);color:#b9bcc6;font-size:13px;padding:28px 0;text-align:center}
 footer a{color:#b9bcc6}
 .sotto-video{display:block;margin-top:12px;padding:12px 14px;border:1px solid rgba(200,16,46,.5);border-radius:8px;background:rgba(200,16,46,.12);color:#fff;text-align:center;font-size:16px;text-decoration:none}
 .sotto-video span{color:var(--red);font-weight:700;margin-left:4px}
@@ -63,3 +63,5 @@ footer a{color:#b9bcc6}
 }
 @media (max-width:600px){section{padding:36px 0}.prezzo .ora{font-size:46px}.btn{font-size:21px}}
 @media (max-width:600px){.stack .v{white-space:normal;text-align:right;max-width:32%;min-width:4.2em;font-size:14px}.sotto-video{max-width:420px;margin-inline:auto}}
+/* Al sole: rosso più chiaro sugli sfondi neri, grigi più scuri sul bianco, testi piccoli più chiari sul nero */
+.hero .red,.hero .eyebrow,.dark .red,.dark .eyebrow,.scuro .red,.scuro .eyebrow{color:#ff5a6e}
