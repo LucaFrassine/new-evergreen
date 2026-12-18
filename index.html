@@ -245,9 +245,11 @@ h2{font-size:clamp(28px,4vw,42px);margin:10px 0 8px}
 }
 .cookie-reject:hover { color: #666; border-color: #333; }
 @media (max-width: 600px) {
-  .cookie-banner { flex-direction: column; padding: 18px 20px; gap: 14px; }
-  .cookie-actions { flex-direction: row; width: 100%; }
-  .cookie-accept, .cookie-reject { flex: 1; }
+  /* compatto: sul telefono non deve coprire titolo e pulsante della prima schermata */
+  .cookie-banner { flex-direction: row; align-items: center; padding: 10px 12px; gap: 10px; }
+  .cookie-text { font-size: 11px; line-height: 1.35; }
+  .cookie-actions { flex-direction: column; gap: 6px; flex: none; }
+  .cookie-accept, .cookie-reject { padding: 8px 12px; font-size: 12px; }
 }
 </style>
 <!-- Meta Pixel -->
@@ -372,31 +374,6 @@ body.pop-aperto{overflow:hidden}
 </section>
 
 <!-- 3 CARDS -->
-<section class="soft">
-  <div class="wrap center">
-    <span class="eyebrow">In questa video-guida gratuita</span>
-    <h2>Ti mostro, passo dopo passo</h2>
-    <div class="cards">
-      <article class="pcard">
-        <div class="n">01</div>
-        <h3>La seconda entrata senza mollare il posto</h3>
-        <p>Perché puoi costruirla la sera, da casa, accanto al tuo lavoro.</p>
-      </article>
-      <article class="pcard">
-        <div class="n">02</div>
-        <h3>Un metodo da seguire, telefonata dopo telefonata</h3>
-        <p>In cosa consiste la vendita da remoto e perché funziona anche se non hai mai venduto: una sequenza precisa e gli script pronti per ogni telefonata.</p>
-      </article>
-      <article class="pcard">
-        <div class="n">03</div>
-        <h3>Le aziende partner che cercano commerciali</h3>
-        <p>Le aziende con cui lavoro e che cercano commerciali adesso: cosa chiedono e come ci arrivi partendo da un lavoro dipendente.</p>
-      </article>
-    </div>
-    <div class="ctawrap"><a class="btn" href="#optin" data-popup>Guarda ora la video-guida gratuita</a></div>
-  </div>
-</section>
-
 <!-- COSA CAMBIA -->
 <section class="dark">
   <div class="wrap center">
@@ -507,7 +484,7 @@ body.pop-aperto{overflow:hidden}
     <p class="pop-sub">Lascia i tuoi dati e la guardi subito. Insieme ricevi la guida PDF e la scheda sul lavoro dipendente.</p>
     <form onsubmit="return optin(event, 1)" novalidate>
       <div class="f">
-        <input type="text" name="nome" id="nome1" placeholder="Nome completo" autocomplete="name" required>
+        <input type="text" name="nome" id="nome1" placeholder="Il tuo nome" autocomplete="name" required>
         <input type="email" name="email" id="email1" placeholder="La tua email" autocomplete="email" required>
         <input type="tel" name="whatsapp" id="tel1" placeholder="Il tuo numero WhatsApp" autocomplete="tel" required>
       </div>
@@ -620,7 +597,9 @@ document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && !P
 // Pulsante sempre visibile: compare quando il video esce dallo schermo.
 (function(){ var sticky = document.getElementById('sticky-cta'), video = document.querySelector('.hvid');
   if (!('IntersectionObserver' in window)) { sticky.classList.add('on'); return; }
-  new IntersectionObserver(function(e){ sticky.classList.toggle('on', !e[0].isIntersecting); }).observe(video); })();
+  var vis = {}; var io = new IntersectionObserver(function(e){ e.forEach(function(x){ vis[x.target.id || 'v'] = x.isIntersecting; });
+    sticky.classList.toggle('on', !vis.v && !vis.optin); });
+  io.observe(video); io.observe(document.getElementById('optin')); })();
 document.querySelectorAll('a[href^="#"]:not([data-popup])').forEach(function(a){
   a.addEventListener('click',function(ev){var t=document.querySelector(a.getAttribute('href'));if(t){ev.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
 });

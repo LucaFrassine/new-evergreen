@@ -62,3 +62,4 @@ footer a{color:#b9bcc6}
   footer{padding-bottom:90px}
 }
 @media (max-width:600px){section{padding:36px 0}.prezzo .ora{font-size:46px}.btn{font-size:21px}}
+@media (max-width:600px){.stack .v{white-space:normal;text-align:right;max-width:32%;font-size:14px}.sotto-video{max-width:420px;margin-inline:auto}}
