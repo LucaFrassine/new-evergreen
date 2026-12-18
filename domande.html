@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Due domande prima della video-guida · Luca Frassine</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="funnel.css">
+<script src="funnel-config.js"></script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1453532389593829');fbq('track','PageView');
+</script>
+</head>
+<body class="scuro" style="min-height:100vh">
+<div class="topbar"><div class="wrap"><div class="logo"><b>VENDORA</b>Luca Frassine</div><div class="help">Hai bisogno di aiuto? Scrivici su WhatsApp <a href="https://wa.me/393482596299">348 259 6299</a></div></div></div>
+<!-- Pagina subito dopo l'iscrizione: 2 domande (lavoro e tempo la sera), poi la video-guida. Le risposte vanno in GHL. -->
+<section>
+  <div class="wrap" style="max-width:640px">
+    <div class="eyebrow">Ultimo passo · 5 secondi</div>
+    <h1 style="font-size:clamp(30px,5vw,44px);margin:10px 0 8px">Due domande e <span class="red">la video-guida è tua</span>.</h1>
+    <p class="muted">Così ti mando solo quello che serve davvero a te.</p>
+    <div class="sondaggio">
+      <div class="q">1. Oggi lavori?</div>
+      <div class="opzioni" data-q="lavoro">
+        <button type="button">Sì, dipendente a tempo pieno</button><button type="button">Sì, part-time</button><button type="button">Sono autonomo</button><button type="button">Al momento no</button>
+      </div>
+      <div class="q">2. Quanto tempo libero hai la sera?</div>
+      <div class="opzioni" data-q="tempo">
+        <button type="button">Meno di 1 ora</button><button type="button">1-2 ore</button><button type="button">Più di 2 ore</button>
+      </div>
+      <div class="grazie-sondaggio" id="grazie">Perfetto, ti porto alla video-guida…</div>
+    </div>
+    <p style="text-align:center;margin-top:26px"><a href="video.html" id="salta" class="muted" style="font-size:13px">Salta e vai al video</a></p>
+  </div>
+</section>
+<script>
+(function () {
+  var lead = null; try { lead = JSON.parse(sessionStorage.getItem('eg_lead') || 'null'); } catch (e) {}
+  var risposte = {};
+  document.querySelectorAll('.opzioni').forEach(function (gruppo) {
+    gruppo.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        gruppo.querySelectorAll('button').forEach(function (x) { x.classList.remove('sel'); });
+        b.classList.add('sel');
+        risposte[gruppo.getAttribute('data-q')] = b.textContent.trim();
+        if (risposte.lavoro && risposte.tempo) fatto();
+      });
+    });
+  });
+  function vai () { location.href = 'video.html'; }
+  function fatto () {
+    document.getElementById('grazie').style.display = 'block';
+    try { sessionStorage.setItem('eg_sondaggio', JSON.stringify(risposte)); } catch (e) {}
+    if (window.fbq) fbq('trackCustom', 'DomandeCompletate', risposte);
+    var url = window.FUNNEL.webhookSondaggio;
+    if (!url || !lead) return setTimeout(vai, 700);
+    // si va al video quando GHL ha ricevuto le risposte (al massimo 3 secondi di attesa)
+    var t = setTimeout(vai, 3000);
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: lead.email || '', name: lead.name || '', phone: lead.phone || '', funnel: 'gennaio', lavoro: risposte.lavoro, tempo: risposte.tempo })
+    }).then(function () { clearTimeout(t); vai(); }).catch(function () { clearTimeout(t); vai(); });
+  }
+  document.getElementById('salta').addEventListener('click', function () { if (window.fbq) fbq('trackCustom', 'DomandeSaltate'); });
+})();
+</script>
+</body>
+</html>
