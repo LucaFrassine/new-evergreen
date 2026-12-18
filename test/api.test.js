@@ -23,6 +23,7 @@ const req = (body, query) => ({ method: body ? 'POST' : 'GET', body, query: quer
 (async () => {
   let r = res(); await require(dir + '/checkout.js')(req({ bump: true, email: 'm@x.it', consenso: false }), r); assert.equal(r.code, 400);
   r = res(); await require(dir + '/checkout.js')(req({ bump: true, email: 'm@x.it', nome: 'Mario', consenso: true }), r);
+  assert(decodeURIComponent(chiamate.filter(c => c.url.endsWith('checkout/sessions')).at(-1).o.body).includes('custom_text[submit][message]=Pagamento unico'));
   assert.equal(r.code, 200); const corpo = decodeURIComponent(chiamate.at(-1).o.body);
   assert(corpo.includes('line_items[1][price_data][unit_amount]=2700') && corpo.includes('setup_future_usage]=off_session') && corpo.includes('upgrade.html?s={CHECKOUT_SESSION_ID}'));
   r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r);

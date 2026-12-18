@@ -19,6 +19,8 @@ module.exports = async (req, res) => {
       line_items: righe,
       payment_intent_data: { setup_future_usage: 'off_session', metadata: { funnel: 'gennaio', prodotti: prodotti.join(',') } },
       metadata: { funnel: 'gennaio', prodotti: prodotti.join(','), nome: String(nome || '').slice(0, 100), consenso_recesso: 'si' },
+      // Stripe aggiunge da solo la frase sui «pagamenti futuri» perché la carta resta salvata: spieghiamo subito cosa vuol dire
+      custom_text: { submit: { message: 'Pagamento unico, nessun abbonamento. La carta resta salvata solo per il Kit Completo che puoi aggiungere tu, con un clic, nella pagina dopo: senza il tuo clic non parte nessun altro addebito.' } },
       success_url: `${base}/upgrade.html?s={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/checkout.html`,
     });
