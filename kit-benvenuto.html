@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benvenuto nel Kit Seconda Entrata · Luca Frassine</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="funnel.css">
+<script src="funnel-config.js"></script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1453532389593829');fbq('track','PageView');
+</script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><div class="logo"><b>VENDORA</b>Luca Frassine</div><div class="help">Hai bisogno di aiuto? Scrivici su WhatsApp <a href="https://wa.me/393482596299">348 259 6299</a></div></div></div>
+<!-- Pagina finale dopo il Kit (con o senza upgrade). Chi ha preso il Kit Completo vede il calendario dell'Analisi 1:1. -->
+<section class="scuro">
+  <div class="wrap" style="text-align:center">
+    <div class="eyebrow">Fatto · benvenuto</div>
+    <h1 style="font-size:clamp(34px,5.5vw,54px);margin:12px 0 10px">Il tuo Kit è <span class="red">nella tua email</span>.</h1>
+    <p class="muted" style="max-width:620px;margin:0 auto">Ti ho mandato gli accessi. Se non trovi l'email entro 10 minuti, guarda nello spam o scrivimi su WhatsApp.</p>
+  </div>
+</section>
+<section id="analisi" style="display:none;background:var(--soft)">
+  <div class="wrap" style="text-align:center">
+    <h2 style="font-size:34px;margin-bottom:8px">Prenota la tua Analisi 1:1</h2>
+    <p class="muted" style="max-width:600px;margin:0 auto 18px">45 minuti con me, in videochiamata. Scegli il giorno e l'orario: gli slot della settimana sono 15.</p>
+    <a class="btn" data-link="calendarioAnalisi" href="#" style="max-width:420px;margin:0 auto">Scegli l'orario</a>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2 style="font-size:32px;margin-bottom:16px">Stasera fai questi 3 passi</h2>
+    <ol class="passi">
+      <li><b>Apri il manuale «Da Zero a Venditore»</b> e leggi i capitoli 1 e 3: la mentalità e il primo approccio. Sono 20 minuti.</li>
+      <li><b>Scrivi il tuo primo approccio</b> con lo script, usando parole tue. Poi leggilo ad alta voce 10 volte.</li>
+      <li><b>Fai una simulazione</b> con qualcuno che fa il cliente. Registrala e riascoltala: chi ha parlato di più?</li>
+    </ol>
+    <div class="card" style="margin-top:10px">
+      <b>Un consiglio.</b> Nei prossimi giorni ti scrivo con un esercizio alla volta. Rispondi pure alle email: le leggo io.
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>I risultati dipendono dall'impegno, dall'esperienza e dalla situazione di ogni persona, e non sono garantiti. Vendere è una professione che richiede studio e pratica.</p>
+    <p><a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" rel="noopener">Privacy Policy</a> · <a href="https://docs.google.com/document/d/1V9-z7tf6dZW7sQOv6s7376In8VPD3TxdzeaU8ynjfuc/edit" rel="noopener">Termini e Condizioni</a></p>
+    <p>© 2026 Luca Frassine. Questo sito non fa parte di Meta e non è da essa approvato o sponsorizzato.</p>
+  </div>
+</footer>
+<script>
+// Chi arriva dall'upsell accettato (GHL rimanda qui con ?kit=completo) vede il calendario dell'analisi.
+if (new URLSearchParams(location.search).get('kit') === 'completo') document.getElementById('analisi').style.display = 'block';
+if (window.fbq) fbq('trackCustom', 'KitBenvenuto');
+</script>
+</body>
+</html>
