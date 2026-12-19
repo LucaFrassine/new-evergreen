@@ -15,6 +15,7 @@ global.fetch = async (url, o = {}) => {
   if (url.includes('/contacts/search/duplicate')) return ok({ contact: url.includes('nuovo') ? null : { id: 'c1' } });
   if (url.endsWith('/contacts/c1') && o.method === 'PUT') return ok({});
   if (url.endsWith('/contacts/c1/tags')) return ok({});
+  if (url.startsWith('https://graph.facebook.com/')) return ok({ events_received: 2 });
   if (url.includes('/object/sign/')) return ok({ signedURL: '/object/sign/materials/f?token=t' });
   throw new Error('url inattesa ' + url);
 };
@@ -42,5 +43,16 @@ const req = (body, query) => ({ method: body ? 'POST' : 'GET', body, query: quer
   assert(chiamate.at(-1).o.body.includes('KlotPlNEfr6g1XcyLkvc') && chiamate.at(-1).o.body.includes('1-2 ore'));
   r = res(); await require(dir + '/domande.js')(req({ email: 'm@x.it', lavoro: '<script>', tempo: '1-2 ore' }), r); assert.equal(r.code, 400);
   r = res(); await require(dir + '/domande.js')(req({ email: 'nuovo@x.it', lavoro: 'Sì, part-time', tempo: '1-2 ore' }), r); assert.equal(r.code, 404);
+  // Purchase a Meta dal server: spento senza chiave, poi due eventi (Kit 74 € e upgrade 97 €) con gli stessi event_id del pixel
+  assert(!chiamate.some(c => c.url.startsWith('https://graph.facebook.com/')));
+  process.env.META_CAPI_TOKEN = 'tok'; r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r);
+  assert(!chiamate.some(c => c.url.startsWith('https://graph.facebook.com/'))); // pagamento di prova senza codice test: niente
+  process.env.META_TEST_EVENT_CODE = 'TEST1'; r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r);
+  assert.equal(r.body.file.length, 7);
+  const meta = JSON.parse(chiamate.find(c => c.url.startsWith('https://graph.facebook.com/v21.0/1453532389593829/events')).o.body);
+  assert.equal(meta.test_event_code, 'TEST1');
+  assert.deepEqual(meta.data.map(e => [e.event_name, e.event_id, e.custom_data.value]), [['Purchase', 'kit-cs_test_abcdefghijkl', 74], ['Purchase', 'up-cs_test_abcdefghijkl', 97]]);
+  assert.equal(meta.data[0].user_data.em[0], require('crypto').createHash('sha256').update('m@x.it').digest('hex'));
+  assert(chiamate.some(c => c.url.endsWith('/payment_intents/pi_1') && decodeURIComponent(c.o.body).includes('metadata[capi_kit]=1') && decodeURIComponent(c.o.body).includes('metadata[capi_up]=1')));
   console.log('tutte le prove superate');
 })().catch(e => { console.error('PROVA FALLITA', e); process.exit(1); });

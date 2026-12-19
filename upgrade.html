@@ -62,7 +62,7 @@ fbq('init','1453532389593829');fbq('track','PageView');
   // Purchase del Kit una volta sola, con il totale vero (kit + eventuale aggiunta)
   if (s && !sessionStorage.getItem('eg_purchase_' + s)) {
     fetch('/api/materiali?s=' + encodeURIComponent(s)).then(function (r) { return r.json(); }).then(function (j) {
-      if (j.totaleKit && window.fbq) { fbq('track', 'Purchase', { value: j.totaleKit, currency: 'EUR' }); sessionStorage.setItem('eg_purchase_' + s, '1'); }
+      if (j.totaleKit && window.fbq) { fbq('track', 'Purchase', { value: j.totaleKit, currency: 'EUR' }, { eventID: 'kit-' + s }); sessionStorage.setItem('eg_purchase_' + s, '1'); }
     }).catch(function () {});
   }
   document.getElementById('si').addEventListener('click', function (ev) {

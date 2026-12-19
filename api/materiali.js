@@ -1,5 +1,5 @@
 // Consegna: dato l'acquisto (id della sessione Stripe), restituisce i link per scaricare i materiali comprati.
-const { PRODOTTI, acquisto, linkFirmato, taggaAcquisto, origine } = require('./_lib');
+const { PRODOTTI, acquisto, linkFirmato, taggaAcquisto, acquistoAMeta, origine } = require('./_lib');
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -8,6 +8,7 @@ module.exports = async (req, res) => {
   if (!a) return res.status(404).json({ errore: 'Acquisto non trovato.' });
   // shortcut: i tag partono quando chi compra apre la pagina dopo il pagamento (succede sempre, Stripe ci riporta lì); se serve certezza totale, webhook di Stripe
   try { await taggaAcquisto(a, origine(req)); } catch (e) { /* la consegna dei materiali non deve fermarsi per GHL */ }
+  try { await acquistoAMeta(a, req); } catch (e) { console.error('Purchase a Meta non inviato:', e.message); }
   try {
     const file = [];
     for (const p of a.prodotti) for (const [nome, percorso] of PRODOTTI[p].file) file.push({ nome, url: await linkFirmato(percorso) });

@@ -1,5 +1,5 @@
 // Funzioni comuni del pagamento con Stripe e della consegna dei materiali (Vendora, Supabase).
-// Variabili d'ambiente su Vercel: STRIPE_SECRET_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
+// Variabili d'ambiente su Vercel: STRIPE_SECRET_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, META_CAPI_TOKEN (facoltativa).
 
 const PRODOTTI = {
   kit:     { nome: 'Kit Seconda Entrata', centesimi: 4700,
@@ -108,6 +108,38 @@ async function taggaAcquisto(a, base) {
   }
 }
 
+// Acquisto a Meta dalla API Conversions: arriva anche quando il browser blocca il pixel (restrizioni sui dati di Meta).
+// Spento finché su Vercel manca META_CAPI_TOKEN. I pagamenti di prova di Stripe partono solo con META_TEST_EVENT_CODE
+// (finiscono in «Testa gli eventi», non nelle statistiche). Ogni acquisto parte una volta sola: il segno resta sul pagamento Stripe.
+const crypto = require('crypto');
+const sha = (v) => (v ? crypto.createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex') : undefined);
+const cookie = (req, nome) => ((req.headers.cookie || '').match(new RegExp('(?:^|; )' + nome + '=([^;]+)')) || [])[1];
+async function acquistoAMeta(a, req) {
+  const token = process.env.META_CAPI_TOKEN, prova = process.env.META_TEST_EVENT_CODE;
+  if (!token || (!a.sess.livemode && !prova)) return;
+  const pi = a.sess.payment_intent, fatti = pi?.metadata || {};
+  const eventi = [];
+  const base = origine(req);
+  const em = sha(a.sess.customer_details?.email), fn = sha((a.sess.metadata?.nome || '').split(' ')[0]);
+  const utente = {
+    em: em ? [em] : undefined, fn: fn ? [fn] : undefined,
+    client_ip_address: (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || undefined,
+    client_user_agent: req.headers['user-agent'], fbp: cookie(req, '_fbp'), fbc: cookie(req, '_fbc'),
+  };
+  // event_id uguale a quello del pixel nel browser: se arrivano tutti e due, Meta ne conta uno
+  if (!fatti.capi_kit) eventi.push(['capi_kit', { event_name: 'Purchase', event_id: 'kit-' + a.sess.id, event_time: a.sess.created,
+    event_source_url: base + '/upgrade.html', custom_data: { value: a.sess.amount_total / 100, currency: 'EUR' } }]);
+  if (a.prodotti.includes('upgrade') && !fatti.capi_up) eventi.push(['capi_up', { event_name: 'Purchase', event_id: 'up-' + a.sess.id,
+    event_time: Math.floor(Date.now() / 1000), event_source_url: base + '/kit-benvenuto.html', custom_data: { value: PRODOTTI.upgrade.centesimi / 100, currency: 'EUR' } }]);
+  if (!eventi.length) return;
+  const data = eventi.map(([, e]) => ({ ...e, action_source: 'website', user_data: utente }));
+  const r = await fetch(`https://graph.facebook.com/v21.0/${process.env.META_PIXEL_ID || '1453532389593829'}/events?access_token=${encodeURIComponent(token)}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(prova ? { data, test_event_code: prova } : { data }),
+  });
+  if (!r.ok) throw new Error('Meta ' + r.status);
+  await stripe('POST', `payment_intents/${pi.id}`, { metadata: Object.fromEntries(eventi.map(([k]) => [k, '1'])) });
+}
+
 const origine = (req) => `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
 
-module.exports = { PRODOTTI, stripe, acquisto, segnaUpgrade, ghl, trovaContatto, taggaAcquisto, linkFirmato, origine, SESSIONE_VALIDA };
+module.exports = { acquistoAMeta, PRODOTTI, stripe, acquisto, segnaUpgrade, ghl, trovaContatto, taggaAcquisto, linkFirmato, origine, SESSIONE_VALIDA };
