@@ -12,7 +12,7 @@ const SCELTE = {
   decide: ['Decido io', 'Ne parlo con il mio partner o la mia famiglia'],
   kit: ['Sì', 'No'],
 };
-const TESTI = { perche: 60, novanta: 40 }; // caratteri minimi delle risposte scritte
+const TESTI = { perche: 20, novanta: 20 }; // una frase vera basta: il filtro lo fanno ore, tempi e investimento
 
 function esito(r) {
   const motivi = [];
