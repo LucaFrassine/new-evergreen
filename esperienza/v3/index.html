@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'ufficio di Luca · bozza v3</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@800&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0d1016;overflow:hidden;touch-action:none;font-family:Barlow,sans-serif;color:#fff}
+canvas{display:block}
+#carica{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d1016;z-index:30;gap:14px}
+#carica b{font:800 30px "Barlow Condensed",sans-serif;text-transform:uppercase}
+#barra{width:220px;height:6px;background:#262a33;border-radius:9px;overflow:hidden}#barra i{display:block;height:100%;width:0;background:#f0b35b;transition:width .2s}
+#aiuto{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.75);padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px;z-index:20}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="carica"><b>L'ufficio di Luca</b><div id="barra"><i></i></div><span id="pct">0%</span></div>
+<div id="aiuto">Bozza v3 · tocca il pavimento per camminare · trascina per girarti</div>
+<script type="module">
+// Bozza dell'ufficio realistico (modelli CC0 di Poly Haven). I personaggi Mixamo arrivano dopo: per ora il giocatore e Luca sono sagome.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#0d1016');
+const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .35;
+const camera = new THREE.PerspectiveCamera(innerWidth < innerHeight ? 70 : 55, innerWidth / innerHeight, .05, 60);
+
+const tela = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, ...o });
+
+// ---------- stanza 7 x 6, alta 3 ----------
+const W = 7, D = 6, H = 3;
+const parquet = tela(1024, 1024, (g, w) => { g.fillStyle = 'hsl(28,38%,34%)'; g.fillRect(0, 0, w, w); for (let i = 0; i < 16; i++) for (let j = -1; j < 4; j++) { const l = 30 + Math.random() * 14; g.fillStyle = `hsl(28,${35 + Math.random() * 10}%,${l}%)`; g.fillRect(i * 64, j * 256 + (i % 2) * 128, 63, 255); g.fillStyle = 'rgba(0,0,0,.08)'; for (let k = 0; k < 6; k++) g.fillRect(i * 64 + Math.random() * 60, j * 256, 1, 256); } });
+parquet.wrapS = parquet.wrapT = THREE.RepeatWrapping; parquet.repeat.set(3, 3);
+const pav = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat('#ffffff', { map: parquet, roughness: .55 })); pav.rotation.x = -Math.PI / 2; pav.receiveShadow = true; pav.name = 'pavimento'; scene.add(pav);
+const intonaco = mat('#d9d4cb', { roughness: .95 });
+function parete(w, x, z, ry) { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, H), intonaco); p.position.set(x, H / 2, z); p.rotation.y = ry; p.receiveShadow = true; scene.add(p); return p; }
+parete(W, 0, -D / 2, 0); parete(D, -W / 2, 0, Math.PI / 2); parete(D, W / 2, 0, -Math.PI / 2); parete(W, 0, D / 2, Math.PI);
+const soff = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat('#efece6')); soff.rotation.x = Math.PI / 2; soff.position.y = H; scene.add(soff);
+// battiscopa
+for (const [w, x, z, ry] of [[W, 0, -D / 2 + .01, 0], [D, -W / 2 + .01, 0, Math.PI / 2], [D, W / 2 - .01, 0, -Math.PI / 2]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, .1, .02), mat('#f4f1ec')); b.position.set(x, .05, z); b.rotation.y = ry; scene.add(b); }
+// finestra grande con la città di sera (parete di fondo, a sinistra)
+const citta = tela(1024, 640, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0a1330'); gr.addColorStop(1, '#3a3f6b'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#fff'; for (let i = 0; i < 60; i++) g.fillRect(Math.random() * w, Math.random() * h * .4, 1.5, 1.5);
+  for (let i = 0; i < 26; i++) { const x = i * 40 - 10, hh = 160 + Math.random() * 300; g.fillStyle = `hsl(228,35%,${10 + Math.random() * 6}%)`; g.fillRect(x, h - hh, 38, hh); g.fillStyle = '#ffcf7a'; for (let j = 0; j < 30; j++) if (Math.random() > .6) g.fillRect(x + 4 + (j % 4) * 8, h - hh + 8 + Math.floor(j / 4) * 16, 5, 7); } });
+const vetro = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.5), new THREE.MeshBasicMaterial({ map: citta })); vetro.position.set(-1.9, 1.6, -D / 2 + .02); scene.add(vetro);
+const telaio = mat('#22252b', { metalness: .6, roughness: .4 });
+for (const [w, h, x, y] of [[2.3, .06, -1.9, 2.36], [2.3, .06, -1.9, .84], [.06, 1.56, -3.02, 1.6], [.06, 1.56, -.78, 1.6], [.04, 1.5, -1.9, 1.6]]) { const t = new THREE.Mesh(new THREE.BoxGeometry(w, h, .06), telaio); t.position.set(x, y, -D / 2 + .04); scene.add(t); }
+// schermo a parete: chi contatti e cosa vendi
+const schermoTex = tela(1280, 720, (g, w, h) => { g.fillStyle = '#0f1726'; g.fillRect(0, 0, w, h); g.fillStyle = '#f0b35b'; g.font = '800 64px "Barlow Condensed"'; g.fillText('STASERA', 60, 100);
+  g.fillStyle = '#fff'; g.font = '600 40px Barlow'; g.fillText('Chi chiami: persone che hanno chiesto informazioni', 60, 180);
+  g.fillStyle = '#9aa3b5'; g.font = '500 34px Barlow'; g.fillText('Cosa vendi: formazione online · affitti brevi · marketing', 60, 240); });
+const schermo = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.02, .05), [mat('#111'), mat('#111'), mat('#111'), mat('#111'), new THREE.MeshBasicMaterial({ map: schermoTex }), mat('#111')]);
+schermo.position.set(W / 2 - .04, 1.6, -.4); schermo.rotation.y = -Math.PI / 2; scene.add(schermo);
+// tappeto
+const tappeto = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.8), mat('#4b5468', { roughness: 1 })); tappeto.rotation.x = -Math.PI / 2; tappeto.position.set(-1.9, .005, 1.4); tappeto.receiveShadow = true; scene.add(tappeto);
+
+// ---------- luci ----------
+scene.add(new THREE.HemisphereLight('#a8b8e8', '#4a3626', .5));
+const spot = new THREE.SpotLight('#ffd9a8', 60, 10, Math.PI / 3, .6, 1.5); spot.position.set(.3, 2.9, -1.2); spot.target.position.set(.3, .6, -2.1); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); spot.shadow.bias = -.0004; scene.add(spot, spot.target);
+const salotto = new THREE.PointLight('#ffc98a', 6, 6, 1.6); salotto.position.set(-1.9, 2.4, 1.3); salotto.castShadow = true; scene.add(salotto);
+const tv = new THREE.PointLight('#7fa8ff', 2, 3, 2); tv.position.set(W / 2 - .5, 1.6, -.4); scene.add(tv);
+
+// ---------- arredamento ----------
+const loader = new GLTFLoader(), gestione = loader.manager;
+gestione.onProgress = (u, n, tot) => { const p = Math.round(n / tot * 100); document.querySelector('#barra i').style.width = p + '%'; document.getElementById('pct').textContent = p + '%'; };
+gestione.onLoad = () => { document.getElementById('carica').style.display = 'none'; };
+function metti(nome, x, y, z, ry = 0, s = 1) {
+  loader.load(`modelli/${nome}/${nome}.gltf`, (g) => { const o = g.scene; o.position.set(x, y, z); o.rotation.y = ry; o.scale.setScalar(s);
+    o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(o); });
+}
+metti('metal_office_desk', .3, 0, -2.1);
+metti('modern_arm_chair_01', .3, 0, -2.75, 0);            // poltrona di Luca, dietro la scrivania
+metti('modern_arm_chair_01', .3, 0, -1.05, Math.PI);      // sedia dell'ospite
+// portatile moderno (il modello «classic» sembrava un computer anni '80)
+const lap = new THREE.Group(); lap.position.set(.1, .79, -2.05); scene.add(lap);
+const alu = mat('#b9bcc2', { metalness: .8, roughness: .35 });
+const lb = new THREE.Mesh(new THREE.BoxGeometry(.34, .015, .24), alu); lb.position.y = .008; lb.castShadow = true; lap.add(lb);
+const lc = new THREE.Mesh(new THREE.BoxGeometry(.34, .23, .01), alu); lc.position.set(0, .12, -.12); lc.rotation.x = -.2; lc.castShadow = true; lap.add(lc);
+const lschermo = tela(512, 340, (g, w, h) => { g.fillStyle = '#eef3fb'; g.fillRect(0, 0, w, h); g.fillStyle = '#1d3f8a'; g.font = '700 30px Barlow'; g.fillText('Contatti di stasera', 24, 46); g.fillStyle = '#333'; g.font = '24px Barlow'; ['19:30 Marco · chiesto info', '20:00 Sara · da richiamare', '20:30 Paolo · chiesto info'].forEach((r, i) => g.fillText(r, 24, 100 + i * 46)); });
+const ls = new THREE.Mesh(new THREE.PlaneGeometry(.31, .2), new THREE.MeshBasicMaterial({ map: lschermo })); ls.position.z = .006; lc.add(ls);
+metti('desk_lamp_arm_01', 1.05, .79, -2.3, -.5);
+metti('office_notepads', .75, .79, -1.95, .3);
+metti('Shelf_01', -W / 2 + .14, 0, -.9, Math.PI / 2);
+metti('drawer_cabinet', W / 2 - .26, 0, -2.2, -Math.PI / 2);
+metti('Sofa_01', -2.9, 0, 1.4, Math.PI / 2);
+metti('modern_coffee_table_01', -1.9, 0, 1.4, 0);
+metti('hanging_picture_frame_01', 1.4, 1.9, -D / 2 + .02, 0);
+metti('hanging_picture_frame_01', 2.1, 1.75, -D / 2 + .02, 0);
+// i due quadri: dentro mettiamo i nostri poster
+const poster = (testo, sotto, x, y) => { const t = tela(400, 560, (g, w, h) => { g.fillStyle = '#f3efe6'; g.fillRect(0, 0, w, h); g.fillStyle = '#C8102E'; g.font = '800 64px "Barlow Condensed"'; g.fillText(testo, 30, 260); g.fillStyle = '#333'; g.font = '600 26px Barlow'; g.fillText(sotto, 30, 310); });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(.5, .7), new THREE.MeshStandardMaterial({ map: t, roughness: .9 })); m.position.set(x, y, -D / 2 + .035); scene.add(m); };
+poster('DAL 2021', 'vendo da casa', 1.4, 1.9); poster('FAI DOMANDE', 'non convincere', 2.1, 1.75);
+metti('modern_ceiling_lamp_01', .3, H - .95, -1.2);
+metti('modern_ceiling_lamp_01', -1.9, H - .95, 1.3);
+
+// ---------- sagome provvisorie (saranno i personaggi Mixamo) ----------
+function sagoma(colore) { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.CapsuleGeometry(.2, 1.1, 6, 16), mat(colore, { roughness: .6 })); c.position.y = .75; c.castShadow = true; g.add(c);
+  const t = new THREE.Mesh(new THREE.SphereGeometry(.13, 20, 16), mat('#e0b89a', { roughness: .6 })); t.position.y = 1.62; t.castShadow = true; g.add(t); scene.add(g); return g; }
+const luca = sagoma('#1f2a44'); luca.position.set(.3, 0, -2.6);
+const io = sagoma('#7a2230'); io.position.set(0, 0, 2.4); io.rotation.y = Math.PI;
+
+// ---------- camminare: tocca il pavimento ----------
+let meta = null, yawCam = 0, giu = null, mosso = 0;
+const ray = new THREE.Raycaster(), p = new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown', (e) => { giu = { x: e.clientX, y: e.clientY }; mosso = 0; });
+addEventListener('pointermove', (e) => { if (!giu) return; const dx = e.clientX - giu.x; mosso += Math.abs(dx) + Math.abs(e.clientY - giu.y); yawCam -= dx * .005; giu = { x: e.clientX, y: e.clientY }; });
+addEventListener('pointerup', (e) => { const era = giu; giu = null; if (!era || mosso > 10) return;
+  p.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(p, camera);
+  const h = ray.intersectObject(pav)[0]; if (h) meta = new THREE.Vector3(THREE.MathUtils.clamp(h.point.x, -W / 2 + .4, W / 2 - .4), 0, THREE.MathUtils.clamp(h.point.z, -1.0, D / 2 - .4)); });
+addEventListener('resize', () => { camera.fov = innerWidth < innerHeight ? 70 : 55; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+const orologio = new THREE.Clock(), dietro = new THREE.Vector3(), mira = new THREE.Vector3();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(orologio.getDelta(), .05);
+  if (meta) { const d = meta.clone().sub(io.position); const l = d.length(); if (l < .05) meta = null; else { d.normalize(); io.position.addScaledVector(d, Math.min(l, 1.4 * dt)); const r = Math.atan2(d.x, d.z); io.rotation.y += Math.atan2(Math.sin(r - io.rotation.y), Math.cos(r - io.rotation.y)) * .2; } }
+  // camera in terza persona: dietro e sopra il giocatore
+  const ang = Math.PI + yawCam; dietro.set(io.position.x + Math.sin(ang) * -2.2, 2.0, io.position.z + Math.cos(ang) * -2.2);
+  dietro.x = THREE.MathUtils.clamp(dietro.x, -W / 2 + .2, W / 2 - .2); dietro.z = THREE.MathUtils.clamp(dietro.z, -D / 2 + .2, D / 2 - .2);
+  camera.position.lerp(dietro, .08); mira.set(io.position.x, 1.3, io.position.z).add(new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)).multiplyScalar(1.5)); camera.lookAt(mira);
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
