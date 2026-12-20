@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>L'ufficio di Luca · bozza v3</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500&family=Barlow+Condensed:wght@800&display=swap">
 <style>
 html,body{margin:0;height:100%;background:#0d1016;overflow:hidden;touch-action:none;font-family:Barlow,sans-serif;color:#fff}
 canvas{display:block}
@@ -20,11 +20,13 @@ canvas{display:block}
 <div id="carica"><b>L'ufficio di Luca</b><div id="barra"><i></i></div><span id="pct">0%</span></div>
 <div id="aiuto">Bozza v3 · tocca il pavimento per camminare · trascina per girarti</div>
 <script type="module">
-// Bozza dell'ufficio realistico (modelli CC0 di Poly Haven). I personaggi Mixamo arrivano dopo: per ora il giocatore e Luca sono sagome.
+// Ufficio moderno di Luca con vista su Milano; personaggi Mixamo; arredi in parte CC0 di Poly Haven, in parte costruiti qui.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+// i testi sulle texture vanno disegnati con i font già caricati, altrimenti escono con un font di sistema
+await Promise.all(['500 30px Barlow', '600 30px Barlow', '700 30px Barlow', 'italic 500 30px Barlow', '800 30px "Barlow Condensed"'].map((f) => document.fonts.load(f))).catch(() => {});
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -37,38 +39,69 @@ const camera = new THREE.PerspectiveCamera(innerWidth < innerHeight ? 70 : 55, i
 const tela = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, ...o });
 
-// ---------- stanza 7 x 6, alta 3 ----------
+// ---------- stanza moderna 7 x 6, alta 3: parete di fondo tutta vetrata su Milano ----------
 const W = 7, D = 6, H = 3;
-const parquet = tela(1024, 1024, (g, w) => { g.fillStyle = 'hsl(28,38%,34%)'; g.fillRect(0, 0, w, w); for (let i = 0; i < 16; i++) for (let j = -1; j < 4; j++) { const l = 30 + Math.random() * 14; g.fillStyle = `hsl(28,${35 + Math.random() * 10}%,${l}%)`; g.fillRect(i * 64, j * 256 + (i % 2) * 128, 63, 255); g.fillStyle = 'rgba(0,0,0,.08)'; for (let k = 0; k < 6; k++) g.fillRect(i * 64 + Math.random() * 60, j * 256, 1, 256); } });
-parquet.wrapS = parquet.wrapT = THREE.RepeatWrapping; parquet.repeat.set(3, 3);
-const pav = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat('#ffffff', { map: parquet, roughness: .55 })); pav.rotation.x = -Math.PI / 2; pav.receiveShadow = true; pav.name = 'pavimento'; scene.add(pav);
-const intonaco = mat('#d9d4cb', { roughness: .95 });
-function parete(w, x, z, ry) { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, H), intonaco); p.position.set(x, H / 2, z); p.rotation.y = ry; p.receiveShadow = true; scene.add(p); return p; }
-parete(W, 0, -D / 2, 0); parete(D, -W / 2, 0, Math.PI / 2); parete(D, W / 2, 0, -Math.PI / 2); parete(W, 0, D / 2, Math.PI);
-const soff = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat('#efece6')); soff.rotation.x = Math.PI / 2; soff.position.y = H; scene.add(soff);
-// battiscopa
-for (const [w, x, z, ry] of [[W, 0, -D / 2 + .01, 0], [D, -W / 2 + .01, 0, Math.PI / 2], [D, W / 2 - .01, 0, -Math.PI / 2]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, .1, .02), mat('#f4f1ec')); b.position.set(x, .05, z); b.rotation.y = ry; scene.add(b); }
-// finestra grande con la città di sera (parete di fondo, a sinistra)
-const citta = tela(1024, 640, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0a1330'); gr.addColorStop(1, '#3a3f6b'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#fff'; for (let i = 0; i < 60; i++) g.fillRect(Math.random() * w, Math.random() * h * .4, 1.5, 1.5);
-  for (let i = 0; i < 26; i++) { const x = i * 40 - 10, hh = 160 + Math.random() * 300; g.fillStyle = `hsl(228,35%,${10 + Math.random() * 6}%)`; g.fillRect(x, h - hh, 38, hh); g.fillStyle = '#ffcf7a'; for (let j = 0; j < 30; j++) if (Math.random() > .6) g.fillRect(x + 4 + (j % 4) * 8, h - hh + 8 + Math.floor(j / 4) * 16, 5, 7); } });
-const vetro = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.5), new THREE.MeshBasicMaterial({ map: citta })); vetro.position.set(-1.9, 1.6, -D / 2 + .02); scene.add(vetro);
-const telaio = mat('#22252b', { metalness: .6, roughness: .4 });
-for (const [w, h, x, y] of [[2.3, .06, -1.9, 2.36], [2.3, .06, -1.9, .84], [.06, 1.56, -3.02, 1.6], [.06, 1.56, -.78, 1.6], [.04, 1.5, -1.9, 1.6]]) { const t = new THREE.Mesh(new THREE.BoxGeometry(w, h, .06), telaio); t.position.set(x, y, -D / 2 + .04); scene.add(t); }
+const rovere = tela(1024, 1024, (g, w) => { g.fillStyle = '#b79268'; g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 8; i++) for (let j = -1; j < 3; j++) { const y = j * 384 + (i % 2) * 192; g.fillStyle = `hsl(32,${30 + Math.random() * 8}%,${52 + Math.random() * 8}%)`; g.fillRect(i * 128 + 1, y + 1, 126, 382);
+    g.strokeStyle = 'rgba(90,60,30,.12)'; for (let k = 0; k < 9; k++) { g.beginPath(); const x = i * 128 + 8 + Math.random() * 110; g.moveTo(x, y); g.bezierCurveTo(x + 6, y + 120, x - 6, y + 260, x + 3, y + 384); g.stroke(); } } });
+rovere.wrapS = rovere.wrapT = THREE.RepeatWrapping; rovere.repeat.set(3, 3);
+const pav = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat('#ffffff', { map: rovere, roughness: .45 })); pav.rotation.x = -Math.PI / 2; pav.receiveShadow = true; pav.name = 'pavimento'; scene.add(pav);
+function parete(w, x, z, ry, colore) { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, H), mat(colore, { roughness: .95 })); p.position.set(x, H / 2, z); p.rotation.y = ry; p.receiveShadow = true; scene.add(p); return p; }
+parete(D, -W / 2, 0, Math.PI / 2, '#2f3a36');   // parete sinistra verde scuro, con la libreria
+parete(D, W / 2, 0, -Math.PI / 2, '#e6e2dc');   // parete destra chiara, con lo schermo
+parete(W, 0, D / 2, Math.PI, '#e6e2dc');
+const soff = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat('#f2f0ec')); soff.rotation.x = Math.PI / 2; soff.position.y = H; scene.add(soff);
+// striscia led nel controsoffitto
+for (const z of [-1.5, 1]) { const led = new THREE.Mesh(new THREE.BoxGeometry(4, .02, .05), new THREE.MeshBasicMaterial({ color: '#fff1d6' })); led.position.set(0, H - .01, z); scene.add(led); }
+
+// skyline di Milano la sera: Duomo, Pirellone, Unicredit, i tre grattacieli di CityLife, Bosco Verticale
+const milano = tela(2048, 900, (g, w, h) => {
+  const cielo = g.createLinearGradient(0, 0, 0, h); cielo.addColorStop(0, '#0b1230'); cielo.addColorStop(.55, '#2a2f5e'); cielo.addColorStop(.8, '#7a4a62'); cielo.addColorStop(1, '#e08a5a'); g.fillStyle = cielo; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 90; i++) g.fillRect(Math.random() * w, Math.random() * h * .35, 1.6, 1.6);
+  const finestre = (x, y, bw, bh, p = .45, c = '#ffd58a') => { g.fillStyle = c; for (let yy = y + 10; yy < y + bh - 6; yy += 14) for (let xx = x + 6; xx < x + bw - 6; xx += 10) if (Math.random() < p) g.fillRect(xx, yy, 5, 7); };
+  const base = h - 40;
+  // città lontana
+  for (let x = 0; x < w; x += 46) { const hh = 60 + Math.random() * 110; g.fillStyle = '#161a35'; g.fillRect(x, base - hh, 44, hh + 40); finestre(x, base - hh, 44, hh, .25, '#e8b871'); }
+  // Duomo con la Madonnina
+  g.fillStyle = '#20244a'; const dx = 330; g.fillRect(dx, base - 120, 260, 160);
+  for (let i = 0; i < 14; i++) { const sx = dx + 8 + i * 18, sh = 40 + (i % 3) * 20; g.beginPath(); g.moveTo(sx, base - 120); g.lineTo(sx + 5, base - 120 - sh); g.lineTo(sx + 10, base - 120); g.fill(); }
+  g.beginPath(); g.moveTo(dx + 118, base - 120); g.lineTo(dx + 130, base - 270); g.lineTo(dx + 142, base - 120); g.fill(); g.fillStyle = '#ffcc55'; g.beginPath(); g.arc(dx + 130, base - 276, 5, 0, 7); g.fill();
+  // Pirellone: losanga sottile
+  g.fillStyle = '#1b2046'; g.beginPath(); g.moveTo(760, base); g.lineTo(752, base - 430); g.lineTo(800, base - 440); g.lineTo(848, base - 430); g.lineTo(840, base); g.fill(); finestre(756, base - 430, 88, 430, .55, '#cfe3ff');
+  // Unicredit con la guglia
+  g.fillStyle = '#1a2152'; g.beginPath(); g.moveTo(980, base); g.lineTo(980, base - 380); g.quadraticCurveTo(1030, base - 470, 1080, base - 520); g.lineTo(1080, base); g.fill();
+  g.fillRect(1076, base - 720, 4, 200); g.fillStyle = '#ff3b3b'; g.beginPath(); g.arc(1078, base - 724, 4, 0, 7); g.fill(); finestre(984, base - 420, 92, 420, .5, '#bfe0ff');
+  // Bosco Verticale: due torri con il verde
+  for (const [bx, bh] of [[1180, 300], [1260, 250]]) { g.fillStyle = '#1d2440'; g.fillRect(bx, base - bh, 62, bh); finestre(bx, base - bh, 62, bh, .5); g.fillStyle = '#3e7a4c'; for (let y = base - bh + 8; y < base; y += 16) { g.fillRect(bx - 6, y, 10, 6); g.fillRect(bx + 58, y + 6, 10, 6); } }
+  // CityLife: il Dritto (Isozaki), lo Storto (Hadid), il Curvo (Libeskind)
+  g.fillStyle = '#1a2050'; g.fillRect(1480, base - 560, 70, 560); g.fillRect(1470, base - 590, 6, 590); g.fillRect(1554, base - 590, 6, 590); finestre(1480, base - 560, 70, 560, .55, '#d6ecff');
+  g.fillStyle = '#1c2254'; for (let i = 0; i < 24; i++) { const y = base - i * 18, sk = Math.sin(i / 24 * Math.PI) * 14; g.fillRect(1610 + sk, y - 18, 64, 19); } finestre(1612, base - 430, 64, 430, .5, '#ffe2a8');
+  g.fillStyle = '#1b2150'; g.beginPath(); g.moveTo(1740, base); g.lineTo(1740, base - 300); g.quadraticCurveTo(1790, base - 330, 1830, base - 260); g.lineTo(1830, base); g.fill(); finestre(1742, base - 300, 86, 300, .5);
+  // luci della strada
+  g.fillStyle = '#0c0f22'; g.fillRect(0, base, w, 40); g.fillStyle = '#ffb35c'; for (let x = 10; x < w; x += 34) g.fillRect(x, base + 14, 3, 3);
+});
+const vista = new THREE.Mesh(new THREE.PlaneGeometry(9.5, 4.2), new THREE.MeshBasicMaterial({ map: milano })); vista.position.set(0, 1.55, -D / 2 - 1.2); scene.add(vista);
+// la vetrata: profili neri sottili, vetro che riflette un poco
+const nero = mat('#15171b', { metalness: .7, roughness: .35 });
+const vetro = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshPhysicalMaterial({ color: '#9fb4c8', transmission: 0, transparent: true, opacity: .12, roughness: .05, metalness: .2 })); vetro.position.set(0, H / 2, -D / 2); scene.add(vetro);
+for (let x = -W / 2; x <= W / 2 + .01; x += W / 4) { const m = new THREE.Mesh(new THREE.BoxGeometry(.05, H, .06), nero); m.position.set(x, H / 2, -D / 2); scene.add(m); }
+for (const y of [.02, H - .03]) { const m = new THREE.Mesh(new THREE.BoxGeometry(W, .06, .08), nero); m.position.set(0, y, -D / 2); scene.add(m); }
 // schermo a parete: chi contatti e cosa vendi
 const schermoTex = tela(1280, 720, (g, w, h) => { g.fillStyle = '#0f1726'; g.fillRect(0, 0, w, h); g.fillStyle = '#f0b35b'; g.font = '800 64px "Barlow Condensed"'; g.fillText('STASERA', 60, 100);
   g.fillStyle = '#fff'; g.font = '600 40px Barlow'; g.fillText('Chi chiami: persone che hanno chiesto informazioni', 60, 180);
   g.fillStyle = '#9aa3b5'; g.font = '500 34px Barlow'; g.fillText('Cosa vendi: formazione online · affitti brevi · marketing', 60, 240); });
-const schermo = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.02, .05), [mat('#111'), mat('#111'), mat('#111'), mat('#111'), new THREE.MeshBasicMaterial({ map: schermoTex }), mat('#111')]);
-schermo.position.set(W / 2 - .04, 1.6, -.4); schermo.rotation.y = -Math.PI / 2; scene.add(schermo);
-// tappeto
-const tappeto = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.8), mat('#4b5468', { roughness: 1 })); tappeto.rotation.x = -Math.PI / 2; tappeto.position.set(-1.9, .005, 1.4); tappeto.receiveShadow = true; scene.add(tappeto);
+const schermo = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.02, .04), [nero, nero, nero, nero, new THREE.MeshBasicMaterial({ map: schermoTex }), nero]);
+schermo.position.set(W / 2 - .04, 1.55, 0); schermo.rotation.y = -Math.PI / 2; scene.add(schermo);
+const consolle = new THREE.Mesh(new THREE.BoxGeometry(1.9, .35, .4), mat('#2b2622', { roughness: .5 })); consolle.position.set(W / 2 - .22, .55, 0); consolle.rotation.y = -Math.PI / 2; consolle.castShadow = true; scene.add(consolle);
+// tappeto chiaro sotto la scrivania
+const tappeto = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.4), mat('#cfc6b8', { roughness: 1 })); tappeto.rotation.x = -Math.PI / 2; tappeto.position.set(.2, .004, -1.4); tappeto.receiveShadow = true; scene.add(tappeto);
 
-// ---------- luci ----------
-scene.add(new THREE.HemisphereLight('#a8b8e8', '#4a3626', .5));
-const spot = new THREE.SpotLight('#ffd9a8', 60, 10, Math.PI / 3, .6, 1.5); spot.position.set(.3, 2.9, -1.2); spot.target.position.set(.3, .6, -2.1); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); spot.shadow.bias = -.0004; scene.add(spot, spot.target);
-const salotto = new THREE.PointLight('#ffc98a', 6, 6, 1.6); salotto.position.set(-1.9, 2.4, 1.3); salotto.castShadow = true; scene.add(salotto);
-const tv = new THREE.PointLight('#7fa8ff', 2, 3, 2); tv.position.set(W / 2 - .5, 1.6, -.4); scene.add(tv);
+// ---------- luci della sera ----------
+scene.add(new THREE.HemisphereLight('#9fb0e0', '#5a4632', .55));
+const luna = new THREE.DirectionalLight('#8fa6ff', .6); luna.position.set(-2, 4, -6); scene.add(luna);
+const spot = new THREE.SpotLight('#ffe0b8', 55, 10, Math.PI / 3, .7, 1.5); spot.position.set(.2, 2.95, -1.2); spot.target.position.set(.2, .6, -1.7); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); spot.shadow.bias = -.0004; scene.add(spot, spot.target);
+const salotto = new THREE.PointLight('#ffcf9a', 5, 6, 1.6); salotto.position.set(-2.2, 2.5, 1.4); salotto.castShadow = true; scene.add(salotto);
+const tv = new THREE.PointLight('#7fa8ff', 2, 3, 2); tv.position.set(W / 2 - .5, 1.6, 0); scene.add(tv);
 
 // ---------- arredamento ----------
 const loader = new GLTFLoader(), gestione = loader.manager;
@@ -78,30 +111,82 @@ function metti(nome, x, y, z, ry = 0, s = 1) {
   loader.load(`modelli/${nome}/${nome}.gltf`, (g) => { const o = g.scene; o.position.set(x, y, z); o.rotation.y = ry; o.scale.setScalar(s);
     o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(o); });
 }
-metti('metal_office_desk', .3, 0, -2.1);
-metti('modern_arm_chair_01', .3, 0, -2.75, 0);            // poltrona di Luca, dietro la scrivania
-metti('modern_arm_chair_01', .3, 0, -1.05, Math.PI);      // sedia dell'ospite
-// portatile moderno (il modello «classic» sembrava un computer anni '80)
-const lap = new THREE.Group(); lap.position.set(.1, .79, -2.05); scene.add(lap);
+const box = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; scene.add(b); return b; };
+// scrivania: piano in noce e gambe nere sottili
+const noce = mat('#5b3a24', { roughness: .4 });
+box(1.9, .045, .85, noce, .2, .76, -1.7);
+for (const [x, z] of [[-.7, -2.07], [-.7, -1.33], [1.1, -2.07], [1.1, -1.33]]) box(.04, .74, .04, nero, x, .37, z);
+box(.5, .5, .7, noce, .85, .5, -1.7);   // cassettiera sotto il piano
+// monitor e portatile
+box(.6, .36, .02, nero, -.15, 1.13, -2.0); const mon = new THREE.Mesh(new THREE.PlaneGeometry(.57, .33), new THREE.MeshBasicMaterial({ color: '#203a6a' })); mon.position.set(-.15, 1.13, -1.989); scene.add(mon);
+box(.05, .17, .05, nero, -.15, .87, -2.0); box(.22, .01, .16, nero, -.15, .785, -2.0);
+const lap = new THREE.Group(); lap.position.set(.35, .783, -1.55); lap.rotation.y = Math.PI; scene.add(lap);
 const alu = mat('#b9bcc2', { metalness: .8, roughness: .35 });
 const lb = new THREE.Mesh(new THREE.BoxGeometry(.34, .015, .24), alu); lb.position.y = .008; lb.castShadow = true; lap.add(lb);
 const lc = new THREE.Mesh(new THREE.BoxGeometry(.34, .23, .01), alu); lc.position.set(0, .12, -.12); lc.rotation.x = -.2; lc.castShadow = true; lap.add(lc);
-const lschermo = tela(512, 340, (g, w, h) => { g.fillStyle = '#eef3fb'; g.fillRect(0, 0, w, h); g.fillStyle = '#1d3f8a'; g.font = '700 30px Barlow'; g.fillText('Contatti di stasera', 24, 46); g.fillStyle = '#333'; g.font = '24px Barlow'; ['19:30 Marco · chiesto info', '20:00 Sara · da richiamare', '20:30 Paolo · chiesto info'].forEach((r, i) => g.fillText(r, 24, 100 + i * 46)); });
+const lschermo = tela(512, 340, (g) => { g.fillStyle = '#eef3fb'; g.fillRect(0, 0, 512, 340); g.fillStyle = '#1d3f8a'; g.font = '700 30px Barlow'; g.fillText('Contatti di stasera', 24, 46); g.fillStyle = '#333'; g.font = '24px Barlow'; ['19:30 Marco · chiesto info', '20:00 Sara · da richiamare', '20:30 Paolo · chiesto info'].forEach((r, i) => g.fillText(r, 24, 100 + i * 46)); });
 const ls = new THREE.Mesh(new THREE.PlaneGeometry(.31, .2), new THREE.MeshBasicMaterial({ map: lschermo })); ls.position.z = .006; lc.add(ls);
-metti('desk_lamp_arm_01', 1.05, .79, -2.3, -.5);
-metti('office_notepads', .75, .79, -1.95, .3);
-metti('Shelf_01', -W / 2 + .14, 0, -.9, Math.PI / 2);
-metti('drawer_cabinet', W / 2 - .26, 0, -2.2, -Math.PI / 2);
-metti('Sofa_01', -2.9, 0, 1.4, Math.PI / 2);
-metti('modern_coffee_table_01', -1.9, 0, 1.4, 0);
-metti('hanging_picture_frame_01', 1.4, 1.9, -D / 2 + .02, 0);
-metti('hanging_picture_frame_01', 2.1, 1.75, -D / 2 + .02, 0);
-// i due quadri: dentro mettiamo i nostri poster
-const poster = (testo, sotto, x, y) => { const t = tela(400, 560, (g, w, h) => { g.fillStyle = '#f3efe6'; g.fillRect(0, 0, w, h); g.fillStyle = '#C8102E'; g.font = '800 64px "Barlow Condensed"'; g.fillText(testo, 30, 260); g.fillStyle = '#333'; g.font = '600 26px Barlow'; g.fillText(sotto, 30, 310); });
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(.5, .7), new THREE.MeshStandardMaterial({ map: t, roughness: .9 })); m.position.set(x, y, -D / 2 + .035); scene.add(m); };
-poster('DAL 2021', 'vendo da casa', 1.4, 1.9); poster('FAI DOMANDE', 'non convincere', 2.1, 1.75);
-metti('modern_ceiling_lamp_01', .3, H - .95, -1.2);
-metti('modern_ceiling_lamp_01', -1.9, H - .95, 1.3);
+metti('office_notepads', .75, .783, -1.5, .3);
+metti('modern_arm_chair_01', .2, 0, -2.45, 0);           // poltrona di Luca, con Milano alle spalle
+metti('modern_arm_chair_01', .2, 0, -.75, Math.PI);      // sedia dell'ospite
+// lampada a sospensione sopra la scrivania
+box(.008, .9, .008, nero, .2, H - .45, -1.7); const paral = new THREE.Mesh(new THREE.ConeGeometry(.22, .18, 32, 1, true), mat('#15171b', { side: THREE.DoubleSide, metalness: .5 })); paral.position.set(.2, H - .95, -1.7); scene.add(paral);
+const bulbo = new THREE.Mesh(new THREE.SphereGeometry(.05, 16, 12), new THREE.MeshBasicMaterial({ color: '#fff2d8' })); bulbo.position.set(.2, H - 1.02, -1.7); scene.add(bulbo);
+// libreria nera a giorno sulla parete verde, con libri e piante
+const lx = -W / 2 + .2;
+for (const y of [.02, .5, .98, 1.46, 1.94]) box(.34, .025, 2.2, nero, lx, y, .2);
+for (const z of [-.9, .2, 1.3]) box(.34, 1.95, .025, nero, lx, .99, z);
+const coloriLibri = ['#c8102e', '#e9e2d0', '#1d3f8a', '#2b2b2b', '#d9a441', '#6b7f5e'];
+for (const y of [.03, .51, .99, 1.47]) { let z = -.85; while (z < 1.2) { const t = .03 + Math.random() * .03, hh = .26 + Math.random() * .14; if (Math.random() < .2) { z += .25; continue; } box(.22, hh, t, mat(coloriLibri[Math.floor(Math.random() * 6)], { roughness: .7 }), lx, y + hh / 2 + .012, z); z += t + .004; } }
+// pianta grande (ficus) in un vaso di cemento
+function pianta(x, z, s = 1) { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); scene.add(g);
+  const vaso = new THREE.Mesh(new THREE.CylinderGeometry(.22, .18, .45, 28), mat('#9a9893', { roughness: .9 })); vaso.position.y = .225; vaso.castShadow = true; g.add(vaso);
+  const tronco = new THREE.Mesh(new THREE.CylinderGeometry(.02, .03, 1.1, 8), mat('#5a4330')); tronco.position.y = 1; g.add(tronco);
+  const foglia = tela(128, 256, (c) => { c.fillStyle = '#2f6b3a'; c.beginPath(); c.ellipse(64, 128, 54, 120, 0, 0, 7); c.fill(); c.strokeStyle = '#4c8a55'; c.lineWidth = 4; c.beginPath(); c.moveTo(64, 20); c.lineTo(64, 240); c.stroke(); });
+  const fm = new THREE.MeshStandardMaterial({ map: foglia, alphaTest: .5, transparent: false, side: THREE.DoubleSide, roughness: .6 });
+  // le foglie: piani con la forma della foglia, ruotati a caso intorno al fusto
+  const canvasAlpha = foglia.image; const ctx = canvasAlpha.getContext('2d'); const dat = ctx.getImageData(0, 0, 128, 256); for (let i = 3; i < dat.data.length; i += 4) dat.data[i] = dat.data[i - 3] + dat.data[i - 2] + dat.data[i - 1] > 0 ? 255 : 0; ctx.putImageData(dat, 0, 0); foglia.needsUpdate = true;
+  for (let i = 0; i < 46; i++) { const f = new THREE.Mesh(new THREE.PlaneGeometry(.16, .3), fm); const a = Math.random() * Math.PI * 2, r = .08 + Math.random() * .3, y = .9 + Math.random() * .9;
+    f.position.set(Math.cos(a) * r, y, Math.sin(a) * r); f.rotation.set(-.6 + Math.random() * .4, a, Math.random() * .6 - .3); f.castShadow = true; g.add(f); } }
+pianta(-2.9, -2.5); pianta(2.9, -2.5, .85); pianta(-2.9, 2.4, .9);
+// angolo salotto: divano moderno e tavolino
+const tessuto = mat('#8c8478', { roughness: .95 });
+box(.9, .4, 2.0, tessuto, -2.75, .2, 1.3); box(.22, .42, 2.0, tessuto, -3.09, .62, 1.3); box(.9, .28, .2, tessuto, -2.75, .54, .4); box(.9, .28, .2, tessuto, -2.75, .54, 2.2);
+for (let i = 0; i < 2; i++) box(.55, .12, .9, mat('#9a9285', { roughness: 1 }), -2.65, .46, .85 + i * .95);
+metti('modern_coffee_table_01', -1.7, 0, 1.3, 0);
+// quadri sulla parete destra, vicino all'ingresso
+// due quadri sulla parete destra: i risultati di Luca (dal copione della video-guida) e cos'è la vendita
+const poster = (titolo, righe, z, y) => { const t = tela(600, 840, (g, w, h) => { g.fillStyle = '#f3efe6'; g.fillRect(0, 0, w, h); g.fillStyle = '#C8102E'; g.fillRect(40, 60, 70, 8);
+    g.fillStyle = '#15171b'; g.font = '800 62px "Barlow Condensed"'; titolo.split('\n').forEach((r, i) => g.fillText(r, 40, 140 + i * 64));
+    let yy = 140 + titolo.split('\n').length * 64 + 40; for (const [txt, font, col] of righe) { g.font = font; g.fillStyle = col; g.fillText(txt, 40, yy); yy += parseInt(font.match(/(\d+)px/)[1]) * 1.35; } });
+  box(.03, 1.02, .74, nero, W / 2 - .02, y, z); const m = new THREE.Mesh(new THREE.PlaneGeometry(.68, .95), new THREE.MeshStandardMaterial({ map: t, roughness: .9 })); m.position.set(W / 2 - .04, y, z); m.rotation.y = -Math.PI / 2; scene.add(m); };
+poster('I MIEI\nRISULTATI', [['Dal 2021', '700 40px Barlow', '#C8102E'], ['vendo da casa per aziende', '500 32px Barlow', '#333'], ['italiane', '500 32px Barlow', '#333'], ['', '10px Barlow', '#333'],
+  ['2023', '700 40px Barlow', '#C8102E'], ['360.000 € di contratti chiusi', '500 32px Barlow', '#333'], ['', '10px Barlow', '#333'], ['Dal 2024', '700 40px Barlow', '#C8102E'], ['400.000 € di vendite personali', '500 32px Barlow', '#333']], 1.45, 1.6);
+poster('COS\'È LA\nVENDITA', [['Non è convincere.', '700 40px Barlow', '#C8102E'], ['', '10px Barlow', '#333'], ['È fare le domande giuste,', '500 34px Barlow', '#333'], ['nell\'ordine giusto,', '500 34px Barlow', '#333'],
+  ['e aiutare chi ha già', '500 34px Barlow', '#333'], ['chiesto informazioni', '500 34px Barlow', '#333'], ['a decidere.', '500 34px Barlow', '#333']], 2.35, 1.6);
+
+// lavagna su cavalletto accanto alla scrivania: le regole del lavoro e i numeri (dal copione della video-guida)
+const lavagnaTex = tela(1300, 950, (g, w, h) => {
+  g.fillStyle = '#f7f6f2'; g.fillRect(0, 0, w, h);
+  const riga = (t, y, font, col) => { g.font = font; g.fillStyle = col; g.fillText(t, 60, y); };
+  riga('COME FUNZIONA DAVVERO', 100, '800 74px "Barlow Condensed"', '#1d3f8a');
+  riga('✗  Non convinci parenti e amici', 200, '700 50px Barlow', '#C8102E');
+  riga('✗  Non chiami liste fredde:', 280, '700 50px Barlow', '#C8102E');
+  riga('     solo chi ha chiesto informazioni', 345, '600 44px Barlow', '#333');
+  riga('Cosa si vende', 450, '800 54px "Barlow Condensed"', '#1d3f8a');
+  riga('formazione online · affitti brevi · marketing', 515, '600 42px Barlow', '#333');
+  riga('servizi alle imprese', 572, '600 42px Barlow', '#333');
+  riga('Prezzi dei servizi:  da 500 € a 50.000 €', 680, '700 48px Barlow', '#222');
+  riga('Provvigione media:  circa 10%', 770, '700 48px Barlow', '#222');
+  riga('(di solito tra il 5 e il 15%)', 830, '500 38px Barlow', '#555');
+  riga('Esempi indicativi, non promesse di guadagno', 905, 'italic 500 32px Barlow', '#777');
+});
+const cav = new THREE.Group(); cav.position.set(1.95, 0, -1.25); cav.rotation.y = -.55; scene.add(cav);
+const tavola = new THREE.Mesh(new THREE.BoxGeometry(1.3, .95, .03), [nero, nero, nero, nero, new THREE.MeshStandardMaterial({ map: lavagnaTex, roughness: .35 }), nero]);
+tavola.position.y = 1.45; tavola.castShadow = true; cav.add(tavola);
+for (const x of [-.55, .55]) { const g = new THREE.Mesh(new THREE.BoxGeometry(.03, 1.9, .03), nero); g.position.set(x, .95, -.05); g.rotation.x = -.06; g.castShadow = true; cav.add(g); }
+const dietroG = new THREE.Mesh(new THREE.BoxGeometry(.03, 1.8, .03), nero); dietroG.position.set(0, .9, -.45); dietroG.rotation.x = .25; cav.add(dietroG);
+const vassoio = new THREE.Mesh(new THREE.BoxGeometry(1.3, .03, .08), nero); vassoio.position.set(0, .96, .03); cav.add(vassoio);
 
 // ---------- personaggi Mixamo (convertiti in GLB: idle, walk, talk, sit, phone) ----------
 const mixer = [];
@@ -115,7 +200,7 @@ async function personaggio(nome) {
 }
 const scelta = new URLSearchParams(location.search).get('io') === 'donna' ? 'donna' : 'uomo';
 const io = await personaggio(scelta); io.position.set(0, 0, 2.4); io.rotation.y = Math.PI; io.userData.fai('idle');
-const luca = await personaggio('luca'); luca.position.set(.3, 0, -2.6); luca.userData.fai('talk');
+const luca = await personaggio('luca'); luca.position.set(.2, 0, -2.25); luca.userData.fai('talk');
 
 // ---------- camminare: tocca il pavimento ----------
 let meta = null, yawCam = 0, giu = null, mosso = 0;
@@ -124,7 +209,7 @@ renderer.domElement.addEventListener('pointerdown', (e) => { giu = { x: e.client
 addEventListener('pointermove', (e) => { if (!giu) return; const dx = e.clientX - giu.x; mosso += Math.abs(dx) + Math.abs(e.clientY - giu.y); yawCam -= dx * .005; giu = { x: e.clientX, y: e.clientY }; });
 addEventListener('pointerup', (e) => { const era = giu; giu = null; if (!era || mosso > 10) return;
   p.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(p, camera);
-  const h = ray.intersectObject(pav)[0]; if (h) meta = new THREE.Vector3(THREE.MathUtils.clamp(h.point.x, -W / 2 + .4, W / 2 - .4), 0, THREE.MathUtils.clamp(h.point.z, -1.0, D / 2 - .4)); });
+  const h = ray.intersectObject(pav)[0]; if (h) meta = new THREE.Vector3(THREE.MathUtils.clamp(h.point.x, -W / 2 + .4, W / 2 - .4), 0, THREE.MathUtils.clamp(h.point.z, -.6, D / 2 - .4)); });
 addEventListener('resize', () => { camera.fov = innerWidth < innerHeight ? 70 : 55; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 const orologio = new THREE.Clock(), dietro = new THREE.Vector3(), mira = new THREE.Vector3();
