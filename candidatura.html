@@ -57,10 +57,12 @@ fbq('init','1453532389593829');fbq('track','PageView');
       <div class="passo" data-q="kit"><div class="q">Hai già preso il Kit Seconda Entrata?</div><div class="opzioni">
         <button type="button">Sì</button><button type="button">No</button></div></div>
       <div class="passo" data-q="contatti">
-        <div class="q">Ultimo passo: dove ti trovo?</div>
+        <div class="q" id="titolo-ultimo">Ultimo passo: dove ti trovo?</div>
+        <div id="campi-contatto">
         <label for="nome">Nome e cognome</label><input type="text" id="nome" autocomplete="name">
         <label for="email">Email</label><input type="email" id="email" autocomplete="email">
         <label for="telefono">Numero WhatsApp</label><input type="tel" id="telefono" autocomplete="tel" placeholder="+39 ...">
+        </div>
         <label class="impegno"><input type="checkbox" id="impegno"> <span>Se prenoto, mi presento puntuale e con una connessione stabile. Se non posso, disdico almeno 24 ore prima.</span></label>
         <div class="errore" id="errore"></div>
         <button type="submit" class="btn" id="invia" style="margin-top:12px">Invia la candidatura</button>
@@ -121,6 +123,11 @@ fbq('init','1453532389593829');fbq('track','PageView');
   // dati dell'iscrizione, se la persona arriva dal funnel
   var lead = null; try { lead = JSON.parse(sessionStorage.getItem('eg_lead') || 'null'); } catch (e) {}
   if (lead) { document.getElementById('nome').value = lead.name || ''; document.getElementById('email').value = lead.email || ''; document.getElementById('telefono').value = lead.phone || ''; }
+  // chi si è già iscritto non riscrive i suoi dati: dal funnel li abbiamo nel browser, dall'email arriva ?c={{contact.id}}
+  var contatto = new URLSearchParams(location.search).get('c') || '';
+  var noti = !!contatto || !!(lead && lead.email && lead.phone && lead.name);
+  function campi(vedi) { document.getElementById('campi-contatto').style.display = vedi ? 'block' : 'none'; document.getElementById('titolo-ultimo').textContent = vedi ? 'Ultimo passo: dove ti trovo?' : 'Ultimo passo: il tuo impegno'; }
+  campi(!noti);
 
   document.getElementById('form').addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -129,14 +136,16 @@ fbq('init','1453532389593829');fbq('track','PageView');
       nome: document.getElementById('nome').value.trim(), email: document.getElementById('email').value.trim(),
       telefono: document.getElementById('telefono').value.trim(), impegno: document.getElementById('impegno').checked
     });
-    if (dati.nome.length < 2) return err.textContent = 'Scrivi nome e cognome.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dati.email)) return err.textContent = 'Controlla l\'email.';
-    if (!/^\+?\d{8,15}$/.test(dati.telefono.replace(/[\s.-]/g, ''))) return err.textContent = 'Controlla il numero WhatsApp.';
+    if (contatto) dati.contatto = contatto;
     if (!dati.impegno) return err.textContent = 'Spunta la casella dell\'impegno per inviare.';
+    if (!contatto && dati.nome.length < 2) return err.textContent = 'Scrivi nome e cognome.';
+    if (!contatto && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dati.email)) return err.textContent = 'Controlla l\'email.';
+    if (!contatto && !/^\+?\d{8,15}$/.test(dati.telefono.replace(/[\s.-]/g, ''))) return err.textContent = 'Controlla il numero WhatsApp.';
     err.textContent = ''; btn.disabled = true; btn.textContent = 'Invio…';
     fetch('/api/candidatura', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati) })
-      .then(function (r) { return r.json(); })
+      .then(function (r) { return r.json().then(function (j) { j.stato = r.status; return j; }); })
       .then(function (j) {
+        if (j.stato === 404 && contatto) { contatto = ''; campi(true); btn.disabled = false; btn.textContent = 'Invia la candidatura'; err.textContent = 'Non ti ho trovato: scrivi qui i tuoi dati.'; return; }
         if (!j.esito) throw new Error(j.errore || 'errore');
         document.getElementById('form').style.display = 'none'; document.getElementById('intro').style.display = 'none';
         document.getElementById('barra').style.width = '100%';
@@ -145,8 +154,8 @@ fbq('init','1453532389593829');fbq('track','PageView');
           document.getElementById('esito-no').style.display = 'block';
           if (window.fbq) fbq('trackCustom', 'CandidaturaNonIdonea');
         } else {
-          var parti = dati.nome.split(' '), q = new URLSearchParams({ first_name: parti[0], last_name: parti.slice(1).join(' '), email: dati.email, phone: dati.telefono });
-          document.getElementById('calendario').href = window.FUNNEL.calendarioCall + '?' + q.toString();
+          var parti = dati.nome.split(' '), q = new URLSearchParams(dati.email ? { first_name: parti[0], last_name: parti.slice(1).join(' '), email: dati.email, phone: dati.telefono } : {});
+          document.getElementById('calendario').href = window.FUNNEL.calendarioCall + (q.toString() ? '?' + q.toString() : '');
           document.getElementById('nota-partner').style.display = j.esito === 'partner' ? 'block' : 'none';
           document.getElementById('esito-ok').style.display = 'block';
           if (window.fbq) fbq('track', 'SubmitApplication');

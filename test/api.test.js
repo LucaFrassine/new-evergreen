@@ -12,6 +12,8 @@ global.fetch = async (url, o = {}) => {
   if (url.endsWith('/payment_intents/pi_1') && o.method === 'POST') { segnato = true; return ok({}); }
   if (url.includes('payment_intents/search')) return ok({ data: giaUpgrade ? [{}] : [] });
   if (url.endsWith('/payment_intents')) return upgradeFallisce ? { ok: false, json: async () => ({ error: { code: 'authentication_required', message: 'auth' } }) } : ok({ id: 'pi_2', status: 'succeeded' });
+  if (url.endsWith('/contacts/c1abcdefghijk') && o.method === 'GET') return ok({ contact: { id: 'c1', email: 'm@x.it', phone: '+393331234567' } });
+  if (url.endsWith('/contacts/zzzzzzzzzzzz')) return { ok: false, status: 404, json: async () => ({}) };
   if (url.includes('/contacts/search/duplicate')) return ok({ contact: url.includes('nuovo') ? null : { id: 'c1' } });
   if (url.endsWith('/contacts/c1') && o.method === 'PUT') return ok({});
   if (url.endsWith('/contacts/c1/tags') || url.endsWith('/contacts/c1/notes') || url.endsWith('/contacts/c2/tags') || url.endsWith('/contacts/c2/notes')) return ok({});
@@ -69,5 +71,10 @@ const req = (body, query) => ({ method: body ? 'POST' : 'GET', body, query: quer
   r = res(); await require(dir + '/candidatura.js')(req({ ...cand, impegno: false }), r); assert.equal(r.code, 400);
   r = res(); await require(dir + '/candidatura.js')(req({ ...cand, email: 'nuovo@x.it' }), r); assert.equal(r.body.esito, 'ok');
   assert(chiamate.some(c => c.url.endsWith('/contacts/c2/tags')));
+  // dall'email: solo l'id del contatto, niente dati da riscrivere
+  const { nome: _n, email: _e, telefono: _t, ...soloRisposte } = cand;
+  r = res(); await require(dir + '/candidatura.js')(req({ ...soloRisposte, contatto: 'c1abcdefghijk' }), r); assert.equal(r.body.esito, 'ok');
+  r = res(); await require(dir + '/candidatura.js')(req({ ...soloRisposte, contatto: 'zzzzzzzzzzzz' }), r); assert.equal(r.code, 404);
+  r = res(); await require(dir + '/candidatura.js')(req(soloRisposte), r); assert.equal(r.code, 400);
   console.log('tutte le prove superate');
 })().catch(e => { console.error('PROVA FALLITA', e); process.exit(1); });
