@@ -2,7 +2,6 @@
  "ciao": "Ciao, eccoti nel mio ufficio. Sono Luca. Da qui vendo da casa per aziende italiane, dal 2021. Oggi lo provi tu. Siediti davanti a me.",
  "schermo": "Guarda il computer. Questi sono i contatti di oggi: persone che hanno chiesto informazioni. Chi chiami per primo?",
  "si": "Esatto. Marco ieri ha chiesto informazioni: ti aspetta. I contatti te li dà l'azienda, tu non devi cercare nessuno.",
- "servizio": "Le aziende con cui lavoro vendono servizi diversi. Scegli tu: è quello di cui Marco ha chiesto informazioni.",
  "chiama": "Perfetto. Adesso chiamalo. Ricorda: non devi convincerlo. Devi fargli domande.",
  "fine": "Hai visto? Non hai convinto nessuno: hai fatto domande, e Marco ha scelto lui di fissare la videochiamata. Questo è il primo passo della vendita telefonica: fissare l'appuntamento. Nella videochiamata poi gli presenti il servizio e chiudi la vendita.",
  "r4-a": "Troppo presto: Marco non ha ancora visto niente. Prima fissate una videochiamata. Riprova.",
@@ -11,6 +10,24 @@
  "_chi": {
   "r4-a": "luca",
   "r4-c": "luca",
-  "marco-5": "marco"
- }
+  "marco-5": "marco",
+  "m-pronto": "marco",
+  "m-prezzo": "marco",
+  "m-dolore": "marco",
+  "m-tempo": "marco",
+  "m-come": "marco",
+  "x-a": "luca",
+  "x-c": "luca",
+  "p-a": "luca",
+  "p-c": "luca"
+ },
+ "m-pronto": "Pronto? Chi è?",
+ "m-prezzo": "Ah sì, sì, mi ricordo. Ma prima di tutto: quanto costa?",
+ "m-dolore": "Guarda, al lavoro mi hanno proposto un ruolo con clienti esteri. Però il mio inglese è fermo alla scuola, e in riunione ho paura di fare brutta figura.",
+ "m-tempo": "Probabilmente lo darebbero a un collega. Però te lo dico subito: ho due figli piccoli, il tempo è quello che è.",
+ "m-come": "Direi due o tre sere a settimana, mezz'ora. Ok, mi hai incuriosito: ma come funziona, in pratica?",
+ "x-a": "Non promettere risultati che non puoi garantire: Marco se ne accorge e smette di fidarsi. Riprova.",
+ "x-c": "Così chiudi il discorso. Fagli dire lui cosa rischia se non cambia niente. Riprova.",
+ "p-a": "Sembri un call center: Marco non sa chi sei e riattacca. Riprova.",
+ "p-c": "Troppo vago e freddo: Marco non capisce perché lo chiami. Ricordagli la sua richiesta. Riprova."
 }

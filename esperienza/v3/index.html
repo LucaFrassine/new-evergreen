@@ -357,10 +357,11 @@ function scelte(bar, tit, opz) {
     $('ov-scelte').style.display = 'flex'; });
 }
 
-// il CRM sul portatile: righe dei contatti; si tocca quella giusta
+// il CRM sul portatile: righe dei contatti; si tocca quella giusta (mostraCrm: solo da leggere)
+function mostraCrm(domanda, righe) { crm(domanda, righe); }
 function crm(domanda, righe) {
   return new Promise((ok) => { $('crm-q').textContent = domanda; const box = $('crm-righe'); box.innerHTML = '';
-    righe.forEach(([ini, nome, sotto, tag, col, scelta]) => { const r = document.createElement(scelta == null ? 'div' : 'button'); r.className = 'riga' + (scelta == null ? ' off' : '');
+    righe.forEach(([ini, nome, sotto, tag, col, scelta]) => { const r = document.createElement(scelta == null ? 'div' : 'button'); r.className = 'riga' + (scelta == null && col !== 'v' ? ' off' : '');
       r.innerHTML = '<div class="av"></div><div><b></b><small></small></div><span class="tag ' + col + '"></span>';
       r.querySelector('.av').textContent = ini; r.querySelector('b').textContent = nome; r.querySelector('small').textContent = sotto; r.querySelector('.tag').textContent = tag;
       if (scelta != null) r.onclick = () => { $('ov-crm').style.display = 'none'; ok(scelta); }; box.append(r); });
@@ -375,12 +376,9 @@ const SCENE = {
   luca: [new THREE.Vector3(.35, 1.45, -.55), new THREE.Vector3(.2, 1.15, -2.3)],
   pc: [new THREE.Vector3(.3, 1.2, -.95), new THREE.Vector3(.35, .9, -1.6)],
 };
-const SERVIZI = [
-  ['Formazione online', 'Un percorso per imparare un mestiere. Esempio: 2.000 €', 2000, 'il corso'],
-  ['Affitti brevi', 'Gestione di case per i proprietari. Esempio: 3.000 €', 3000, 'la gestione degli affitti'],
-  ['Marketing per imprese', 'Pubblicità online per aziende. Esempio: 5.000 €', 5000, 'il servizio di marketing'],
-];
-const stato = { fase: 'trova', giuste: 0, servizio: null };
+// Marco ha chiesto informazioni su un solo servizio (esempio): un corso di inglese per il lavoro
+const SERVIZIO = { nome: 'Corso di inglese per il lavoro', cosa: 'il corso di inglese', prezzo: 1500 };
+const stato = { fase: 'trova', giuste: 0 };
 
 async function incontro() {
   stato.fase = 'parla'; comandi(false); meta = null; obiettivo('');
@@ -388,7 +386,7 @@ async function incontro() {
   // ti siedi davanti a Luca
   io.position.set(.2, 0, -.62); io.rotation.y = Math.PI; io.userData.fai('sit'); scena = SCENE.seduto; await pausa(900);
   obiettivo('Guarda il computer'); scena = SCENE.pc; await pausa(700);
-  const CONTATTI = [['M', 'Marco R., 41 anni', 'Ha compilato il modulo sul sito · ieri 18:42', 'Ha chiesto info', 'v', 1],
+  const CONTATTI = [['M', 'Marco R., 41 anni', 'Ha chiesto info sul corso di inglese per il lavoro · ieri 18:42', 'Ha chiesto info', 'v', 1],
     ['?', '02 4567 8910', 'Numero preso da un elenco telefonico', 'Lista fredda', 'r', 0],
     ['S', 'Sara T., 35 anni', 'Ha chiesto info · appuntamento fissato', 'Domani 20:00', 'b', null],
     ['P', 'Paolo B., 52 anni', 'Ha comprato il mese scorso', 'Cliente', 'g', null]];
@@ -396,19 +394,19 @@ async function incontro() {
   for (;;) { const i = await crm('Chi chiami per primo? Tocca il contatto.', CONTATTI); if (audio) audio.pause(); $('sub').style.display = 'none';
     if (i === 1) break; await parla('computer-no'); }
   stato.giuste++; await parla('si');
-  obiettivo('Scegli cosa vendi'); parla('servizio');
-  const s = await crm('Marco R. · di cosa ha chiesto informazioni?', SERVIZI.map((x, i) => [String(i + 1), x[0], x[1], 'Servizio', 'b', i]));
-  if (audio) audio.pause(); $('sub').style.display = 'none'; stato.servizio = SERVIZI[s]; scena = SCENE.seduto;
+  scena = SCENE.seduto;
   await parla('chiama'); await chiamata();
 }
 async function chiamata() {
   obiettivo('Telefonata con Marco'); io.userData.fai('sitphone'); if (io.userData.telefono) io.userData.telefono.visible = true; $('tel').style.display = 'block'; $('tel-stato').textContent = 'Squilla…'; await pausa(1300); $('tel-stato').textContent = 'Chiamata in corso';
-  fbq('trackCustom', 'Esperienza3DChiamata', { servizio: stato.servizio[0] });
+  fbq('trackCustom', 'Esperienza3DChiamata');
+  // telefonata di fissaggio appuntamento con un contatto che ha chiesto informazioni: apertura, domanda, problema, conseguenza, tempo, appuntamento
   const TURNI = [
-    ['marco-1', 'Cosa rispondi?', ['Ciao Marco! Ti chiamo per un\'offerta imperdibile!', `Ciao Marco, ti chiamo per la richiesta che hai lasciato ieri su ${stato.servizio[3]}: ti ricordi?`, 'Salve, volevo sapere se le interessa qualcosa.'], ['r1-a', null, 'r1-c']],
-    ['marco-2', 'Ti chiede subito il prezzo. Cosa dici?', ['È un affare, ma oggi c\'è lo sconto!', 'Te lo dico subito. Prima però: cosa ti ha spinto a chiedere informazioni?', 'Eh, dipende…'], ['r2-a', null, 'r2-c']],
-    ['marco-3', 'Ha un dubbio. Come rispondi?', ['Tranquillo, ci vuole pochissimo!', 'Mi sembra che il tempo sia la cosa che ti preoccupa di più. Quanto ne avresti, realisticamente?', 'Allora forse non fa per te.'], ['r3-a', null, 'r3-c']],
-    ['marco-4', 'Marco vuole saperne di più. Cosa fai?', ['Perfetto! Ti mando subito il link per pagare.', 'Te lo faccio vedere con calma in videochiamata, mezz\'ora. Ti va meglio domani alle 20 o giovedì alle 21?', 'Va bene, ti richiamo io in questi giorni.'], ['r4-a', null, 'r4-c']],
+    ['m-pronto', 'Marco risponde. Cosa dici?', ['Buonasera! Ho una promozione imperdibile solo per oggi, ha un minuto?', 'Ciao Marco, ti chiamo per la richiesta che hai lasciato ieri sul corso di inglese per il lavoro. Ti ricordi?', 'Salve, parlo con il signor Marco? Volevo sapere se le interessa qualcosa.'], ['p-a', null, 'p-c']],
+    ['m-prezzo', 'Ti chiede subito il prezzo. Cosa dici?', ['1.500 euro, ma se ti iscrivi oggi c\'è lo sconto!', 'Te lo dico, dipende dal percorso. Prima però dimmi: cosa ti ha spinto a chiedere informazioni?', 'Eh, così al telefono è difficile dirlo…'], ['r2-a', null, 'r2-c']],
+    ['m-dolore', 'Ti racconta il suo problema. Come rispondi?', ['Tranquillo, con il nostro corso in un mese parli perfettamente!', 'Capisco. E se tra sei mesi il tuo inglese fosse ancora quello di adesso, cosa succederebbe con quel ruolo?', 'Eh, succede a tanti.'], ['x-a', null, 'x-c']],
+    ['m-tempo', 'Ha un dubbio sul tempo. Come rispondi?', ['Ma no, ci vuole pochissimo!', 'Mi sembra che il tempo sia la cosa che ti preoccupa di più. Quanto ne avresti, realisticamente, in una settimana?', 'Allora forse non fa per te.'], ['r3-a', null, 'r3-c']],
+    ['m-come', 'Vuole capire come funziona. Cosa fai?', ['Perfetto! Ti mando subito il link per pagare.', 'Te lo faccio vedere con calma in videochiamata, mezz\'ora, così capiamo se fa per te. Ti va meglio domani alle 20 o giovedì alle 21?', 'Va bene, ti richiamo io in questi giorni.'], ['r4-a', null, 'r4-c']],
   ];
   for (const [m, tit, opz, errori] of TURNI) {
     await parla(m, 'marco'); let primo = true;
@@ -417,12 +415,13 @@ async function chiamata() {
   }
   await parla('marco-5', 'marco'); $('tel').style.display = 'none'; if (io.userData.telefono) io.userData.telefono.visible = false; io.userData.fai('sit');
   // si segna l'appuntamento nel CRM
-  scena = SCENE.pc; obiettivo('Segna l\'appuntamento nel CRM'); await pausa(600);
-  await crm('Marco ha detto sì: segna l\'appuntamento.', [['M', 'Marco R., 41 anni', `Videochiamata giovedì alle 21:00 · ${stato.servizio[0]}`, 'Fissa appuntamento ✓', 'v', 0]]);
-  scena = SCENE.seduto; await parla('fine');
-  const [, , prezzo, cosa] = stato.servizio, prov = Math.round(prezzo * .1), euro = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  $('punti').textContent = `${stato.giuste} / 5`;
-  $('esito').textContent = stato.giuste === 5 ? 'Perfetto: contatto giusto, risposte giuste al primo colpo e appuntamento fissato. È il primo passo della vendita telefonica.' : 'Bene: hai fissato l\'appuntamento, il primo passo della vendita telefonica. Le risposte sbagliate sono quelle che fanno quasi tutti all\'inizio, ed è proprio quello che si impara.';
+  // il CRM si aggiorna da solo: Marco passa negli appuntamenti
+  scena = SCENE.pc; obiettivo('Appuntamento fissato'); await pausa(600);
+  mostraCrm('Appuntamento fissato: Marco è negli appuntamenti.', [['M', 'Marco R., 41 anni', 'Videochiamata giovedì alle 21:00 · corso di inglese per il lavoro', 'Appuntamento ✓', 'v', null]]);
+  await pausa(3800); $('ov-crm').style.display = 'none'; scena = SCENE.seduto; await parla('fine');
+  const { prezzo, cosa } = SERVIZIO, prov = Math.round(prezzo * .1), euro = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  $('punti').textContent = `${stato.giuste} / 6`;
+  $('esito').textContent = stato.giuste === 6 ? 'Perfetto: contatto giusto, risposte giuste al primo colpo e appuntamento fissato. È il primo passo della vendita telefonica.' : 'Bene: hai fissato l\'appuntamento, il primo passo della vendita telefonica. Le risposte sbagliate sono quelle che fanno quasi tutti all\'inizio, ed è proprio quello che si impara.';
   $('stima').innerHTML = `Il passo dopo è la videochiamata. Se lì Marco compra <b>${cosa}</b> da ${euro(prezzo)} €, con una provvigione del 10% guadagni circa <b>${prov} €</b> con questa trattativa.`;
   obiettivo(''); $('ov-risultato').style.display = 'flex';
 }
@@ -442,7 +441,7 @@ $('modulo').addEventListener('submit', (e) => {
   const payload = { firstName: parti[0], lastName: parti.slice(1).join(' '), email, phone: tel, funnel: 'esperienza-3d', tags: 'evergreen', esperienza: 'si',
     landingUrl: location.href.split('?')[0], referrer: document.referrer, utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '',
     utm_content: q.get('utm_content') || '', utm_term: q.get('utm_term') || '', fbclid: q.get('fbclid') || '', fbp: ck('_fbp'), fbc: ck('_fbc'),
-    servizio_scelto: stato.servizio ? stato.servizio[0] : '', punteggio: String(stato.giuste) };
+    punteggio: String(stato.giuste) };
   try { sessionStorage.setItem('eg_lead', JSON.stringify({ name: nome, email, phone: tel })); } catch (x) {}
   const dopo = () => { $('ov-fine').style.display = 'none'; $('dopo-nome').textContent = parti[0]; $('ov-dopo').style.display = 'flex'; };
   // stesso webhook della landing: il workflow GHL crea il lead e manda il Lead a Meta
