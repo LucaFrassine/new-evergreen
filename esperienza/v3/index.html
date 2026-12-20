@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>L'ufficio di Luca · bozza v3</title>
+<title>L'ufficio di Luca · prova il lavoro di venditore</title>
 <meta name="robots" content="noindex">
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1453532389593829');fbq('track','PageView');</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500&family=Barlow+Condensed:wght@800&display=swap">
 <style>
 html,body{margin:0;height:100%;background:#0d1016;overflow:hidden;touch-action:none;font-family:Barlow,sans-serif;color:#fff}
@@ -12,13 +14,93 @@ canvas{display:block}
 #carica{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d1016;z-index:30;gap:14px}
 #carica b{font:800 30px "Barlow Condensed",sans-serif;text-transform:uppercase}
 #barra{width:220px;height:6px;background:#262a33;border-radius:9px;overflow:hidden}#barra i{display:block;height:100%;width:0;background:#f0b35b;transition:width .2s}
+#joy,#look{position:fixed;bottom:22px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);z-index:25;touch-action:none;user-select:none}
+#joy{left:22px}#look{right:22px}
+#joy i,#look i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.75);pointer-events:none}
+#joy b,#look b{position:absolute;top:-22px;left:0;right:0;text-align:center;font:600 12px Barlow,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
 #aiuto{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.75);padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px;z-index:20}
+#obiettivo{position:fixed;top:50px;left:50%;transform:translateX(-50%);background:#f0b35b;color:#15171b;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;display:none;white-space:nowrap}
+#sub{position:fixed;left:50%;bottom:20px;z-index:45!important;transform:translateX(-50%);width:min(640px,92vw);background:rgba(10,12,16,.85);border-radius:14px;padding:12px 16px;font-size:17px;line-height:1.4;z-index:26;display:none}
+#sub b{color:#f0b35b;margin-right:6px}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:40;background:rgba(6,8,12,.55);padding:16px;box-sizing:border-box}
+.card{background:#fff;color:#15171b;border-radius:18px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto;box-sizing:border-box}
+.card h1,.card h2{font:800 32px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 10px}.card h1 span,.card h2 span{color:#C8102E;display:block}
+.card p{margin:0 0 14px;line-height:1.45}.small{display:block;text-align:center;font-size:12px;color:#777;margin-top:10px}
+.btn{display:block;width:100%;border:0;border-radius:999px;background:#15171b;color:#fff;font:700 17px Barlow,sans-serif;padding:14px;cursor:pointer;margin-top:8px;text-align:center;text-decoration:none;box-sizing:border-box}
+.btn.alt{background:#fff;color:#15171b;border:2px solid #15171b}.btn:disabled{opacity:.5}
+.chi{display:flex;gap:12px}.chi button{flex:1;border:2px solid #ddd;border-radius:14px;background:#f6f5f2;padding:18px 8px;font:700 18px Barlow,sans-serif;cursor:pointer}.chi button span{display:block;font-size:40px}
+.opz{display:block;width:100%;text-align:left;border:2px solid #e2e0da;background:#f7f6f2;border-radius:12px;padding:12px 14px;margin-top:8px;font:600 15px/1.35 Barlow,sans-serif;cursor:pointer;color:#15171b}
+.opz:hover{border-color:#15171b}.opz small{display:block;font-weight:500;color:#666;margin-top:3px}
+.pc{background:#eef3fb;border-radius:14px;padding:16px}.pc .bar{font:700 13px Barlow;color:#1d3f8a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+#tel{position:fixed;top:90px;right:16px;background:#15171b;border-radius:18px;padding:14px 18px;z-index:27;display:none;text-align:center;min-width:150px}
+#tel .av{width:52px;height:52px;border-radius:50%;background:#2f6b3a;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font:800 24px Barlow}#tel small{color:#9aa3b5}
+.punti{font:800 54px "Barlow Condensed";color:#C8102E}
+input[type=text],input[type=email],input[type=tel]{width:100%;box-sizing:border-box;padding:13px;border:2px solid #ddd;border-radius:12px;font:500 16px Barlow;margin-bottom:8px}
+.consenso{display:flex;gap:8px;font-size:13px;align-items:flex-start;margin:4px 0 6px}#errore{color:#C8102E;font-size:14px;min-height:18px}
+.lista{margin:0 0 12px;padding-left:20px;line-height:1.5}
+#ov-crm .schermo{background:#1b1d22;border-radius:16px;padding:10px;width:min(760px,100%);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.crm{background:#f4f6fa;color:#15171b;border-radius:8px;overflow:hidden;font-size:14px}
+.crm-top{display:flex;align-items:center;gap:10px;background:#1d3f8a;color:#fff;padding:10px 14px;font-weight:700}.crm-top span{margin-left:auto;font-weight:500;font-size:12px;opacity:.8}
+.crm-tab{display:flex;gap:6px;padding:10px 14px 0;font-size:12px;font-weight:700;color:#666}.crm-tab b{background:#fff;border-radius:8px 8px 0 0;padding:6px 10px;color:#1d3f8a}.crm-tab i{font-style:normal;padding:6px 10px}
+.crm-body{background:#fff;padding:12px 14px}.crm-q{font-weight:700;margin-bottom:8px}
+.riga{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid #e6e8ee;border-radius:10px;margin-bottom:6px;background:#fff;text-align:left;width:100%;font:inherit;color:inherit}
+button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0f4ff}.riga.off{opacity:.55}
+.riga .av{width:34px;height:34px;border-radius:50%;background:#d9e2f5;color:#1d3f8a;display:flex;align-items:center;justify-content:center;font-weight:800}
+.riga small{display:block;color:#666;font-size:12px}.tag{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.tag.v{background:#dff3e4;color:#1f7a3a}.tag.g{background:#eceef2;color:#555}.tag.r{background:#fde2e2;color:#b3261e}.tag.b{background:#e3ebff;color:#1d3f8a}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <div id="carica"><b>L'ufficio di Luca</b><div id="barra"><i></i></div><span id="pct">0%</span></div>
-<div id="aiuto">Bozza v3 · tocca il pavimento per camminare · trascina per girarti</div>
+<div id="aiuto">Joystick o WASD per muoverti · «Guarda», trascina o Q/E per girarti</div>
+<div id="obiettivo"></div>
+<div id="sub"><b></b><span></span></div>
+<div id="tel"><div class="av">M</div><b>Marco</b><br><small id="tel-stato">Chiamata in corso</small></div>
+<div class="ov" id="ov-scelta"><div class="card">
+  <h1>Prova per 4 minuti <span>il lavoro di venditore da remoto</span></h1>
+  <p>Entri nell'ufficio di Luca, a Milano. Vedi chi si chiama, cosa si vende, e fai la tua prima telefonata di vendita. Alla fine c'è la video-guida gratuita.</p>
+  <p><b>Con chi entri?</b></p>
+  <div class="chi"><button data-io="uomo"><span>🧑🏻</span>Uomo</button><button data-io="donna"><span>👩🏻</span>Donna</button></div>
+  <span class="small">Attiva l'audio · voce generata · funziona anche da telefono</span>
+</div></div>
+<div class="ov" id="ov-scelte"><div class="card"><div class="pc"><div class="bar" id="sc-bar"></div><b id="sc-tit"></b><div id="sc-opz"></div></div></div></div>
+<div class="ov" id="ov-crm"><div class="schermo"><div class="crm">
+  <div class="crm-top">CRM · Contatti di oggi <span>Da chiamare: 2</span></div>
+  <div class="crm-tab"><b>Da chiamare</b><i>Appuntamenti</i><i>Clienti</i></div>
+  <div class="crm-body"><div class="crm-q" id="crm-q"></div><div id="crm-righe"></div></div>
+</div></div></div>
+<div class="ov" id="ov-risultato"><div class="card">
+  <h2>Appuntamento <span>fissato</span></h2>
+  <div class="punti" id="punti"></div>
+  <p id="esito"></p>
+  <p id="stima"></p>
+  <p style="font-size:13px;color:#666">È un esempio, non una promessa di guadagno: dipende dall'azienda, dal settore e da quante trattative chiudi. Per farlo davvero serve imparare il metodo.</p>
+  <button class="btn" id="a-fine">Continua</button>
+</div></div>
+<div class="ov" id="ov-fine"><div class="card">
+  <h2>La video-guida <span>è tua</span></h2>
+  <p id="fine-intro"></p>
+  <ul class="lista"><li>come funziona il lavoro e chi ti paga</li><li>quali aziende cercano venditori e cosa vendono</li><li>quanto tempo serve davvero, anche con un lavoro</li><li>cosa dice il tuo contratto di lavoro</li></ul>
+  <form id="modulo" novalidate>
+    <input type="text" id="nome" placeholder="Nome e cognome" autocomplete="name">
+    <input type="email" id="email" placeholder="Email" autocomplete="email">
+    <input type="tel" id="telefono" placeholder="Numero WhatsApp" autocomplete="tel">
+    <label class="consenso"><input type="checkbox" id="consenso"><span>Ho letto la <a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" target="_blank" rel="noopener">Privacy Policy</a> e acconsento a essere ricontattato.</span></label>
+    <div id="errore"></div>
+    <button class="btn" id="invia" type="submit">Mandami la video-guida</button>
+  </form>
+  <span class="small">Gratis. Niente spam: ti puoi disiscrivere quando vuoi.</span>
+</div></div>
+<div class="ov" id="ov-dopo"><div class="card">
+  <h2>Fatto, <span id="dopo-nome">grazie</span></h2>
+  <p>La video-guida è pronta: guardala adesso, sono pochi minuti.</p>
+  <a class="btn" href="../../domande.html">Guarda la video-guida</a>
+  <p style="margin-top:18px">Ti è piaciuta la telefonata e vuoi farlo davvero? Fai il provino con Luca: poche domande, e se sei adatto scegli il giorno della videochiamata.</p>
+  <a class="btn alt" href="../../candidatura.html">Fai il provino con Luca</a>
+</div></div>
+
+<div id="joy"><b>Muoviti</b><i></i></div><div id="look"><b>Guarda</b><i></i></div>
 <script type="module">
 // Ufficio moderno di Luca con vista su Milano; personaggi Mixamo; arredi in parte CC0 di Poly Haven, in parte costruiti qui.
 import * as THREE from 'three';
@@ -87,7 +169,7 @@ const vetro = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshPhysic
 for (let x = -W / 2; x <= W / 2 + .01; x += W / 4) { const m = new THREE.Mesh(new THREE.BoxGeometry(.05, H, .06), nero); m.position.set(x, H / 2, -D / 2); scene.add(m); }
 for (const y of [.02, H - .03]) { const m = new THREE.Mesh(new THREE.BoxGeometry(W, .06, .08), nero); m.position.set(0, y, -D / 2); scene.add(m); }
 // schermo a parete: chi contatti e cosa vendi
-const schermoTex = tela(1280, 720, (g, w, h) => { g.fillStyle = '#0f1726'; g.fillRect(0, 0, w, h); g.fillStyle = '#f0b35b'; g.font = '800 64px "Barlow Condensed"'; g.fillText('STASERA', 60, 100);
+const schermoTex = tela(1280, 720, (g, w, h) => { g.fillStyle = '#0f1726'; g.fillRect(0, 0, w, h); g.fillStyle = '#f0b35b'; g.font = '800 64px "Barlow Condensed"'; g.fillText('OGGI', 60, 100);
   g.fillStyle = '#fff'; g.font = '600 40px Barlow'; g.fillText('Chi chiami: persone che hanno chiesto informazioni', 60, 180);
   g.fillStyle = '#9aa3b5'; g.font = '500 34px Barlow'; g.fillText('Cosa vendi: formazione online · affitti brevi · marketing', 60, 240); });
 const schermo = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.02, .04), [nero, nero, nero, nero, new THREE.MeshBasicMaterial({ map: schermoTex }), nero]);
@@ -127,7 +209,7 @@ const lap = new THREE.Group(); lap.position.set(.35, .783, -1.55); lap.rotation.
 const alu = mat('#b9bcc2', { metalness: .8, roughness: .35 });
 const lb = new THREE.Mesh(new THREE.BoxGeometry(.34, .015, .24), alu); lb.position.y = .008; lb.castShadow = true; lap.add(lb);
 const lc = new THREE.Mesh(new THREE.BoxGeometry(.34, .23, .01), alu); lc.position.set(0, .12, -.12); lc.rotation.x = -.2; lc.castShadow = true; lap.add(lc);
-const lschermo = tela(512, 340, (g) => { g.fillStyle = '#eef3fb'; g.fillRect(0, 0, 512, 340); g.fillStyle = '#1d3f8a'; g.font = '700 30px Barlow'; g.fillText('Contatti di stasera', 24, 46); g.fillStyle = '#333'; g.font = '24px Barlow'; ['19:30 Marco · chiesto info', '20:00 Sara · da richiamare', '20:30 Paolo · chiesto info'].forEach((r, i) => g.fillText(r, 24, 100 + i * 46)); });
+const lschermo = tela(512, 340, (g) => { g.fillStyle = '#eef3fb'; g.fillRect(0, 0, 512, 340); g.fillStyle = '#1d3f8a'; g.font = '700 30px Barlow'; g.fillText('Contatti di oggi', 24, 46); g.fillStyle = '#333'; g.font = '24px Barlow'; ['19:30 Marco · chiesto info', '20:00 Sara · da richiamare', '20:30 Paolo · chiesto info'].forEach((r, i) => g.fillText(r, 24, 100 + i * 46)); });
 const ls = new THREE.Mesh(new THREE.PlaneGeometry(.31, .2), new THREE.MeshBasicMaterial({ map: lschermo })); ls.position.z = .006; lc.add(ls);
 metti('office_notepads', .75, .783, -1.5, .3);
 metti('modern_arm_chair_01', .2, 0, -2.45, 0);           // poltrona di Luca, con Milano alle spalle
@@ -196,37 +278,190 @@ const mixer = [];
 async function personaggio(nome) {
   const g = await loader.loadAsync(`personaggi/${nome}.glb`); const o = g.scene; o.scale.setScalar(.01);
   o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; } });
-  const mx = new THREE.AnimationMixer(o); mixer.push(mx); const azioni = {};
+  // le animazioni Mixamo spostano le anche in avanti: le teniamo ferme sul posto (x e z della posa di riposo)
+  let hips = null; o.traverse((b) => { if (!hips && b.isBone && /Hips$/.test(b.name)) hips = b; });
+  const hx = hips ? hips.position.x : 0, hz = hips ? hips.position.z : 0;
+  const mx = new THREE.AnimationMixer(o); mixer.push(mx); o.userData.fermo = () => { if (hips) { hips.position.x = hx; hips.position.z = hz; } }; const azioni = {};
   for (const c of g.animations) azioni[c.name] = mx.clipAction(c);
   o.userData.fai = (k) => { if (o.userData.ora === k) return; const n = azioni[k]; if (!n) return; n.reset().fadeIn(.3).play(); if (o.userData.ora) azioni[o.userData.ora].fadeOut(.3); o.userData.ora = k; };
+  // un telefono agganciato alla mano destra: le misure sono in metri, compensando la scala dell'osso
+  let mano = null; o.traverse((b) => { if (!mano && b.isBone && /RightHand$/.test(b.name)) mano = b; });
+  if (mano) { o.updateMatrixWorld(true); const k = 1 / mano.getWorldScale(new THREE.Vector3()).x;
+    const tel = new THREE.Group(); tel.scale.setScalar(k); tel.visible = false; mano.add(tel);
+    const corpo = new THREE.Mesh(new THREE.BoxGeometry(.075, .155, .009), new THREE.MeshStandardMaterial({ color: '#15171b', metalness: .6, roughness: .3 })); tel.add(corpo);
+    const vetroT = new THREE.Mesh(new THREE.PlaneGeometry(.068, .145), new THREE.MeshBasicMaterial({ color: '#2a4f9a' })); vetroT.position.z = .0047; tel.add(vetroT);
+    tel.position.set(0, .09 * k, .03 * k); tel.rotation.set(0, 0, 0); o.userData.telefono = tel; }
   scene.add(o); return o;
 }
-const scelta = new URLSearchParams(location.search).get('io') === 'donna' ? 'donna' : 'uomo';
+const luca = await personaggio('luca'); luca.position.set(.2, 0, -2.38); luca.userData.fai('sit');
+document.getElementById('carica').style.display = 'none';
+const scelta = await new Promise((ok) => { const ov = document.getElementById('ov-scelta'); ov.style.display = 'flex';
+  ov.querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { ov.style.display = 'none'; ok(b.dataset.io); }); });
+fbq('trackCustom', 'Esperienza3DInizio', { personaggio: scelta });
 const io = await personaggio(scelta); io.position.set(0, 0, 2.4); io.rotation.y = Math.PI; io.userData.fai('idle');
-const luca = await personaggio('luca'); luca.position.set(.2, 0, -2.25); luca.userData.fai('talk');
 
-// ---------- camminare: tocca il pavimento ----------
-let meta = null, yawCam = 0, giu = null, mosso = 0;
+// ---------- comandi: tocca il pavimento, joystick «Muoviti», pad «Guarda», tastiera WASD/frecce + mouse ----------
+let scena = null, bloccato = false, meta = null, yawCam = 0, pitchCam = 0, giu = null, mosso = 0;
+const joyV = { x: 0, y: 0 }, lookV = { x: 0, y: 0 }, tasti = {};
 const ray = new THREE.Raycaster(), p = new THREE.Vector2();
-renderer.domElement.addEventListener('pointerdown', (e) => { giu = { x: e.clientX, y: e.clientY }; mosso = 0; });
-addEventListener('pointermove', (e) => { if (!giu) return; const dx = e.clientX - giu.x; mosso += Math.abs(dx) + Math.abs(e.clientY - giu.y); yawCam -= dx * .005; giu = { x: e.clientX, y: e.clientY }; });
-addEventListener('pointerup', (e) => { const era = giu; giu = null; if (!era || mosso > 10) return;
+function stick(id, v) { const el = document.getElementById(id), k = el.querySelector('i'); let att = null;
+  const muovi = (e) => { const r = el.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } v.x = x; v.y = y; k.style.transform = `translate(${x * 34}px,${y * 34}px)`; };
+  el.addEventListener('pointerdown', (e) => { e.stopPropagation(); att = e.pointerId; el.setPointerCapture(att); meta = null; muovi(e); });
+  el.addEventListener('pointermove', (e) => { if (e.pointerId === att) muovi(e); });
+  const fine = (e) => { if (e.pointerId !== att) return; att = null; v.x = v.y = 0; k.style.transform = ''; };
+  el.addEventListener('pointerup', fine); el.addEventListener('pointercancel', fine); }
+stick('joy', joyV); stick('look', lookV);
+addEventListener('keydown', (e) => { tasti[e.key.toLowerCase()] = true; if (e.key.startsWith('Arrow')) e.preventDefault(); });
+addEventListener('keyup', (e) => { tasti[e.key.toLowerCase()] = false; });
+// trascinare sullo schermo gira lo sguardo (orizzontale e verticale); un tocco senza trascinare = cammina lì
+renderer.domElement.addEventListener('pointerdown', (e) => { giu = { x: e.clientX, y: e.clientY, id: e.pointerId }; mosso = 0; });
+addEventListener('pointermove', (e) => { if (!giu || e.pointerId !== giu.id) return; const dx = e.clientX - giu.x, dy = e.clientY - giu.y; mosso += Math.abs(dx) + Math.abs(dy);
+  yawCam -= dx * .005; pitchCam = THREE.MathUtils.clamp(pitchCam + dy * .004, -.5, .6); giu.x = e.clientX; giu.y = e.clientY; });
+addEventListener('pointerup', (e) => { const era = giu; if (!era || e.pointerId !== era.id) return; giu = null; if (mosso > 10 || bloccato) return;
   p.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(p, camera);
-  const h = ray.intersectObject(pav)[0]; if (h) meta = new THREE.Vector3(THREE.MathUtils.clamp(h.point.x, -W / 2 + .4, W / 2 - .4), 0, THREE.MathUtils.clamp(h.point.z, -.6, D / 2 - .4)); });
+  const h = ray.intersectObject(pav)[0]; if (h) meta = new THREE.Vector3(h.point.x, 0, h.point.z); });
+const dentro = (v) => { v.x = THREE.MathUtils.clamp(v.x, -W / 2 + .4, W / 2 - .4); v.z = THREE.MathUtils.clamp(v.z, -.6, D / 2 - .4); return v; };
 addEventListener('resize', () => { camera.fov = innerWidth < innerHeight ? 70 : 55; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
-const orologio = new THREE.Clock(), dietro = new THREE.Vector3(), mira = new THREE.Vector3();
+
+// ---------- il percorso del gioco ----------
+const $ = (id) => document.getElementById(id);
+const BATTUTE = await fetch('battute.json').then((r) => r.json());
+const MARCO = await fetch('../battute.json').then((r) => r.json());
+let audio = null;
+function parla(chiave, chi = 'luca') {
+  // le battute nuove stanno in v3 (voci/), quelle della prima esperienza in ../voci-v2; chi parla lo dice il file delle battute
+  const qui = chiave in BATTUTE && chiave !== '_chi', testo = qui ? BATTUTE[chiave] : MARCO[chiave][1];
+  const nome = (qui ? (BATTUTE._chi[chiave] || 'luca') : MARCO[chiave][0]) === 'marco' ? 'Marco' : 'Luca';
+  const src = qui ? `voci/${chiave}.m4a` : `../voci-v2/${chiave}.m4a`;
+  $('sub').style.display = 'block'; $('sub').querySelector('b').textContent = nome; $('sub').querySelector('span').textContent = testo;
+  return new Promise((ok) => { const fine = () => { $('sub').style.display = 'none'; ok(); };
+    audio = new Audio(src); audio.onended = fine; audio.onerror = () => setTimeout(fine, 1500 + testo.length * 45);
+    audio.play().catch(() => setTimeout(fine, 1500 + testo.length * 45)); });
+}
+function scelte(bar, tit, opz) {
+  return new Promise((ok) => { $('sc-bar').textContent = bar; $('sc-tit').textContent = tit; const box = $('sc-opz'); box.innerHTML = '';
+    opz.forEach((o, i) => { const b = document.createElement('button'); b.className = 'opz'; const [t, s] = Array.isArray(o) ? o : [o];
+      b.textContent = t; if (s) { const sm = document.createElement('small'); sm.textContent = s; b.append(sm); } b.onclick = () => { $('ov-scelte').style.display = 'none'; ok(i); }; box.append(b); });
+    $('ov-scelte').style.display = 'flex'; });
+}
+
+// il CRM sul portatile: righe dei contatti; si tocca quella giusta
+function crm(domanda, righe) {
+  return new Promise((ok) => { $('crm-q').textContent = domanda; const box = $('crm-righe'); box.innerHTML = '';
+    righe.forEach(([ini, nome, sotto, tag, col, scelta]) => { const r = document.createElement(scelta == null ? 'div' : 'button'); r.className = 'riga' + (scelta == null ? ' off' : '');
+      r.innerHTML = '<div class="av"></div><div><b></b><small></small></div><span class="tag ' + col + '"></span>';
+      r.querySelector('.av').textContent = ini; r.querySelector('b').textContent = nome; r.querySelector('small').textContent = sotto; r.querySelector('.tag').textContent = tag;
+      if (scelta != null) r.onclick = () => { $('ov-crm').style.display = 'none'; ok(scelta); }; box.append(r); });
+    $('ov-crm').style.display = 'flex'; });
+}
+const obiettivo = (t) => { $('obiettivo').style.display = t ? 'block' : 'none'; $('obiettivo').textContent = t; };
+const comandi = (on) => { $('joy').style.display = $('look').style.display = on ? 'block' : 'none'; bloccato = !on; };
+const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+// le inquadrature delle scene (posizione della camera, punto guardato)
+const SCENE = {
+  seduto: [new THREE.Vector3(.85, 1.45, .25), new THREE.Vector3(.1, 1.05, -1.9)],
+  luca: [new THREE.Vector3(.35, 1.45, -.55), new THREE.Vector3(.2, 1.15, -2.3)],
+  pc: [new THREE.Vector3(.3, 1.2, -.95), new THREE.Vector3(.35, .9, -1.6)],
+};
+const SERVIZI = [
+  ['Formazione online', 'Un percorso per imparare un mestiere. Esempio: 2.000 €', 2000, 'il corso'],
+  ['Affitti brevi', 'Gestione di case per i proprietari. Esempio: 3.000 €', 3000, 'la gestione degli affitti'],
+  ['Marketing per imprese', 'Pubblicità online per aziende. Esempio: 5.000 €', 5000, 'il servizio di marketing'],
+];
+const stato = { fase: 'trova', giuste: 0, servizio: null };
+
+async function incontro() {
+  stato.fase = 'parla'; comandi(false); meta = null; obiettivo('');
+  scena = SCENE.luca; await parla('ciao');
+  // ti siedi davanti a Luca
+  io.position.set(.2, 0, -.62); io.rotation.y = Math.PI; io.userData.fai('sit'); scena = SCENE.seduto; await pausa(900);
+  obiettivo('Guarda il computer'); scena = SCENE.pc; await pausa(700);
+  const CONTATTI = [['M', 'Marco R., 41 anni', 'Ha compilato il modulo sul sito · ieri 18:42', 'Ha chiesto info', 'v', 1],
+    ['?', '02 4567 8910', 'Numero preso da un elenco telefonico', 'Lista fredda', 'r', 0],
+    ['S', 'Sara T., 35 anni', 'Ha chiesto info · appuntamento fissato', 'Domani 20:00', 'b', null],
+    ['P', 'Paolo B., 52 anni', 'Ha comprato il mese scorso', 'Cliente', 'g', null]];
+  parla('schermo');
+  for (;;) { const i = await crm('Chi chiami per primo? Tocca il contatto.', CONTATTI); if (audio) audio.pause(); $('sub').style.display = 'none';
+    if (i === 1) break; await parla('computer-no'); }
+  stato.giuste++; await parla('si');
+  obiettivo('Scegli cosa vendi'); parla('servizio');
+  const s = await crm('Marco R. · di cosa ha chiesto informazioni?', SERVIZI.map((x, i) => [String(i + 1), x[0], x[1], 'Servizio', 'b', i]));
+  if (audio) audio.pause(); $('sub').style.display = 'none'; stato.servizio = SERVIZI[s]; scena = SCENE.seduto;
+  await parla('chiama'); await chiamata();
+}
+async function chiamata() {
+  obiettivo('Telefonata con Marco'); io.userData.fai('phone'); if (io.userData.telefono) io.userData.telefono.visible = true; $('tel').style.display = 'block'; $('tel-stato').textContent = 'Squilla…'; await pausa(1300); $('tel-stato').textContent = 'Chiamata in corso';
+  fbq('trackCustom', 'Esperienza3DChiamata', { servizio: stato.servizio[0] });
+  const TURNI = [
+    ['marco-1', 'Cosa rispondi?', ['Ciao Marco! Ti chiamo per un\'offerta imperdibile!', `Ciao Marco, ti chiamo per la richiesta che hai lasciato ieri su ${stato.servizio[3]}: ti ricordi?`, 'Salve, volevo sapere se le interessa qualcosa.'], ['r1-a', null, 'r1-c']],
+    ['marco-2', 'Ti chiede subito il prezzo. Cosa dici?', ['È un affare, ma oggi c\'è lo sconto!', 'Te lo dico subito. Prima però: cosa ti ha spinto a chiedere informazioni?', 'Eh, dipende…'], ['r2-a', null, 'r2-c']],
+    ['marco-3', 'Ha un dubbio. Come rispondi?', ['Tranquillo, ci vuole pochissimo!', 'Mi sembra che il tempo sia la cosa che ti preoccupa di più. Quanto ne avresti, realisticamente?', 'Allora forse non fa per te.'], ['r3-a', null, 'r3-c']],
+    ['marco-4', 'Marco vuole saperne di più. Cosa fai?', ['Perfetto! Ti mando subito il link per pagare.', 'Te lo faccio vedere con calma in videochiamata, mezz\'ora. Ti va meglio domani alle 20 o giovedì alle 21?', 'Va bene, ti richiamo io in questi giorni.'], ['r4-a', null, 'r4-c']],
+  ];
+  for (const [m, tit, opz, errori] of TURNI) {
+    await parla(m, 'marco'); let primo = true;
+    for (;;) { const i = await scelte('In chiamata con Marco', tit, opz); if (!errori[i]) break; primo = false; await parla(errori[i], 'marco'); }
+    if (primo) stato.giuste++;
+  }
+  await parla('marco-5', 'marco'); $('tel').style.display = 'none'; if (io.userData.telefono) io.userData.telefono.visible = false; io.userData.fai('sit');
+  // si segna l'appuntamento nel CRM
+  scena = SCENE.pc; obiettivo('Segna l\'appuntamento nel CRM'); await pausa(600);
+  await crm('Marco ha detto sì: segna l\'appuntamento.', [['M', 'Marco R., 41 anni', `Videochiamata giovedì alle 21:00 · ${stato.servizio[0]}`, 'Fissa appuntamento ✓', 'v', 0]]);
+  scena = SCENE.seduto; await parla('fine');
+  const [, , prezzo, cosa] = stato.servizio, prov = Math.round(prezzo * .1), euro = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  $('punti').textContent = `${stato.giuste} / 5`;
+  $('esito').textContent = stato.giuste === 5 ? 'Perfetto: contatto giusto, risposte giuste al primo colpo e appuntamento fissato. È il primo passo della vendita telefonica.' : 'Bene: hai fissato l\'appuntamento, il primo passo della vendita telefonica. Le risposte sbagliate sono quelle che fanno quasi tutti all\'inizio, ed è proprio quello che si impara.';
+  $('stima').innerHTML = `Il passo dopo è la videochiamata. Se lì Marco compra <b>${cosa}</b> da ${euro(prezzo)} €, con una provvigione del 10% guadagni circa <b>${prov} €</b> con questa trattativa.`;
+  obiettivo(''); $('ov-risultato').style.display = 'flex';
+}
+$('a-fine').onclick = () => { $('ov-risultato').style.display = 'none';
+  $('fine-intro').textContent = 'Hai appena fatto la tua prima telefonata. Nella video-guida gratuita ti spiego il resto:'; $('ov-fine').style.display = 'flex'; };
+
+function telefonoValido(v) { v = v.replace(/[\s.\-()]/g, ''); if (/^3\d{8,9}$/.test(v)) v = '+39' + v; else if (/^0039/.test(v)) v = '+' + v.slice(2); return /^\+\d{9,14}$/.test(v) ? v : ''; }
+$('modulo').addEventListener('submit', (e) => {
+  e.preventDefault(); const err = $('errore');
+  const nome = $('nome').value.trim().replace(/\s+/g, ' '), email = $('email').value.trim(), tel = telefonoValido($('telefono').value.trim());
+  if (nome.length < 2) return err.textContent = 'Scrivi il tuo nome e cognome.';
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return err.textContent = 'Controlla l\'email: sembra incompleta.';
+  if (!tel) return err.textContent = 'Scrivi un numero di cellulare valido (es. 333 123 4567).';
+  if (!$('consenso').checked) return err.textContent = 'Spunta il consenso alla Privacy Policy.';
+  err.textContent = ''; $('invia').disabled = true; $('invia').textContent = 'Invio in corso…';
+  const q = new URLSearchParams(location.search), parti = nome.split(' '), ck = (n) => (document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]+)')) || [])[1] || '';
+  const payload = { firstName: parti[0], lastName: parti.slice(1).join(' '), email, phone: tel, funnel: 'esperienza-3d', tags: 'evergreen', esperienza: 'si',
+    landingUrl: location.href.split('?')[0], referrer: document.referrer, utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '',
+    utm_content: q.get('utm_content') || '', utm_term: q.get('utm_term') || '', fbclid: q.get('fbclid') || '', fbp: ck('_fbp'), fbc: ck('_fbc'),
+    servizio_scelto: stato.servizio ? stato.servizio[0] : '', punteggio: String(stato.giuste) };
+  try { sessionStorage.setItem('eg_lead', JSON.stringify({ name: nome, email, phone: tel })); } catch (x) {}
+  const dopo = () => { $('ov-fine').style.display = 'none'; $('dopo-nome').textContent = parti[0]; $('ov-dopo').style.display = 'flex'; };
+  // stesso webhook della landing: il workflow GHL crea il lead e manda il Lead a Meta
+  fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/e143354b-ca09-4520-bca9-7a04ec3e3be0', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(dopo).catch(dopo);
+});
+
+obiettivo('Trova Luca nel suo ufficio');
+const orologio = new THREE.Clock(), dietro = new THREE.Vector3(), mira = new THREE.Vector3(), guardo = new THREE.Vector3();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(orologio.getDelta(), .05);
   for (const m of mixer) m.update(dt);
-  // Luca si gira verso di te quando ti avvicini
-  const versoIo = Math.atan2(io.position.x - luca.position.x, io.position.z - luca.position.z); luca.rotation.y += Math.atan2(Math.sin(versoIo - luca.rotation.y), Math.cos(versoIo - luca.rotation.y)) * .05;
-  io.userData.fai(meta ? 'walk' : 'idle');
-  if (meta) { const d = meta.clone().sub(io.position); const l = d.length(); if (l < .05) meta = null; else { d.normalize(); io.position.addScaledVector(d, Math.min(l, 1.4 * dt)); const r = Math.atan2(d.x, d.z); io.rotation.y += Math.atan2(Math.sin(r - io.rotation.y), Math.cos(r - io.rotation.y)) * .2; } }
-  // camera in terza persona: dietro e sopra il giocatore
-  const ang = Math.PI + yawCam; dietro.set(io.position.x + Math.sin(ang) * -2.2, 2.0, io.position.z + Math.cos(ang) * -2.2);
+  io.userData.fermo(); luca.userData.fermo();
+
+  // sguardo dal pad e dalla tastiera (Q/E o frecce sinistra/destra)
+  yawCam -= (lookV.x + ((tasti.e ? 1 : 0) - (tasti.q ? 1 : 0))) * 2.2 * dt; pitchCam = THREE.MathUtils.clamp(pitchCam + lookV.y * 1.4 * dt, -.5, .6);
+  const ang = Math.PI + yawCam, avanti = new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), destra = new THREE.Vector3(-avanti.z, 0, avanti.x);
+  // movimento dal joystick e da WASD/frecce, rispetto a dove guardi
+  const fw = -joyV.y + ((tasti.w || tasti.arrowup) ? 1 : 0) - ((tasti.s || tasti.arrowdown) ? 1 : 0), sx = joyV.x + ((tasti.d || tasti.arrowright) ? 1 : 0) - ((tasti.a || tasti.arrowleft) ? 1 : 0);
+  const dir = avanti.clone().multiplyScalar(fw).addScaledVector(destra, sx); let cammina = false;
+  if (bloccato) dir.set(0, 0, 0);
+  if (dir.lengthSq() > .02) { meta = null; const l = Math.min(dir.length(), 1); dir.normalize(); dentro(io.position.addScaledVector(dir, 1.5 * l * dt)); cammina = true;
+    const r = Math.atan2(dir.x, dir.z); io.rotation.y += Math.atan2(Math.sin(r - io.rotation.y), Math.cos(r - io.rotation.y)) * .2; }
+  else if (meta && !bloccato) { dentro(meta); const d = meta.clone().sub(io.position); const l = d.length(); if (l < .05) meta = null; else { d.normalize(); io.position.addScaledVector(d, Math.min(l, 1.4 * dt)); cammina = true; const r = Math.atan2(d.x, d.z); io.rotation.y += Math.atan2(Math.sin(r - io.rotation.y), Math.cos(r - io.rotation.y)) * .2; } }
+  if (!bloccato) io.userData.fai(cammina ? 'walk' : 'idle');
+  if (stato.fase === 'trova' && io.position.distanceTo(luca.position) < 2.7) incontro();
+  // camera in terza persona: dietro e sopra il giocatore; lo sguardo alza o abbassa la visuale
+  dietro.set(io.position.x - avanti.x * 2.2, 2.0 - pitchCam * .9, io.position.z - avanti.z * 2.2);
   dietro.x = THREE.MathUtils.clamp(dietro.x, -W / 2 + .2, W / 2 - .2); dietro.z = THREE.MathUtils.clamp(dietro.z, -D / 2 + .2, D / 2 - .2);
-  camera.position.lerp(dietro, .08); mira.set(io.position.x, 1.3, io.position.z).add(new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)).multiplyScalar(1.5)); camera.lookAt(mira);
+  if (scena) { camera.position.lerp(scena[0], .06); guardo.lerp(scena[1], .08); camera.lookAt(guardo); }
+  else { camera.position.lerp(dietro, .1); mira.set(io.position.x + avanti.x * 1.5, 1.3 + pitchCam * 1.6, io.position.z + avanti.z * 1.5); guardo.copy(mira); camera.lookAt(mira); }
   renderer.render(scene, camera);
 });
 </script>

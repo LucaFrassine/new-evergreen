@@ -1,0 +1,16 @@
+{
+ "ciao": "Ciao, eccoti nel mio ufficio. Sono Luca. Da qui vendo da casa per aziende italiane, dal 2021. Oggi lo provi tu. Siediti davanti a me.",
+ "schermo": "Guarda il computer. Questi sono i contatti di oggi: persone che hanno chiesto informazioni. Chi chiami per primo?",
+ "si": "Esatto. Marco ieri ha chiesto informazioni: ti aspetta. I contatti te li dà l'azienda, tu non devi cercare nessuno.",
+ "servizio": "Le aziende con cui lavoro vendono servizi diversi. Scegli tu: è quello di cui Marco ha chiesto informazioni.",
+ "chiama": "Perfetto. Adesso chiamalo. Ricorda: non devi convincerlo. Devi fargli domande.",
+ "fine": "Hai visto? Non hai convinto nessuno: hai fatto domande, e Marco ha scelto lui di fissare la videochiamata. Questo è il primo passo della vendita telefonica: fissare l'appuntamento. Nella videochiamata poi gli presenti il servizio e chiudi la vendita.",
+ "r4-a": "Troppo presto: Marco non ha ancora visto niente. Prima fissate una videochiamata. Riprova.",
+ "r4-c": "Così resta tutto in sospeso, e domani Marco se n'è dimenticato. Dagli un giorno e un'ora. Riprova.",
+ "marco-5": "Giovedì alle nove va benissimo. Mandami pure il link.",
+ "_chi": {
+  "r4-a": "luca",
+  "r4-c": "luca",
+  "marco-5": "marco"
+ }
+}
