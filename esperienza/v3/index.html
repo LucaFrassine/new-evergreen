@@ -103,11 +103,19 @@ poster('DAL 2021', 'vendo da casa', 1.4, 1.9); poster('FAI DOMANDE', 'non convin
 metti('modern_ceiling_lamp_01', .3, H - .95, -1.2);
 metti('modern_ceiling_lamp_01', -1.9, H - .95, 1.3);
 
-// ---------- sagome provvisorie (saranno i personaggi Mixamo) ----------
-function sagoma(colore) { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.CapsuleGeometry(.2, 1.1, 6, 16), mat(colore, { roughness: .6 })); c.position.y = .75; c.castShadow = true; g.add(c);
-  const t = new THREE.Mesh(new THREE.SphereGeometry(.13, 20, 16), mat('#e0b89a', { roughness: .6 })); t.position.y = 1.62; t.castShadow = true; g.add(t); scene.add(g); return g; }
-const luca = sagoma('#1f2a44'); luca.position.set(.3, 0, -2.6);
-const io = sagoma('#7a2230'); io.position.set(0, 0, 2.4); io.rotation.y = Math.PI;
+// ---------- personaggi Mixamo (convertiti in GLB: idle, walk, talk, sit, phone) ----------
+const mixer = [];
+async function personaggio(nome) {
+  const g = await loader.loadAsync(`personaggi/${nome}.glb`); const o = g.scene; o.scale.setScalar(.01);
+  o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; } });
+  const mx = new THREE.AnimationMixer(o); mixer.push(mx); const azioni = {};
+  for (const c of g.animations) azioni[c.name] = mx.clipAction(c);
+  o.userData.fai = (k) => { if (o.userData.ora === k) return; const n = azioni[k]; if (!n) return; n.reset().fadeIn(.3).play(); if (o.userData.ora) azioni[o.userData.ora].fadeOut(.3); o.userData.ora = k; };
+  scene.add(o); return o;
+}
+const scelta = new URLSearchParams(location.search).get('io') === 'donna' ? 'donna' : 'uomo';
+const io = await personaggio(scelta); io.position.set(0, 0, 2.4); io.rotation.y = Math.PI; io.userData.fai('idle');
+const luca = await personaggio('luca'); luca.position.set(.3, 0, -2.6); luca.userData.fai('talk');
 
 // ---------- camminare: tocca il pavimento ----------
 let meta = null, yawCam = 0, giu = null, mosso = 0;
@@ -122,6 +130,10 @@ addEventListener('resize', () => { camera.fov = innerWidth < innerHeight ? 70 : 
 const orologio = new THREE.Clock(), dietro = new THREE.Vector3(), mira = new THREE.Vector3();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(orologio.getDelta(), .05);
+  for (const m of mixer) m.update(dt);
+  // Luca si gira verso di te quando ti avvicini
+  const versoIo = Math.atan2(io.position.x - luca.position.x, io.position.z - luca.position.z); luca.rotation.y += Math.atan2(Math.sin(versoIo - luca.rotation.y), Math.cos(versoIo - luca.rotation.y)) * .05;
+  io.userData.fai(meta ? 'walk' : 'idle');
   if (meta) { const d = meta.clone().sub(io.position); const l = d.length(); if (l < .05) meta = null; else { d.normalize(); io.position.addScaledVector(d, Math.min(l, 1.4 * dt)); const r = Math.atan2(d.x, d.z); io.rotation.y += Math.atan2(Math.sin(r - io.rotation.y), Math.cos(r - io.rotation.y)) * .2; } }
   // camera in terza persona: dietro e sopra il giocatore
   const ang = Math.PI + yawCam; dietro.set(io.position.x + Math.sin(ang) * -2.2, 2.0, io.position.z + Math.cos(ang) * -2.2);
