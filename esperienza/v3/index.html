@@ -70,7 +70,7 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
 </div></div>
 <div class="ov" id="ov-scelte"><div class="card"><div class="pc"><div class="bar" id="sc-bar"></div><b id="sc-tit"></b><div id="sc-opz"></div></div></div></div>
 <div class="ov" id="ov-crm"><div class="schermo"><div class="crm">
-  <div class="crm-top">CRM · Contatti di oggi <span>Da chiamare: 2</span></div>
+  <div class="crm-top">CRM · Contatti di oggi <span>Da chiamare: 1</span></div>
   <div class="crm-tab"><b>Da chiamare</b><i>Appuntamenti</i><i>Clienti</i></div>
   <div class="crm-body"><div class="crm-q" id="crm-q"></div><div id="crm-righe"></div></div>
 </div></div></div>
@@ -382,17 +382,10 @@ async function incontro() {
   scena = SCENE.luca; await parla('ciao');
   // ti siedi davanti a Luca
   io.position.set(.2, 0, -.62); io.rotation.y = Math.PI; io.userData.fai('sit'); scena = SCENE.seduto; await pausa(900);
-  obiettivo('Guarda il computer'); scena = SCENE.pc; await pausa(700);
-  const CONTATTI = [['M', 'Marco R., 41 anni', 'Ha chiesto info sul corso di inglese per il lavoro · ieri 18:42', 'Ha chiesto info', 'v', 1],
-    ['?', '02 4567 8910', 'Numero preso da un elenco telefonico', 'Lista fredda', 'r', 0],
-    ['S', 'Sara T., 35 anni', 'Ha chiesto info · appuntamento fissato', 'Domani 20:00', 'b', null],
-    ['P', 'Paolo B., 52 anni', 'Ha comprato il mese scorso', 'Cliente', 'g', null]];
-  parla('schermo');
-  for (;;) { const i = await crm('Chi chiami per primo? Tocca il contatto.', CONTATTI); if (audio) audio.pause(); $('sub').style.display = 'none';
-    if (i === 1) break; await parla('computer-no'); }
-  stato.giuste++; await parla('si');
-  scena = SCENE.seduto;
-  await parla('chiama'); await chiamata();
+  // Luca ti passa il telefono e ti mostra la scheda di Marco nel CRM: niente da scegliere
+  obiettivo('Fissa l\'appuntamento con Marco'); scena = SCENE.pc; await pausa(700);
+  mostraCrm('Il contatto che chiami adesso', [['M', 'Marco R., 41 anni', 'Ha chiesto informazioni per un corso di inglese per il lavoro · ieri 18:42', 'Ha chiesto info', 'v', null]]);
+  await parla('tieni'); $('ov-crm').style.display = 'none'; scena = SCENE.seduto; await chiamata();
 }
 async function chiamata() {
   obiettivo('Telefonata con Marco'); io.userData.fai('sitphone'); if (io.userData.telefono) io.userData.telefono.visible = true; $('tel').style.display = 'block'; $('tel-stato').textContent = 'Squilla…'; await pausa(1300); $('tel-stato').textContent = 'Chiamata in corso';

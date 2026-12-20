@@ -1,8 +1,5 @@
 {
  "ciao": "Ciao, eccoti nel mio ufficio. Sono Luca. Da qui vendo da casa per aziende italiane, dal 2021. Oggi lo provi tu. Siediti davanti a me.",
- "schermo": "Guarda il computer. Questi sono i contatti di oggi: persone che hanno chiesto informazioni. Chi chiami per primo?",
- "si": "Esatto. Marco ieri ha chiesto informazioni: ti aspetta. I contatti te li dà l'azienda, tu non devi cercare nessuno.",
- "chiama": "Perfetto. Adesso chiamalo. Ricorda: non devi convincerlo. Devi fargli domande.",
  "fine": "Hai visto? Non hai convinto nessuno: hai fatto domande, e Marco ha scelto lui di fissare la videochiamata. Questo è il primo passo della vendita telefonica.",
  "r4-a": "Troppo presto: Marco non ha ancora visto niente. Prima fissate una videochiamata. Riprova.",
  "r4-c": "Così resta tutto in sospeso, e domani Marco se n'è dimenticato. Dagli un giorno e un'ora. Riprova.",
@@ -32,5 +29,6 @@
  "p-c": "Troppo vago e freddo: Marco non capisce perché lo chiami. Ricordagli la sua richiesta. Riprova.",
  "approfondire": "Ora ti chiedo una cosa: ti interessa approfondire? In questo momento sto regalando la video-guida per diventare venditore da remoto. Dentro ti faccio vedere il passo dopo: cosa succede giovedì alle nove, nella videochiamata con Marco, dove si chiude la vendita. E poi chi ti paga, e quanto tempo serve anche se hai già un lavoro.",
  "dove": "Perfetto. Dimmi dove te la mando, e la guardi subito.",
- "no": "Nessun problema. Se cambi idea, la video-guida resta qui."
+ "no": "Nessun problema. Se cambi idea, la video-guida resta qui.",
+ "tieni": "Ecco, tieni il telefono. Questo è Marco: ieri ha chiesto informazioni per un corso di inglese. Prova a fissargli l'appuntamento: una videochiamata per fargli vedere il corso. Ricorda: non devi convincerlo, devi fargli domande."
 }
