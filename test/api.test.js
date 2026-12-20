@@ -14,7 +14,8 @@ global.fetch = async (url, o = {}) => {
   if (url.endsWith('/payment_intents')) return upgradeFallisce ? { ok: false, json: async () => ({ error: { code: 'authentication_required', message: 'auth' } }) } : ok({ id: 'pi_2', status: 'succeeded' });
   if (url.includes('/contacts/search/duplicate')) return ok({ contact: url.includes('nuovo') ? null : { id: 'c1' } });
   if (url.endsWith('/contacts/c1') && o.method === 'PUT') return ok({});
-  if (url.endsWith('/contacts/c1/tags')) return ok({});
+  if (url.endsWith('/contacts/c1/tags') || url.endsWith('/contacts/c1/notes') || url.endsWith('/contacts/c2/tags') || url.endsWith('/contacts/c2/notes')) return ok({});
+  if (url.endsWith('/contacts/') && o.method === 'POST') return ok({ contact: { id: 'c2' } });
   if (url.startsWith('https://graph.facebook.com/')) return ok({ events_received: 2 });
   if (url.includes('/object/sign/')) return ok({ signedURL: '/object/sign/materials/f?token=t' });
   throw new Error('url inattesa ' + url);
@@ -54,5 +55,19 @@ const req = (body, query) => ({ method: body ? 'POST' : 'GET', body, query: quer
   assert.deepEqual(meta.data.map(e => [e.event_name, e.event_id, e.custom_data.value]), [['Purchase', 'kit-cs_test_abcdefghijkl', 74], ['Purchase', 'up-cs_test_abcdefghijkl', 97]]);
   assert.equal(meta.data[0].user_data.em[0], require('crypto').createHash('sha256').update('m@x.it').digest('hex'));
   assert(chiamate.some(c => c.url.endsWith('/payment_intents/pi_1') && decodeURIComponent(c.o.body).includes('metadata[capi_kit]=1') && decodeURIComponent(c.o.body).includes('metadata[capi_up]=1')));
+  // Candidatura: l'esito lo decide il server
+  const cand = { nome: 'Mario Rossi', email: 'm@x.it', telefono: '+39 333 1234567', impegno: true, lavoro: 'Lavoro come dipendente', ore: '5-10 ore',
+    quando: 'Entro 2-3 mesi', vendita: 'No, mai', investimento: 'Sì, ma solo a rate', decide: 'Decido io', kit: 'No',
+    perche: 'Il mio stipendio non basta più e voglio imparare un lavoro che posso fare da casa la sera.', novanta: 'Aver fatto le prime telefonate vere con una azienda.' };
+  r = res(); await require(dir + '/candidatura.js')(req(cand), r); assert.deepEqual(r.body, { esito: 'ok', motivi: [] });
+  const nota = JSON.parse(chiamate.find(c => c.url.endsWith('/contacts/c1/notes')).o.body).body; assert(nota.includes('Investimento 1.497 €: Sì, ma solo a rate'));
+  r = res(); await require(dir + '/candidatura.js')(req({ ...cand, decide: 'Ne parlo con il mio partner o la mia famiglia' }), r); assert.equal(r.body.esito, 'partner');
+  r = res(); await require(dir + '/candidatura.js')(req({ ...cand, ore: 'Meno di 5 ore', investimento: 'No, oggi non posso investire questa cifra' }), r);
+  assert.deepEqual(r.body, { esito: 'no', motivi: ['tempo', 'investimento'] });
+  assert.deepEqual(JSON.parse(chiamate.filter(c => c.url.endsWith('/contacts/c1/tags')).at(-1).o.body).tags, ['candidatura-no']);
+  r = res(); await require(dir + '/candidatura.js')(req({ ...cand, perche: 'perché sì' }), r); assert.equal(r.code, 400);
+  r = res(); await require(dir + '/candidatura.js')(req({ ...cand, impegno: false }), r); assert.equal(r.code, 400);
+  r = res(); await require(dir + '/candidatura.js')(req({ ...cand, email: 'nuovo@x.it' }), r); assert.equal(r.body.esito, 'ok');
+  assert(chiamate.some(c => c.url.endsWith('/contacts/c2/tags')));
   console.log('tutte le prove superate');
 })().catch(e => { console.error('PROVA FALLITA', e); process.exit(1); });

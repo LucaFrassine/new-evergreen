@@ -3,7 +3,8 @@
 window.FUNNEL = {
   checkoutKit: 'checkout.html', // modulo d'ordine: Kit 47 € + aggiunta al carrello 27 €, poi Stripe
   calendarioAnalisi: 'https://go.automatoai.it/widget/booking/YUqLcNW8ko5DtPTxi4VJ',  // calendario GHL dell'Analisi 1:1 (45 minuti, massimo 15 a settimana)
-  candidatura: 'thankyou.html#candidatura', // per ora: il questionario e il calendario che esistono già
+  candidatura: 'candidatura.html', // questionario che screma: solo chi passa vede il calendario della chiamata
+  calendarioCall: 'https://go.automatoai.it/widget/booking/jKxXkAFXjEx4s6r3wTm2', // «Chiamata conoscitiva con Luca Frassine», 30 minuti
   webhookSondaggio: '/api/domande'    // salva le 2 risposte di domande.html nei campi GHL «Lavoro gennaio» e «Tempo sera gennaio»
 };
 document.addEventListener('DOMContentLoaded', function () {

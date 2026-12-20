@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Candidatura per parlare con Luca · Luca Frassine</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="funnel.css">
+<script src="funnel-config.js"></script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1453532389593829');fbq('track','PageView');
+</script>
+<style>
+.passo{display:none}.passo.attivo{display:block}
+.opzioni{flex-direction:column}.opzioni button{border-radius:8px;text-align:left;padding:12px 16px}
+.barra{height:6px;background:#e4e6ea;border-radius:9px;overflow:hidden;margin:18px 0 6px}.barra i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.sondaggio label{display:block;font-weight:600;margin:12px 0 6px}
+.sondaggio input[type=text],.sondaggio input[type=email],.sondaggio input[type=tel],.sondaggio textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1px solid #b9bdc6;border-radius:8px}
+.sondaggio textarea{min-height:120px}
+.conta{font-size:13px;color:#777;margin-top:4px}
+.impegno{display:flex;gap:10px;align-items:flex-start;font-weight:500!important}
+.indietro{background:none;border:0;color:#666;font:inherit;font-size:14px;cursor:pointer;margin-top:10px;padding:0}
+.errore{color:var(--red);font-size:14px;margin-top:8px;min-height:1em}
+</style>
+</head>
+<body class="scuro" style="min-height:100vh">
+<div class="topbar"><div class="wrap"><div class="logo"><b>VENDORA</b>Luca Frassine</div><div class="help">Hai bisogno di aiuto? Scrivici su WhatsApp <a href="https://wa.me/393482596299">348 259 6299</a></div></div></div>
+<!-- Candidatura (tappa 4): una domanda per schermata. Chi passa vede il calendario della chiamata, chi no il Kit. L'esito lo decide /api/candidatura. -->
+<section>
+  <div class="wrap" style="max-width:640px">
+    <div id="intro">
+      <div class="eyebrow">Candidatura · 3 minuti</div>
+      <h1 style="font-size:clamp(28px,5vw,42px);margin:10px 0 8px">Prima di parlarci, <span class="red">vediamo se il percorso fa per te</span>.</h1>
+      <p class="muted">Seguo personalmente un numero limitato di persone, quindi la chiamata la apro solo a chi ha tempo e voglia di partire davvero. Rispondi con sincerità: se oggi non è il momento, te lo dico subito e ti indico da dove partire.</p>
+    </div>
+    <div class="barra"><i id="barra"></i></div>
+    <form class="sondaggio" id="form" novalidate>
+      <div class="passo" data-q="lavoro"><div class="q">Qual è la tua situazione di lavoro oggi?</div><div class="opzioni">
+        <button type="button">Lavoro come dipendente</button><button type="button">Lavoro in proprio / partita IVA</button><button type="button">Sono senza lavoro e cerco</button><button type="button">Studio</button><button type="button">Sono in pensione</button></div></div>
+      <div class="passo" data-q="ore"><div class="q">Quante ore a settimana puoi dedicarci davvero, per i prossimi 3 mesi?</div><div class="opzioni">
+        <button type="button">Meno di 5 ore</button><button type="button">5-10 ore</button><button type="button">Più di 10 ore</button></div></div>
+      <div class="passo" data-q="quando"><div class="q">Quando vorresti iniziare?</div><div class="opzioni">
+        <button type="button">Appena possibile, entro un mese</button><button type="button">Entro 2-3 mesi</button><button type="button">Sto solo guardando, per ora</button></div></div>
+      <div class="passo" data-q="vendita"><div class="q">Hai già venduto qualcosa, anche non al telefono?</div><div class="opzioni">
+        <button type="button">No, mai</button><button type="button">Sì, nel lavoro che faccio</button><button type="button">Sì, al telefono o da remoto</button></div></div>
+      <div class="passo" data-q="perche" data-min="60"><label for="perche">Perché proprio adesso? Cosa è cambiato, o cosa non ti va più bene?</label>
+        <textarea id="perche" maxlength="1500" placeholder="Scrivi con parole tue, bastano due o tre frasi."></textarea><div class="conta"></div><button type="button" class="btn avanti" style="margin-top:12px">Avanti</button></div>
+      <div class="passo" data-q="novanta" data-min="40"><label for="novanta">Fra 90 giorni, cosa dovrebbe essere successo perché tu dica «ne è valsa la pena»?</label>
+        <textarea id="novanta" maxlength="1500" placeholder="Per esempio: cosa sai fare, cosa hai provato, cosa è cambiato."></textarea><div class="conta"></div><button type="button" class="btn avanti" style="margin-top:12px">Avanti</button></div>
+      <div class="passo" data-q="investimento"><div class="q">Il percorso con me richiede un investimento di 1.497 €, anche a rate (da circa 80 € al mese). Se in chiamata capiamo insieme che fa per te, potresti affrontarlo?</div><div class="opzioni">
+        <button type="button">Sì</button><button type="button">Sì, ma solo a rate</button><button type="button">No, oggi non posso investire questa cifra</button></div></div>
+      <div class="passo" data-q="decide"><div class="q">Se decidi di partire, chi deve essere d'accordo?</div><div class="opzioni">
+        <button type="button">Decido io</button><button type="button">Ne parlo con il mio partner o la mia famiglia</button></div></div>
+      <div class="passo" data-q="kit"><div class="q">Hai già preso il Kit Seconda Entrata?</div><div class="opzioni">
+        <button type="button">Sì</button><button type="button">No</button></div></div>
+      <div class="passo" data-q="contatti">
+        <div class="q">Ultimo passo: dove ti trovo?</div>
+        <label for="nome">Nome e cognome</label><input type="text" id="nome" autocomplete="name">
+        <label for="email">Email</label><input type="email" id="email" autocomplete="email">
+        <label for="telefono">Numero WhatsApp</label><input type="tel" id="telefono" autocomplete="tel" placeholder="+39 ...">
+        <label class="impegno"><input type="checkbox" id="impegno"> <span>Se prenoto, mi presento puntuale e con una connessione stabile. Se non posso, disdico almeno 24 ore prima.</span></label>
+        <div class="errore" id="errore"></div>
+        <button type="submit" class="btn" id="invia" style="margin-top:12px">Invia la candidatura</button>
+      </div>
+      <button type="button" class="indietro" id="indietro">← Domanda precedente</button>
+    </form>
+
+    <div id="esito-ok" style="display:none;text-align:center">
+      <div class="eyebrow">Candidatura accettata</div>
+      <h2 style="font-size:clamp(26px,5vw,38px);margin:10px 0">Perfetto, <span class="red">parliamone</span>.</h2>
+      <p class="muted">Scegli il giorno e l'orario della chiamata: 30 minuti su Google Meet. Arrivo preparato sulle tue risposte.</p>
+      <p id="nota-partner" class="muted" style="display:none;background:#fff;border:1px solid #dcdee3;border-radius:8px;padding:12px;color:var(--ink)"><b>Un consiglio:</b> visto che la decisione la prendete insieme, se puoi porta in chiamata anche chi decide con te. Così sentite le stesse cose e decidete con calma, senza doverle rispiegare.</p>
+      <a class="btn" id="calendario" href="#" style="max-width:420px;margin:18px auto 0">Scegli l'orario</a>
+    </div>
+
+    <div id="esito-no" style="display:none;text-align:center">
+      <div class="eyebrow">Grazie della sincerità</div>
+      <h2 style="font-size:clamp(26px,5vw,38px);margin:10px 0">Oggi il percorso completo <span class="red">non fa ancora per te</span>.</h2>
+      <p class="muted" id="motivo-no"></p>
+      <p class="muted">Il primo passo giusto, adesso, è il <b>Kit Seconda Entrata</b>: il manuale e lo script per imparare cosa dire nei primi minuti di una telefonata. Quando le cose cambiano, puoi ricandidarti tra 30 giorni.</p>
+      <a class="btn" href="video.html#kit" style="max-width:420px;margin:18px auto 0">Guarda il Kit Seconda Entrata</a>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var passi = Array.prototype.slice.call(document.querySelectorAll('.passo')), i = 0, risposte = {};
+  var MOTIVI = {
+    tempo: 'Per imparare e iniziare a vendere servono almeno 5 ore a settimana: con meno tempo rischieresti di fermarti a metà.',
+    quando: 'Hai scritto che per ora stai guardando: la chiamata ha senso quando sei pronto a partire.',
+    investimento: 'Oggi l\'investimento del percorso non è alla tua portata, ed è giusto non forzare.'
+  };
+  function mostra(n) {
+    i = n; passi.forEach(function (p, k) { p.classList.toggle('attivo', k === i); });
+    document.getElementById('barra').style.width = (i / passi.length * 100) + '%';
+    document.getElementById('indietro').style.visibility = i ? 'visible' : 'hidden';
+    var t = passi[i].querySelector('textarea'); if (t) t.focus();
+  }
+  passi.forEach(function (p) {
+    var q = p.getAttribute('data-q');
+    p.querySelectorAll('.opzioni button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        p.querySelectorAll('button').forEach(function (x) { x.classList.remove('sel'); });
+        b.classList.add('sel'); risposte[q] = b.textContent.trim();
+        setTimeout(function () { mostra(i + 1); }, 180);
+      });
+    });
+    var t = p.querySelector('textarea');
+    if (t) {
+      var min = +p.getAttribute('data-min'), conta = p.querySelector('.conta'), av = p.querySelector('.avanti');
+      var agg = function () { var n = t.value.trim().length; conta.textContent = n < min ? 'Ancora qualche parola (' + n + '/' + min + ')' : 'Perfetto'; av.disabled = n < min; av.style.opacity = n < min ? .5 : 1; };
+      t.addEventListener('input', agg); agg();
+      av.addEventListener('click', function () { if (t.value.trim().length >= min) { risposte[q] = t.value.trim(); mostra(i + 1); } });
+    }
+  });
+  document.getElementById('indietro').addEventListener('click', function () { if (i) mostra(i - 1); });
+
+  // dati dell'iscrizione, se la persona arriva dal funnel
+  var lead = null; try { lead = JSON.parse(sessionStorage.getItem('eg_lead') || 'null'); } catch (e) {}
+  if (lead) { document.getElementById('nome').value = lead.name || ''; document.getElementById('email').value = lead.email || ''; document.getElementById('telefono').value = lead.phone || ''; }
+
+  document.getElementById('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = document.getElementById('errore'), btn = document.getElementById('invia');
+    var dati = Object.assign({}, risposte, {
+      nome: document.getElementById('nome').value.trim(), email: document.getElementById('email').value.trim(),
+      telefono: document.getElementById('telefono').value.trim(), impegno: document.getElementById('impegno').checked
+    });
+    if (dati.nome.length < 2) return err.textContent = 'Scrivi nome e cognome.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dati.email)) return err.textContent = 'Controlla l\'email.';
+    if (!/^\+?\d{8,15}$/.test(dati.telefono.replace(/[\s.-]/g, ''))) return err.textContent = 'Controlla il numero WhatsApp.';
+    if (!dati.impegno) return err.textContent = 'Spunta la casella dell\'impegno per inviare.';
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'Invio…';
+    fetch('/api/candidatura', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.esito) throw new Error(j.errore || 'errore');
+        document.getElementById('form').style.display = 'none'; document.getElementById('intro').style.display = 'none';
+        document.getElementById('barra').style.width = '100%';
+        if (j.esito === 'no') {
+          document.getElementById('motivo-no').textContent = j.motivi.map(function (m) { return MOTIVI[m]; }).join(' ');
+          document.getElementById('esito-no').style.display = 'block';
+          if (window.fbq) fbq('trackCustom', 'CandidaturaNonIdonea');
+        } else {
+          var parti = dati.nome.split(' '), q = new URLSearchParams({ first_name: parti[0], last_name: parti.slice(1).join(' '), email: dati.email, phone: dati.telefono });
+          document.getElementById('calendario').href = window.FUNNEL.calendarioCall + '?' + q.toString();
+          document.getElementById('nota-partner').style.display = j.esito === 'partner' ? 'block' : 'none';
+          document.getElementById('esito-ok').style.display = 'block';
+          if (window.fbq) fbq('track', 'SubmitApplication');
+        }
+        window.scrollTo(0, 0);
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Invia la candidatura'; err.textContent = 'Qualcosa non è andato: riprova o scrivici su WhatsApp.'; });
+  });
+  mostra(0);
+})();
+</script>
+</body>
+</html>
