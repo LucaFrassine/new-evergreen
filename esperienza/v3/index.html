@@ -61,7 +61,7 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
   <h1>Prova per 4 minuti <span>il lavoro di venditore da remoto</span></h1>
   <p>Entri nell'ufficio di Luca, a Milano. Vedi chi si chiama, cosa si vende, e fai la tua prima telefonata di vendita. Alla fine c'è la video-guida gratuita.</p>
   <button class="btn" id="entra">Entra nell'ufficio</button>
-  <span class="small">Attiva l'audio · voce generata · funziona anche da telefono</span>
+  <span class="small">Attiva l'audio · funziona anche da telefono</span>
 </div></div>
 <div class="ov" id="ov-scelta"><div class="card">
   <h2>Sei un uomo <span>o una donna?</span></h2>
@@ -338,6 +338,9 @@ addEventListener('resize', () => { camera.fov = innerWidth < innerHeight ? 70 : 
 const $ = (id) => document.getElementById(id);
 const BATTUTE = await fetch('battute.json').then((r) => r.json());
 const MARCO = await fetch('../battute.json').then((r) => r.json());
+// tutte le voci scaricate subito in memoria: ogni frase parte all'istante, senza attese di rete tra una battuta e l'altra
+const PRONTE = {};
+for (const k of Object.keys(BATTUTE)) if (k !== '_chi') fetch(`voci/${k}.m4a`).then((r) => r.ok ? r.blob() : null).then((b) => { if (b) PRONTE[`voci/${k}.m4a`] = URL.createObjectURL(b); }).catch(() => {});
 let audio = null;
 function parla(chiave, chi = 'luca') {
   // le battute nuove stanno in v3 (voci/), quelle della prima esperienza in ../voci-v2; chi parla lo dice il file delle battute
@@ -347,7 +350,7 @@ function parla(chiave, chi = 'luca') {
   $('sub').style.display = 'block'; $('sub').querySelector('b').textContent = nome; $('sub').querySelector('span').textContent = testo;
   return new Promise((ok) => { const fine = () => { $('sub').style.display = 'none'; ok(); };
     // un solo lettore, sbloccato al tocco su «Entra»: iPhone blocca i suoni nuovi che partono senza un tocco
-    audio = VOCE; audio.onended = fine; audio.onerror = () => setTimeout(fine, 1500 + testo.length * 45); audio.src = src;
+    audio = VOCE; audio.onended = fine; audio.onerror = () => setTimeout(fine, 1500 + testo.length * 45); audio.src = PRONTE[src] || src;
     audio.play().catch(() => setTimeout(fine, 1500 + testo.length * 45)); });
 }
 function scelte(bar, tit, opz) {
@@ -383,14 +386,14 @@ async function incontro() {
   stato.fase = 'parla'; comandi(false); meta = null; obiettivo('');
   scena = SCENE.luca; await parla('ciao');
   // ti siedi davanti a Luca
-  io.position.set(.2, 0, -.62); io.rotation.y = Math.PI; io.userData.fai('sit'); scena = SCENE.seduto; await pausa(900);
+  io.position.set(.2, 0, -.62); io.rotation.y = Math.PI; io.userData.fai('sit'); scena = SCENE.seduto; await pausa(400);
   // Luca ti passa il telefono e ti dice chi chiamare: nessuna schermata, si resta su di lui
   obiettivo('Fissa l\'appuntamento con Marco'); scena = SCENE.finale;
   if (io.userData.telefono) io.userData.telefono.visible = true;
   await parla('tieni'); scena = SCENE.seduto; await chiamata();
 }
 async function chiamata() {
-  obiettivo('Telefonata con Marco'); io.userData.fai('sitphone'); if (io.userData.telefono) io.userData.telefono.visible = true; $('tel').style.display = 'block'; $('tel-stato').textContent = 'Squilla…'; await pausa(1300); $('tel-stato').textContent = 'Chiamata in corso';
+  obiettivo('Telefonata con Marco'); io.userData.fai('sitphone'); if (io.userData.telefono) io.userData.telefono.visible = true; $('tel').style.display = 'block'; $('tel-stato').textContent = 'Squilla…'; await pausa(800); $('tel-stato').textContent = 'Chiamata in corso';
   fbq('trackCustom', 'Esperienza3DChiamata');
   // telefonata di fissaggio appuntamento con un contatto che ha chiesto informazioni: apertura, domanda, problema, conseguenza, tempo, appuntamento
   const TURNI = [
