@@ -74,18 +74,16 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
   <div class="crm-tab"><b>Da chiamare</b><i>Appuntamenti</i><i>Clienti</i></div>
   <div class="crm-body"><div class="crm-q" id="crm-q"></div><div id="crm-righe"></div></div>
 </div></div></div>
-<div class="ov" id="ov-risultato"><div class="card">
-  <h2>Appuntamento <span>fissato</span></h2>
-  <div class="punti" id="punti"></div>
-  <p id="esito"></p>
-  <p id="stima"></p>
-  <p style="font-size:13px;color:#666">È un esempio, non una promessa di guadagno: dipende dall'azienda, dal settore e da quante trattative chiudi. Per farlo davvero serve imparare il metodo.</p>
-  <button class="btn" id="a-fine">Continua</button>
+<div class="ov" id="ov-domanda"><div class="card">
+  <p style="font-weight:700;color:#C8102E;margin-bottom:4px">Luca ti chiede:</p>
+  <h2>Ti interessa <span>approfondire?</span></h2>
+  <p>In questo momento la video-guida per diventare venditore da remoto è <b>gratis</b>. Dentro c'è il passo dopo: la videochiamata con Marco, dove si chiude la vendita.</p>
+  <button class="btn" id="si-approfondisco">Sì, mi interessa</button>
+  <button class="btn alt" id="no-per-ora" style="border:0;font-weight:600;font-size:14px;color:#777">No, per ora no</button>
 </div></div>
 <div class="ov" id="ov-fine"><div class="card">
-  <h2>La video-guida <span>è tua</span></h2>
-  <p id="fine-intro"></p>
-  <ul class="lista"><li>come funziona il lavoro e chi ti paga</li><li>quali aziende cercano venditori e cosa vendono</li><li>quanto tempo serve davvero, anche con un lavoro</li><li>cosa dice il tuo contratto di lavoro</li></ul>
+  <h2 id="fine-tit">Dove ti mando <span>la video-guida?</span></h2>
+  <ul class="lista"><li>cosa succede nella videochiamata con Marco, dove si chiude la vendita</li><li>chi ti paga e come funziona la provvigione</li><li>quante ore servono, anche se hai già un lavoro</li><li>cosa dice il tuo contratto di lavoro</li></ul>
   <form id="modulo" novalidate>
     <input type="text" id="nome" placeholder="Nome e cognome" autocomplete="name">
     <input type="email" id="email" placeholder="Email" autocomplete="email">
@@ -94,7 +92,7 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
     <div id="errore"></div>
     <button class="btn" id="invia" type="submit">Mandami la video-guida</button>
   </form>
-  <span class="small">Gratis. Niente spam: ti puoi disiscrivere quando vuoi.</span>
+  <span class="small">Gratis · la guardi subito · ti puoi disiscrivere quando vuoi</span>
 </div></div>
 <div class="ov" id="ov-dopo"><div class="card">
   <h2>Fatto, <span id="dopo-nome">grazie</span></h2>
@@ -374,10 +372,9 @@ const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 const SCENE = {
   seduto: [new THREE.Vector3(.85, 1.45, .25), new THREE.Vector3(.1, 1.05, -1.9)],
   luca: [new THREE.Vector3(.35, 1.45, -.55), new THREE.Vector3(.2, 1.15, -2.3)],
+  finale: [new THREE.Vector3(.8, 1.4, -.75), new THREE.Vector3(.15, 1.1, -2.3)],
   pc: [new THREE.Vector3(.3, 1.2, -.95), new THREE.Vector3(.35, .9, -1.6)],
 };
-// Marco ha chiesto informazioni su un solo servizio (esempio): un corso di inglese per il lavoro
-const SERVIZIO = { nome: 'Corso di inglese per il lavoro', cosa: 'il corso di inglese', prezzo: 1500 };
 const stato = { fase: 'trova', giuste: 0 };
 
 async function incontro() {
@@ -415,18 +412,15 @@ async function chiamata() {
   }
   await parla('marco-5', 'marco'); $('tel').style.display = 'none'; if (io.userData.telefono) io.userData.telefono.visible = false; io.userData.fai('sit');
   // si segna l'appuntamento nel CRM
-  // il CRM si aggiorna da solo: Marco passa negli appuntamenti
-  scena = SCENE.pc; obiettivo('Appuntamento fissato'); await pausa(600);
-  mostraCrm('Appuntamento fissato: Marco è negli appuntamenti.', [['M', 'Marco R., 41 anni', 'Videochiamata giovedì alle 21:00 · corso di inglese per il lavoro', 'Appuntamento ✓', 'v', null]]);
-  await pausa(3800); $('ov-crm').style.display = 'none'; scena = SCENE.seduto; await parla('fine');
-  const { prezzo, cosa } = SERVIZIO, prov = Math.round(prezzo * .1), euro = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  $('punti').textContent = `${stato.giuste} / 6`;
-  $('esito').textContent = stato.giuste === 6 ? 'Perfetto: contatto giusto, risposte giuste al primo colpo e appuntamento fissato. È il primo passo della vendita telefonica.' : 'Bene: hai fissato l\'appuntamento, il primo passo della vendita telefonica. Le risposte sbagliate sono quelle che fanno quasi tutti all\'inizio, ed è proprio quello che si impara.';
-  $('stima').innerHTML = `Il passo dopo è la videochiamata. Se lì Marco compra <b>${cosa}</b> da ${euro(prezzo)} €, con una provvigione del 10% guadagni circa <b>${prov} €</b> con questa trattativa.`;
-  obiettivo(''); $('ov-risultato').style.display = 'flex';
+  // finale (Cialdini: un piccolo sì prima dei dati; Brunson/Halbert: il dono arriva al picco, con un anello aperto su Marco)
+  scena = SCENE.finale; obiettivo(''); await parla('fine'); await parla('approfondire');
+  fbq('trackCustom', 'Esperienza3DFine', { punteggio: stato.giuste });
+  $('ov-domanda').style.display = 'flex';
 }
-$('a-fine').onclick = () => { $('ov-risultato').style.display = 'none';
-  $('fine-intro').textContent = 'Hai appena fatto la tua prima telefonata. Nella video-guida gratuita ti spiego il resto:'; $('ov-fine').style.display = 'flex'; };
+$('si-approfondisco').onclick = async () => { $('ov-domanda').style.display = 'none'; fbq('trackCustom', 'Esperienza3DSi');
+  $('fine-tit').innerHTML = 'Dove ti mando <span>la video-guida?</span>'; $('ov-fine').style.display = 'flex'; parla('dove'); };
+$('no-per-ora').onclick = async () => { $('ov-domanda').style.display = 'none';
+  $('fine-tit').innerHTML = 'Se cambi idea, <span>la video-guida è qui</span>'; await parla('no'); $('ov-fine').style.display = 'flex'; };
 
 function telefonoValido(v) { v = v.replace(/[\s.\-()]/g, ''); if (/^3\d{8,9}$/.test(v)) v = '+39' + v; else if (/^0039/.test(v)) v = '+' + v.slice(2); return /^\+\d{9,14}$/.test(v) ? v : ''; }
 $('modulo').addEventListener('submit', (e) => {
