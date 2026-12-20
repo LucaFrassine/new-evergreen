@@ -276,8 +276,8 @@ const vassoio = new THREE.Mesh(new THREE.BoxGeometry(1.3, .03, .08), nero); vass
 
 // ---------- personaggi Mixamo (convertiti in GLB: idle, walk, talk, sit, phone) ----------
 const mixer = [];
-async function personaggio(nome) {
-  const g = await loader.loadAsync(`personaggi/${nome}.glb`); const o = g.scene; o.scale.setScalar(.01);
+async function personaggio(nome, dati) {
+  const g = dati ? await loader.parseAsync(dati, '') : await loader.loadAsync(`personaggi/${nome}.glb`); const o = g.scene; o.scale.setScalar(.01);
   o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; } });
   // le animazioni Mixamo spostano le anche in avanti: le teniamo ferme sul posto (x e z della posa di riposo)
   let hips = null; o.traverse((b) => { if (!hips && b.isBone && /Hips$/.test(b.name)) hips = b; });
@@ -299,6 +299,9 @@ async function personaggio(nome) {
   scene.add(o); return o;
 }
 const luca = await personaggio('luca'); luca.position.set(.2, 0, -2.38); luca.userData.fai('sit');
+// i due personaggi si scaricano mentre si legge la prima scheda; alla scelta si ferma quello che non serve
+const ferma = { uomo: new AbortController(), donna: new AbortController() };
+const scarica = Object.fromEntries(['uomo', 'donna'].map((n) => [n, fetch(`personaggi/${n}.glb`, { signal: ferma[n].signal }).then((r) => r.arrayBuffer()).catch(() => null)]));
 document.getElementById('carica').style.display = 'none';
 const VOCE = new Audio(); VOCE.preload = 'auto';
 // anteprima dell'ufficio dietro le schede iniziali
@@ -308,7 +311,10 @@ await new Promise((ok) => { const ov = document.getElementById('ov-entra'); ov.s
 const scelta = await new Promise((ok) => { const ov = document.getElementById('ov-scelta'); ov.style.display = 'flex';
   ov.querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { ov.style.display = 'none'; ok(b.dataset.io); }); });
 fbq('trackCustom', 'Esperienza3DInizio', { personaggio: scelta });
-const io = await personaggio(scelta); io.position.set(0, 0, 2.4); io.rotation.y = Math.PI; io.userData.fai('idle');
+ferma[scelta === 'uomo' ? 'donna' : 'uomo'].abort();
+const car = document.getElementById('carica'); car.querySelector('b').textContent = 'Stai entrando…'; car.querySelector('#barra').style.display = 'none'; document.getElementById('pct').textContent = '';
+car.style.display = 'flex'; car.style.background = 'rgba(13,16,22,.6)';
+const io = await personaggio(scelta, await scarica[scelta]); car.style.display = 'none'; io.position.set(0, 0, 2.4); io.rotation.y = Math.PI; io.userData.fai('idle');
 
 // ---------- comandi: tocca il pavimento, joystick «Muoviti», pad «Guarda», tastiera WASD/frecce + mouse ----------
 let scena = null, bloccato = false, meta = null, yawCam = 0, pitchCam = 0, giu = null, mosso = 0;
