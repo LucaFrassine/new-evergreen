@@ -53,6 +53,9 @@ module.exports = async (req, res) => {
       const [firstName, ...resto] = nome.split(' ');
       c = (await ghl('POST', '/contacts/', { locationId: process.env.GHL_LOCATION_ID, email, phone: tel, firstName, lastName: resto.join(' '), source: 'Candidatura gennaio' })).contact;
     } else if (!c.phone && tel) await ghl('PUT', `/contacts/${c.id}`, { phone: tel });
+    // chi si ricandida tiene solo l'esito nuovo
+    const vecchi = ['candidatura-ok', 'candidatura-partner', 'candidatura-no'].filter((t) => !tag.includes(t) && (c.tags || []).includes(t));
+    if (vecchi.length) await ghl('DELETE', `/contacts/${c.id}/tags`, { tags: vecchi });
     await ghl('POST', `/contacts/${c.id}/tags`, { tags: tag });
     await ghl('POST', `/contacts/${c.id}/notes`, { body: nota });
   } catch (err) { /* la persona vede comunque il suo esito: la candidatura non deve fermarsi per GHL */ console.error('Candidatura non salvata in GHL:', err.message); }
