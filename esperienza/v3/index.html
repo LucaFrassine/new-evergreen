@@ -57,12 +57,16 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
 <div id="obiettivo"></div>
 <div id="sub"><b></b><span></span></div>
 <div id="tel"><div class="av">M</div><b>Marco</b><br><small id="tel-stato">Chiamata in corso</small></div>
-<div class="ov" id="ov-scelta"><div class="card">
+<div class="ov" id="ov-entra"><div class="card">
   <h1>Prova per 4 minuti <span>il lavoro di venditore da remoto</span></h1>
   <p>Entri nell'ufficio di Luca, a Milano. Vedi chi si chiama, cosa si vende, e fai la tua prima telefonata di vendita. Alla fine c'è la video-guida gratuita.</p>
-  <p><b>Con chi entri?</b></p>
-  <div class="chi"><button data-io="uomo"><span>🧑🏻</span>Uomo</button><button data-io="donna"><span>👩🏻</span>Donna</button></div>
+  <button class="btn" id="entra">Entra nell'ufficio</button>
   <span class="small">Attiva l'audio · voce generata · funziona anche da telefono</span>
+</div></div>
+<div class="ov" id="ov-scelta"><div class="card">
+  <h2>Sei un uomo <span>o una donna?</span></h2>
+  <p>Scegli il personaggio con cui entri nell'ufficio.</p>
+  <div class="chi"><button data-io="uomo"><span>🧑🏻</span>Uomo</button><button data-io="donna"><span>👩🏻</span>Donna</button></div>
 </div></div>
 <div class="ov" id="ov-scelte"><div class="card"><div class="pc"><div class="bar" id="sc-bar"></div><b id="sc-tit"></b><div id="sc-opz"></div></div></div></div>
 <div class="ov" id="ov-crm"><div class="schermo"><div class="crm">
@@ -211,7 +215,6 @@ const lb = new THREE.Mesh(new THREE.BoxGeometry(.34, .015, .24), alu); lb.positi
 const lc = new THREE.Mesh(new THREE.BoxGeometry(.34, .23, .01), alu); lc.position.set(0, .12, -.12); lc.rotation.x = -.2; lc.castShadow = true; lap.add(lc);
 const lschermo = tela(512, 340, (g) => { g.fillStyle = '#eef3fb'; g.fillRect(0, 0, 512, 340); g.fillStyle = '#1d3f8a'; g.font = '700 30px Barlow'; g.fillText('Contatti di oggi', 24, 46); g.fillStyle = '#333'; g.font = '24px Barlow'; ['19:30 Marco · chiesto info', '20:00 Sara · da richiamare', '20:30 Paolo · chiesto info'].forEach((r, i) => g.fillText(r, 24, 100 + i * 46)); });
 const ls = new THREE.Mesh(new THREE.PlaneGeometry(.31, .2), new THREE.MeshBasicMaterial({ map: lschermo })); ls.position.z = .006; lc.add(ls);
-metti('office_notepads', .75, .783, -1.5, .3);
 metti('modern_arm_chair_01', .2, 0, -2.45, 0);           // poltrona di Luca, con Milano alle spalle
 metti('modern_arm_chair_01', .2, 0, -.75, Math.PI);      // sedia dell'ospite
 // lampada a sospensione sopra la scrivania
@@ -282,8 +285,12 @@ async function personaggio(nome) {
   let hips = null; o.traverse((b) => { if (!hips && b.isBone && /Hips$/.test(b.name)) hips = b; });
   const hx = hips ? hips.position.x : 0, hz = hips ? hips.position.z : 0;
   const mx = new THREE.AnimationMixer(o); mixer.push(mx); o.userData.fermo = () => { if (hips) { hips.position.x = hx; hips.position.z = hz; } }; const azioni = {};
-  for (const c of g.animations) azioni[c.name] = mx.clipAction(c);
-  o.userData.fai = (k) => { if (o.userData.ora === k) return; const n = azioni[k]; if (!n) return; n.reset().fadeIn(.3).play(); if (o.userData.ora) azioni[o.userData.ora].fadeOut(.3); o.userData.ora = k; };
+  for (const c of g.animations) azioni[c.name] = [mx.clipAction(c)];
+  const clip = (n) => g.animations.find((c) => c.name === n), basso = (t) => /(Hips|UpLeg|Leg|Foot|Toe)/.test(t.name.split('.')[0]);
+  if (clip('sit') && clip('phone')) azioni.sitphone = [mx.clipAction(new THREE.AnimationClip('sit-gambe', -1, clip('sit').tracks.filter(basso))),
+    mx.clipAction(new THREE.AnimationClip('phone-busto', -1, clip('phone').tracks.filter((t) => !basso(t))))];
+  o.userData.fai = (k) => { if (o.userData.ora === k || !azioni[k]) return; for (const a of azioni[k]) a.reset().fadeIn(.3).play();
+    if (o.userData.ora) for (const a of azioni[o.userData.ora]) a.fadeOut(.3); o.userData.ora = k; };
   // un telefono agganciato alla mano destra: le misure sono in metri, compensando la scala dell'osso
   let mano = null; o.traverse((b) => { if (!mano && b.isBone && /RightHand$/.test(b.name)) mano = b; });
   if (mano) { o.updateMatrixWorld(true); const k = 1 / mano.getWorldScale(new THREE.Vector3()).x;
@@ -295,6 +302,10 @@ async function personaggio(nome) {
 }
 const luca = await personaggio('luca'); luca.position.set(.2, 0, -2.38); luca.userData.fai('sit');
 document.getElementById('carica').style.display = 'none';
+// anteprima dell'ufficio dietro le schede iniziali
+camera.position.set(0, 1.8, 2.8); camera.lookAt(0, 1.1, -2); const anteprima = new THREE.Clock(); renderer.setAnimationLoop(() => { for (const m of mixer) m.update(anteprima.getDelta()); luca.userData.fermo(); renderer.render(scene, camera); });
+await new Promise((ok) => { const ov = document.getElementById('ov-entra'); ov.style.display = 'flex';
+  document.getElementById('entra').onclick = () => { ov.style.display = 'none'; ok(); }; });
 const scelta = await new Promise((ok) => { const ov = document.getElementById('ov-scelta'); ov.style.display = 'flex';
   ov.querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { ov.style.display = 'none'; ok(b.dataset.io); }); });
 fbq('trackCustom', 'Esperienza3DInizio', { personaggio: scelta });
@@ -391,7 +402,7 @@ async function incontro() {
   await parla('chiama'); await chiamata();
 }
 async function chiamata() {
-  obiettivo('Telefonata con Marco'); io.userData.fai('phone'); if (io.userData.telefono) io.userData.telefono.visible = true; $('tel').style.display = 'block'; $('tel-stato').textContent = 'Squilla…'; await pausa(1300); $('tel-stato').textContent = 'Chiamata in corso';
+  obiettivo('Telefonata con Marco'); io.userData.fai('sitphone'); if (io.userData.telefono) io.userData.telefono.visible = true; $('tel').style.display = 'block'; $('tel-stato').textContent = 'Squilla…'; await pausa(1300); $('tel-stato').textContent = 'Chiamata in corso';
   fbq('trackCustom', 'Esperienza3DChiamata', { servizio: stato.servizio[0] });
   const TURNI = [
     ['marco-1', 'Cosa rispondi?', ['Ciao Marco! Ti chiamo per un\'offerta imperdibile!', `Ciao Marco, ti chiamo per la richiesta che hai lasciato ieri su ${stato.servizio[3]}: ti ricordi?`, 'Salve, volevo sapere se le interessa qualcosa.'], ['r1-a', null, 'r1-c']],
