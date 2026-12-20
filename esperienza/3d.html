@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La serata di Luca · prova 3D</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@800&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0d1016;overflow:hidden;touch-action:none}
+canvas{display:block}
+#aiuto{position:fixed;top:14px;right:14px;z-index:20;background:rgba(10,12,16,.7);color:#fff;font:600 13px Barlow,sans-serif;padding:8px 12px;border-radius:999px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="aiuto">Trascina per guardarti intorno · tocca gli oggetti</div>
+<script src="gioco.js"></script>
+<script type="module">
+import * as THREE from 'three';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0d1016');
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.05, 50);
+camera.position.set(0, 1.5, 1.4);
+
+// testi disegnati su canvas: schermo, lavagna, città
+function tela(w, h, disegna) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; disegna(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .8, ...o });
+function box(w, h, d, m, x, y, z, ombre = true) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z);
+  b.castShadow = ombre; b.receiveShadow = true; scene.add(b); return b;
+}
+
+// stanza
+const pav = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), mat('#5a3f2c', { roughness: .6 }));
+pav.rotation.x = -Math.PI / 2; pav.receiveShadow = true; scene.add(pav);
+box(8, 3, .1, mat('#4a4c57'), 0, 1.5, -2.2, false);          // parete di fondo
+box(.1, 3, 8, mat('#525463'), -3.2, 1.5, 0, false);           // parete sinistra
+box(.1, 3, 8, mat('#525463'), 3.2, 1.5, 0, false);            // parete destra
+box(8, .1, 8, mat('#22242b'), 0, 3, 0, false);                // soffitto
+
+// finestra con la città di sera, sulla parete sinistra
+const citta = tela(512, 512, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0b1530'); gr.addColorStop(1, '#2a3c6b'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#f4efd8'; g.beginPath(); g.arc(380, 100, 34, 0, 7); g.fill();
+  g.fillStyle = '#fff'; for (let i = 0; i < 40; i++) g.fillRect(Math.random() * w, Math.random() * h * .5, 2, 2);
+  for (let i = 0; i < 9; i++) { const x = i * 58, hh = 150 + Math.random() * 180; g.fillStyle = '#141b33'; g.fillRect(x, h - hh, 54, hh);
+    g.fillStyle = '#ffd27a'; for (let j = 0; j < 8; j++) if (Math.random() > .5) g.fillRect(x + 8 + (j % 3) * 15, h - hh + 14 + Math.floor(j / 3) * 26, 8, 10); }
+});
+const finestra = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.4), new THREE.MeshBasicMaterial({ map: citta }));
+finestra.position.set(-3.14, 1.7, -0.6); finestra.rotation.y = Math.PI / 2; scene.add(finestra);
+box(.12, 1.5, .08, mat('#1c1712'), -3.12, 1.7, -0.6); box(.12, .08, 1.7, mat('#1c1712'), -3.12, 1.7, -0.6);
+
+// luci: ambiente blu notte + lampada calda sopra la scrivania + bagliore dello schermo
+scene.add(new THREE.HemisphereLight('#8fa2d8', '#3a2a1c', 1.1));
+const lampada = new THREE.SpotLight('#ffd69a', 40, 8, Math.PI / 4.5, .5, 1.6);
+lampada.position.set(.9, 2.6, -1.2); lampada.target.position.set(.2, .8, -1.5); lampada.castShadow = true;
+lampada.shadow.mapSize.set(1024, 1024); scene.add(lampada, lampada.target);
+const paralume = new THREE.Mesh(new THREE.ConeGeometry(.22, .25, 24, 1, true), mat('#c9a35a', { side: THREE.DoubleSide, emissive: '#ffcf7a', emissiveIntensity: .6 }));
+paralume.position.set(.9, 2.62, -1.2); scene.add(paralume);
+box(.02, .4, .02, mat('#222'), .9, 2.85, -1.2, false);
+
+// scrivania
+const legno = mat('#8a5a36', { roughness: .55 });
+box(2.2, .06, .9, legno, 0, .78, -1.6);
+box(.06, .75, .8, mat('#4a2f1c'), -1.05, .39, -1.6);
+const mobiletto = box(.7, .55, .8, mat('#6d4529'), .72, .48, -1.6);
+const cassetto = box(.64, .22, .06, mat('#7a4e2e', { roughness: .5 }), .72, .58, -1.18);
+box(.18, .03, .03, mat('#d8b46a', { metalness: .8, roughness: .3 }), .72, .58, -1.14, false).name = 'maniglia';
+const maniglia = scene.getObjectByName('maniglia');
+const traccia = box(.4, .01, .28, mat('#fffbea', { emissive: '#fff3c4', emissiveIntensity: .2 }), .72, .66, -1.3, false); traccia.visible = false;
+
+// computer
+const lista = tela(512, 320, (g, w, h) => {
+  g.fillStyle = '#eaf1ff'; g.fillRect(0, 0, w, h); g.fillStyle = '#1d3f8a'; g.font = '700 30px Barlow, sans-serif'; g.fillText('CONTATTI DI STASERA', 24, 48);
+  g.fillStyle = '#333'; g.font = '26px Barlow, sans-serif';
+  ['19:30 · Marco · chiesto info', '20:00 · Sara · da richiamare', '20:30 · Paolo · chiesto info', '21:00 · Giulia · appuntamento'].forEach((r, i) => g.fillText(r, 24, 110 + i * 52));
+});
+const computer = new THREE.Group(); computer.position.set(-.15, .81, -1.75); scene.add(computer);
+const base = new THREE.Mesh(new THREE.BoxGeometry(.7, .025, .45), mat('#2a2e37', { metalness: .6, roughness: .4 })); base.position.y = .012; base.castShadow = true; computer.add(base);
+const coperchio = new THREE.Mesh(new THREE.BoxGeometry(.7, .45, .02), mat('#1b1e25', { metalness: .6, roughness: .4 })); coperchio.position.set(0, .24, -.22); coperchio.rotation.x = -.18; coperchio.castShadow = true; computer.add(coperchio);
+const schermo = new THREE.Mesh(new THREE.PlaneGeometry(.64, .4), new THREE.MeshBasicMaterial({ map: lista })); schermo.position.set(0, 0, .011); coperchio.add(schermo);
+const bagliore = new THREE.PointLight('#7fb4ff', 1.2, 2); bagliore.position.set(-.15, 1.1, -1.5); scene.add(bagliore);
+
+// telefono
+const telefono = box(.09, .012, .17, mat('#111', { metalness: .5, roughness: .3 }), -.75, .816, -1.45);
+telefono.rotation.y = .4;
+const schermoTel = new THREE.Mesh(new THREE.PlaneGeometry(.075, .15), new THREE.MeshBasicMaterial({ color: '#2c3e66' }));
+schermoTel.rotation.x = -Math.PI / 2; schermoTel.position.y = .007; telefono.add(schermoTel);
+
+// tazza
+const tazza = new THREE.Mesh(new THREE.CylinderGeometry(.045, .038, .1, 24), mat('#f2efe8', { roughness: .4 }));
+tazza.position.set(.45, .86, -1.35); tazza.castShadow = true; scene.add(tazza);
+
+// lavagna sulla parete di fondo
+const conto = tela(768, 450, (g, w, h) => {
+  g.fillStyle = '#e9e7e1'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#1d3f8a'; g.font = '800 54px "Barlow Condensed", sans-serif'; g.fillText('IL CONTO DI STASERA', 40, 80);
+  g.fillStyle = '#2a2a2a'; g.font = '600 46px Barlow, sans-serif'; g.fillText('Servizio venduto: 2.000 €', 40, 170); g.fillText('Provvigione: × 10%', 40, 240);
+  g.fillRect(40, 268, 470, 5); g.fillStyle = '#C8102E'; g.font = '700 58px Barlow, sans-serif'; g.fillText('= 200 € a me', 40, 345);
+  g.fillStyle = '#666'; g.font = '26px Barlow, sans-serif'; g.fillText('(esempio, non promessa)', 440, 410);
+});
+const lavagna = new THREE.Mesh(new THREE.BoxGeometry(1.5, .88, .04), [mat('#8a8f99'), mat('#8a8f99'), mat('#8a8f99'), mat('#8a8f99'), new THREE.MeshStandardMaterial({ map: conto, roughness: .9 }), mat('#8a8f99')]);
+lavagna.position.set(-.2, 1.85, -2.13); scene.add(lavagna);
+
+// sedia e pianta
+box(.5, .06, .5, mat('#20242c'), -1.5, .5, -1.1); box(.5, .55, .06, mat('#20242c'), -1.5, .8, -.87); box(.06, .45, .06, mat('#20242c'), -1.5, .25, -1.1);
+const vaso = new THREE.Mesh(new THREE.CylinderGeometry(.16, .12, .35, 20), mat('#9a5b3a')); vaso.position.set(-2.6, .18, -1.7); vaso.castShadow = true; scene.add(vaso);
+for (let i = 0; i < 7; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(.14, 12, 8), mat('#3f7a4a')); f.scale.set(.6, 1.8, .3); f.position.set(-2.6 + Math.sin(i) * .12, .6 + (i % 3) * .1, -1.7 + Math.cos(i) * .12); f.rotation.z = Math.sin(i * 2) * .5; f.castShadow = true; scene.add(f); }
+
+// oggetti da toccare e anelli che pulsano sopra
+const oggetti = [[telefono, 'telefono'], [computer, 'computer'], [lavagna, 'lavagna'], [tazza, 'tazza'], [cassetto, 'cassetto'], [maniglia, 'cassetto']];
+const anelli = {};
+function anello(nome, pos) {
+  const a = new THREE.Mesh(new THREE.RingGeometry(.05, .065, 32), new THREE.MeshBasicMaterial({ color: '#f0b35b', transparent: true, side: THREE.DoubleSide, depthTest: false }));
+  a.position.copy(pos); a.renderOrder = 10; scene.add(a); anelli[nome] = a; return a;
+}
+anello('telefono', new THREE.Vector3(-.75, .95, -1.45)); anello('computer', new THREE.Vector3(-.15, 1.35, -1.75));
+anello('lavagna', new THREE.Vector3(.5, 2.25, -2.08)); anello('cassetto', new THREE.Vector3(.72, .58, -1.1)).visible = false;
+
+// sguardo: trascina per girare la testa (limiti per non perdersi)
+let yaw = 0, pitch = -.28, tYaw = 0, tPitch = -.28, giu = null, mosso = 0;
+addEventListener('pointerdown', e => { giu = { x: e.clientX, y: e.clientY }; mosso = 0; });
+addEventListener('pointermove', e => {
+  if (!giu) return; const dx = e.clientX - giu.x, dy = e.clientY - giu.y; mosso += Math.abs(dx) + Math.abs(dy);
+  tYaw = Math.max(-1.1, Math.min(1.1, tYaw + dx * .004)); tPitch = Math.max(-.7, Math.min(.35, tPitch + dy * .003)); giu = { x: e.clientX, y: e.clientY };
+});
+const ray = new THREE.Raycaster(), p = new THREE.Vector2();
+addEventListener('pointerup', e => {
+  giu = null; if (mosso > 12) return;
+  p.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(p, camera);
+  const hit = ray.intersectObjects(oggetti.map(o => o[0]), true)[0]; if (!hit) return;
+  const voce = oggetti.find(([o]) => o === hit.object || o.getObjectById(hit.object.id));
+  if (!voce) return; const nome = voce[1];
+  Gioco.tocca(nome); if (anelli[nome] && nome !== 'cassetto') anelli[nome].visible = false;
+  if (nome === 'tazza') { tazza.rotation.z = .3; setTimeout(() => tazza.rotation.z = 0, 400); }
+});
+Gioco.sbloccaCassetto = () => { anelli.cassetto.visible = true; };
+let apri = 0;
+Gioco.apriCassetto = () => { anelli.cassetto.visible = false; apri = 1; traccia.visible = true; tYaw = .3; tPitch = -.45; };
+
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+const orologio = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = orologio.getElapsedTime();
+  yaw += (tYaw - yaw) * .08; pitch += (tPitch - pitch) * .08;
+  camera.rotation.set(pitch, -yaw, 0, 'YXZ');
+  for (const a of Object.values(anelli)) { const s = 1 + (t * 1.2 % 1) * 1.2; a.scale.setScalar(s); a.material.opacity = 1 - (t * 1.2 % 1); a.lookAt(camera.position); }
+  if (apri) { cassetto.position.z += (-0.88 - cassetto.position.z) * .06; maniglia.position.z = cassetto.position.z + .04; traccia.position.z = cassetto.position.z - .12; traccia.position.y = .7; }
+  lampada.intensity = 40 + Math.sin(t * 2) * .8;
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
