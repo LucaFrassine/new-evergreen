@@ -118,8 +118,11 @@ box(1.9, .045, .85, noce, .2, .76, -1.7);
 for (const [x, z] of [[-.7, -2.07], [-.7, -1.33], [1.1, -2.07], [1.1, -1.33]]) box(.04, .74, .04, nero, x, .37, z);
 box(.5, .5, .7, noce, .85, .5, -1.7);   // cassettiera sotto il piano
 // monitor e portatile
-box(.6, .36, .02, nero, -.15, 1.13, -2.0); const mon = new THREE.Mesh(new THREE.PlaneGeometry(.57, .33), new THREE.MeshBasicMaterial({ color: '#203a6a' })); mon.position.set(-.15, 1.13, -1.989); scene.add(mon);
-box(.05, .17, .05, nero, -.15, .87, -2.0); box(.22, .01, .16, nero, -.15, .785, -2.0);
+// monitor di lato (a sinistra di Luca), girato verso di lui: non gli copre la faccia
+const monitor = new THREE.Group(); monitor.position.set(-.55, 0, -1.95); monitor.rotation.y = 1.95; scene.add(monitor);
+const mpz = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = true; monitor.add(b); return b; };
+mpz(.6, .36, .02, nero, 0, 1.13, 0); const mon = new THREE.Mesh(new THREE.PlaneGeometry(.57, .33), new THREE.MeshBasicMaterial({ color: '#203a6a' })); mon.position.set(0, 1.13, .011); monitor.add(mon);
+mpz(.05, .17, .05, nero, 0, .87, 0); mpz(.22, .01, .16, nero, 0, .785, 0);
 const lap = new THREE.Group(); lap.position.set(.35, .783, -1.55); lap.rotation.y = Math.PI; scene.add(lap);
 const alu = mat('#b9bcc2', { metalness: .8, roughness: .35 });
 const lb = new THREE.Mesh(new THREE.BoxGeometry(.34, .015, .24), alu); lb.position.y = .008; lb.castShadow = true; lap.add(lb);
