@@ -300,10 +300,11 @@ async function personaggio(nome) {
 }
 const luca = await personaggio('luca'); luca.position.set(.2, 0, -2.38); luca.userData.fai('sit');
 document.getElementById('carica').style.display = 'none';
+const VOCE = new Audio(); VOCE.preload = 'auto';
 // anteprima dell'ufficio dietro le schede iniziali
 camera.position.set(0, 1.8, 2.8); camera.lookAt(0, 1.1, -2); const anteprima = new THREE.Clock(); renderer.setAnimationLoop(() => { for (const m of mixer) m.update(anteprima.getDelta()); luca.userData.fermo(); renderer.render(scene, camera); });
 await new Promise((ok) => { const ov = document.getElementById('ov-entra'); ov.style.display = 'flex';
-  document.getElementById('entra').onclick = () => { ov.style.display = 'none'; ok(); }; });
+  document.getElementById('entra').onclick = () => { ov.style.display = 'none'; VOCE.muted = true; VOCE.src = 'voci/dove.m4a'; VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
 const scelta = await new Promise((ok) => { const ov = document.getElementById('ov-scelta'); ov.style.display = 'flex';
   ov.querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { ov.style.display = 'none'; ok(b.dataset.io); }); });
 fbq('trackCustom', 'Esperienza3DInizio', { personaggio: scelta });
@@ -345,7 +346,8 @@ function parla(chiave, chi = 'luca') {
   const src = qui ? `voci/${chiave}.m4a` : `../voci-v2/${chiave}.m4a`;
   $('sub').style.display = 'block'; $('sub').querySelector('b').textContent = nome; $('sub').querySelector('span').textContent = testo;
   return new Promise((ok) => { const fine = () => { $('sub').style.display = 'none'; ok(); };
-    audio = new Audio(src); audio.onended = fine; audio.onerror = () => setTimeout(fine, 1500 + testo.length * 45);
+    // un solo lettore, sbloccato al tocco su «Entra»: iPhone blocca i suoni nuovi che partono senza un tocco
+    audio = VOCE; audio.onended = fine; audio.onerror = () => setTimeout(fine, 1500 + testo.length * 45); audio.src = src;
     audio.play().catch(() => setTimeout(fine, 1500 + testo.length * 45)); });
 }
 function scelte(bar, tit, opz) {
@@ -382,10 +384,10 @@ async function incontro() {
   scena = SCENE.luca; await parla('ciao');
   // ti siedi davanti a Luca
   io.position.set(.2, 0, -.62); io.rotation.y = Math.PI; io.userData.fai('sit'); scena = SCENE.seduto; await pausa(900);
-  // Luca ti passa il telefono e ti mostra la scheda di Marco nel CRM: niente da scegliere
-  obiettivo('Fissa l\'appuntamento con Marco'); scena = SCENE.pc; await pausa(700);
-  mostraCrm('Il contatto che chiami adesso', [['M', 'Marco R., 41 anni', 'Ha chiesto informazioni per un corso di inglese per il lavoro · ieri 18:42', 'Ha chiesto info', 'v', null]]);
-  await parla('tieni'); $('ov-crm').style.display = 'none'; scena = SCENE.seduto; await chiamata();
+  // Luca ti passa il telefono e ti dice chi chiamare: nessuna schermata, si resta su di lui
+  obiettivo('Fissa l\'appuntamento con Marco'); scena = SCENE.finale;
+  if (io.userData.telefono) io.userData.telefono.visible = true;
+  await parla('tieni'); scena = SCENE.seduto; await chiamata();
 }
 async function chiamata() {
   obiettivo('Telefonata con Marco'); io.userData.fai('sitphone'); if (io.userData.telefono) io.userData.telefono.visible = true; $('tel').style.display = 'block'; $('tel-stato').textContent = 'Squilla…'; await pausa(1300); $('tel-stato').textContent = 'Chiamata in corso';
