@@ -257,16 +257,20 @@ async function personaggio(nome, dati) {
   scene.add(o); return o;
 }
 const VOCE = new Audio(); VOCE.preload = 'auto';
-let actx = null; const rumore = [];
+let actx = null, passiOut = null, piede = 0; const rumore = [];
+// passo su parquet: tacco (click 2-3 kHz), corpo del legno (300-400 Hz) e punta più leggera; niente bassi sotto i 150 Hz, che le casse di portatile e telefono non riproducono
 function passo() {
   if (!actx || actx.state !== 'running') return;
-  if (!rumore.length) for (let k = 0; k < 2; k++) { const b = actx.createBuffer(1, actx.sampleRate * .12, actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); rumore.push(b); }
-  const t = actx.currentTime, src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
-  src.buffer = rumore[Math.random() < .5 ? 0 : 1]; f.type = 'lowpass'; f.frequency.value = 1100 + Math.random() * 500;
-  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.55, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
-  src.connect(f).connect(g).connect(actx.destination); src.start(t);
-  const o = actx.createOscillator(), go = actx.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(55, t + .07);
-  go.gain.setValueAtTime(.35, t); go.gain.exponentialRampToValueAtTime(.0001, t + .08); o.connect(go).connect(actx.destination); o.start(t); o.stop(t + .09);
+  if (!rumore.length) for (let k = 0; k < 3; k++) { const b = actx.createBuffer(1, actx.sampleRate * .09, actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4); rumore.push(b); }
+  if (!passiOut) { const c = actx.createDynamicsCompressor(); c.threshold.value = -20; c.ratio.value = 6; passiOut = actx.createGain(); passiOut.gain.value = 5; passiOut.connect(c).connect(actx.destination); }
+  const t = actx.currentTime, v = .85 + Math.random() * .3; piede ^= 1;
+  const colpo = (quando, freq, q, vol, dur) => { const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+    s.buffer = rumore[Math.floor(Math.random() * 3)]; s.playbackRate.value = .9 + Math.random() * .25; f.type = 'bandpass'; f.frequency.value = freq * (.9 + Math.random() * .2); f.Q.value = q;
+    g.gain.setValueAtTime(.0001, quando); g.gain.exponentialRampToValueAtTime(vol * v, quando + .003); g.gain.exponentialRampToValueAtTime(.0001, quando + dur);
+    s.connect(f).connect(g).connect(passiOut); s.start(quando); s.stop(quando + dur + .01); };
+  colpo(t, piede ? 2600 : 2300, .9, 1, .035);        // tacco
+  colpo(t, 340, 2.2, 1.4, .09);                       // legno
+  colpo(t + .065, 1700, 1.1, .45, .04);               // punta
 }
 const $ = (id) => document.getElementById(id);
 let lead = null; try { lead = JSON.parse(sessionStorage.getItem('eg_lead') || 'null'); } catch (x) {}
@@ -274,7 +278,7 @@ if (lead && lead.name) $('ciao-nome').textContent = `Fatto, ${lead.name.split(' 
 tvSpenta(); $('carica').style.display = 'none';
 camera.position.set(1.2, 1.9, 2.8); camera.lookAt(-.5, 1, -2); renderer.setAnimationLoop(() => renderer.render(scene, camera));
 await new Promise((ok) => { $('ov-entra').style.display = 'flex'; $('entra').onclick = () => { $('ov-entra').style.display = 'none';
-  try { actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (x) {} VOCE.muted = true; VOCE.src = 'voci/v-ciao.m4a'; VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (x) {} VOCE.muted = true; VOCE.src = 'voci/v-ciao.m4a'; VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
 let scelta = null; try { scelta = sessionStorage.getItem('eg_io'); } catch (x) {}
 if (scelta !== 'uomo' && scelta !== 'donna') scelta = await new Promise((ok) => { $('ov-scelta').style.display = 'flex'; $('ov-scelta').querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { $('ov-scelta').style.display = 'none'; ok(b.dataset.io); }); });
 fbq('trackCustom', 'CasaInizio', { personaggio: scelta });
