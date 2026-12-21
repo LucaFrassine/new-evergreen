@@ -63,6 +63,7 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
 .tu{position:absolute;right:10px;bottom:10px;width:110px;height:70px;border-radius:8px;background:#3a3f49;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#cfd5e2}
 .meet-q{color:#fff;font-weight:700;margin:12px 4px 2px;font-size:15px}
 .meet .opz{background:#f7f6f2}
+#tv-yt{position:fixed;z-index:45;display:none;background:#000;box-shadow:0 0 0 2px #111}#tv-yt iframe{width:100%;height:100%;border:0;display:block}
 #esci{position:fixed;top:12px;right:12px;z-index:46;display:none;border:0;border-radius:999px;padding:8px 14px;font:700 13px Barlow;background:rgba(255,255,255,.9);cursor:pointer}
 .prezzo{font:800 44px "Barlow Condensed";color:#C8102E;margin:4px 0 6px}
 </style>
@@ -74,6 +75,7 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
 <div id="obiettivo"></div>
 <div id="sub"><b></b><span></span></div>
 <button id="esci">Salta il video ›</button>
+<div id="tv-yt"><div id="tv-player"></div></div>
 <div class="ov" id="ov-entra"><div class="card">
   <h1><span id="ciao-nome">Fatto!</span> Seconda prova: la videochiamata</h1>
   <p>Al telefono hai fissato l'appuntamento con Marco. Ora sei a casa tua, è sera: Marco ti aspetta in videochiamata sul portatile. <b>Chiudi la vendita</b>, poi mettiti sul divano e guarda la video-guida.</p>
@@ -113,7 +115,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 // shortcut: la video-guida vera non c'è ancora; quando c'è, metti qui il percorso del file mp4 e sulla TV parte quello al posto del video finto
-const VIDEO = null;
+const YT_ID = 'lxrLGlw3UNQ'; // la video-guida vera su YouTube: si apre sopra lo schermo della TV
 // i testi sulle texture vanno disegnati con i font già caricati, altrimenti escono con un font di sistema
 await Promise.all(['500 30px Barlow', '600 30px Barlow', '700 30px Barlow', 'italic 500 30px Barlow', '800 30px "Barlow Condensed"'].map((f) => document.fonts.load(f))).catch(() => {});
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -389,16 +391,25 @@ function disegnaVideo() { const t = (performance.now() - inizioVideo) / 1000, i 
   g.fillStyle = '#9aa3b5'; g.font = '600 26px Barlow'; const s = Math.min(Math.floor(t), DURATA); g.fillText(`0:${String(s).padStart(2, '0')} / 0:${DURATA}`, 80, 690);
   g.fillStyle = 'rgba(240,179,91,.9)'; g.fillRect(1010, 40, 210, 44); g.fillStyle = '#15171b'; g.font = '700 24px Barlow'; g.fillText('VIDEO DI PROVA', 1028, 70);
   tvTex.needsUpdate = true; return t >= DURATA; }
-let fineVideo = null;
+let fineVideo = null, ytPlayer = null;
+// il riquadro del player segue lo schermo della TV proiettato sulla telecamera del divano
+function piazzaYT() { const el = $('tv-yt'); if (el.style.display !== 'block') return; const r = renderer.domElement.getBoundingClientRect(), p = [];
+  for (const [dz, y] of [[-1.2, .675], [1.2, -.675]]) { const v = new THREE.Vector3(TVX + .04, 1.55 + y, TVZ + dz).project(camera); p.push([(v.x + 1) / 2 * r.width + r.left, (1 - v.y) / 2 * r.height + r.top]); }
+  const x = Math.min(p[0][0], p[1][0]), y = Math.min(p[0][1], p[1][1]); Object.assign(el.style, { left: x + 'px', top: y + 'px', width: Math.abs(p[1][0] - p[0][0]) + 'px', height: Math.abs(p[1][1] - p[0][1]) + 'px' }); }
+function caricaAPI() { return new Promise((ok, ko) => { if (window.YT && YT.Player) return ok(); window.onYouTubeIframeAPIReady = ok; const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = ko; document.head.appendChild(sc); setTimeout(ko, 8000); }); }
+async function apriYT(fine) { await caricaAPI(); $('tv-yt').style.display = 'block'; tvSpenta(''); piazzaYT(); video = 'yt';
+  if (ytPlayer) { ytPlayer.seekTo(0); ytPlayer.playVideo(); return; }
+  ytPlayer = new YT.Player('tv-player', { videoId: YT_ID, host: 'https://www.youtube-nocookie.com', playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+    events: { onReady: (e) => e.target.playVideo(), onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED && fineVideo) fineVideo(); } } }); }
+function chiudiYT() { if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); $('tv-yt').style.display = 'none'; }
 async function guardaVideo() {
   stato.fase = 'video'; comandi(false); meta = null; obiettivo(''); punta(null);
   telecomando.visible = false; io.position.set(-1.05, 0, TVZ + .3); io.rotation.y = -Math.PI / 2; io.userData.fai('sit'); scena = SCENE.divano;
   await luca(BATTUTE.luca.divano); fbq('trackCustom', 'CasaVideoGuida');
   $('esci').style.display = 'block';
   await new Promise((ok) => { fineVideo = ok; $('esci').onclick = ok;
-    if (VIDEO) { video = document.createElement('video'); video.src = VIDEO; video.playsInline = true; video.onended = ok; tvSchermo.material.map = new THREE.VideoTexture(video); tvSchermo.material.needsUpdate = true; video.play().catch(() => {}); }
-    else { inizioVideo = performance.now(); video = 'finto'; } });
-  if (video && video !== 'finto') video.pause(); video = null; fineVideo = null; $('esci').style.display = 'none'; tvSpenta('Grazie per aver guardato');
+    apriYT(ok).catch(() => { inizioVideo = performance.now(); video = 'finto'; }); });
+  chiudiYT(); video = null; fineVideo = null; $('esci').style.display = 'none'; tvSpenta('Grazie per aver guardato');
   scena = null; io.position.set(-.1, 0, TVZ + .3); guardaVerso(KIT); io.userData.fai('idle'); comandi(true); telecomando.visible = true;
   luca(BATTUTE.luca.kit); stato.fase = 'kit'; obiettivo('Vai alla scrivania: c\'è il Kit'); punta(KIT, 1.15);
 }
@@ -431,6 +442,7 @@ renderer.setAnimationLoop(() => {
   if (stato.fase === 'tele' && vicino(COM, 1.0)) guardaVideo();
   if (stato.fase === 'kit' && vicino(new THREE.Vector3(KIT.x, 0, SCR.z + .7), 1.0)) apriKit();
   if (video === 'finto' && disegnaVideo() && fineVideo) fineVideo();
+  if (video === 'yt') piazzaYT();
   dietro.set(io.position.x - avanti.x * 2.2, 2.0 - pitchCam * .9, io.position.z - avanti.z * 2.2);
   dietro.x = THREE.MathUtils.clamp(dietro.x, -W / 2 + .2, W / 2 - .2); dietro.z = THREE.MathUtils.clamp(dietro.z, -D / 2 + .2, D / 2 - .2);
   if (scena) { camera.position.lerp(scena[0], .06); guardo.lerp(scena[1], .08); camera.lookAt(guardo); }
