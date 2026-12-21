@@ -293,7 +293,7 @@ if (lead && lead.name) $('ciao-nome').textContent = `Fatto, ${lead.name.split(' 
 tvSpenta(); $('carica').style.display = 'none';
 camera.position.set(1.2, 1.9, 2.8); camera.lookAt(-.5, 1, -2); renderer.setAnimationLoop(() => renderer.render(scene, camera));
 await new Promise((ok) => { $('ov-entra').style.display = 'flex'; $('entra').onclick = () => { $('ov-entra').style.display = 'none';
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (x) {} VOCE.muted = true; VOCE.src = 'voci/silenzio.m4a'; // sblocco audio di iPhone: un file muto, perché su alcuni iPhone «muted» non basta VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (x) {} VOCE.muted = true; VOCE.src = 'voci/silenzio.m4a'; /* sblocco audio di iPhone con un file muto: su alcuni iPhone «muted» non basta */ VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
 let scelta = null; try { scelta = sessionStorage.getItem('eg_io'); } catch (x) {}
 if (scelta !== 'uomo' && scelta !== 'donna') scelta = await new Promise((ok) => { $('ov-scelta').style.display = 'flex'; $('ov-scelta').querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { $('ov-scelta').style.display = 'none'; ok(b.dataset.io); }); });
 fbq('trackCustom', 'CasaInizio', { personaggio: scelta });

@@ -337,7 +337,7 @@ function passo() {
 // anteprima dell'ufficio dietro le schede iniziali
 camera.position.set(0, 1.8, 2.8); camera.lookAt(0, 1.1, -2); const anteprima = new THREE.Clock(); renderer.setAnimationLoop(() => { for (const m of mixer) m.update(anteprima.getDelta()); luca.userData.fermo(); renderer.render(scene, camera); });
 __fase('scheda'); window.__pronto = true; await new Promise((ok) => { const ov = document.getElementById('ov-entra'); ov.style.display = 'flex';
-  document.getElementById('entra').onclick = () => { ov.style.display = 'none'; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (x) {} VOCE.muted = true; VOCE.src = 'voci/silenzio.m4a'; // sblocco audio di iPhone: un file muto, perché su alcuni iPhone «muted» non basta VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
+  document.getElementById('entra').onclick = () => { ov.style.display = 'none'; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (x) {} VOCE.muted = true; VOCE.src = 'voci/silenzio.m4a'; /* sblocco audio di iPhone con un file muto: su alcuni iPhone «muted» non basta */ VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
 const scelta = await new Promise((ok) => { const ov = document.getElementById('ov-scelta'); ov.style.display = 'flex';
   ov.querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { ov.style.display = 'none'; ok(b.dataset.io); }); });
 fbq('trackCustom', 'Esperienza3DInizio', { personaggio: scelta });
