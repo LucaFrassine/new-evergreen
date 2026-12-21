@@ -58,7 +58,7 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
 // spia per i telefoni: se qualcosa si rompe o si blocca, lo scrive a schermo (così basta uno screenshot per capire dove)
 (function () { const fasi = []; window.__fase = (f) => fasi.push(f + ' ' + Math.round(performance.now() / 100) / 10 + 's');
   const mostra = (t) => { let d = document.getElementById('spia'); if (!d) { d = document.createElement('div'); d.id = 'spia'; d.style.cssText = 'position:fixed;left:8px;right:8px;top:60px;z-index:999;background:#fff;color:#000;font:12px/1.35 monospace;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-word'; document.body.appendChild(d); } d.textContent += t + '\n'; };
-  addEventListener('error', (e) => mostra('ERRORE: ' + (e.message || e.target && (e.target.src || e.target.href) || '?') + (e.lineno ? ' riga ' + e.lineno : '') + '\nfasi: ' + fasi.join(' > ')), true);
+  addEventListener('error', (e) => { const f = e.target && (e.target.src || e.target.href); if (f && !f.startsWith(location.origin)) return; mostra('ERRORE: ' + (e.message || e.target && (e.target.src || e.target.href) || '?') + (e.lineno ? ' riga ' + e.lineno : '') + '\nfasi: ' + fasi.join(' > ')); }, true);
   addEventListener('unhandledrejection', (e) => mostra('ERRORE: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason) + '\nfasi: ' + fasi.join(' > ')));
   setTimeout(() => { if (!window.__pronto) mostra('BLOCCATO dopo 30 s\nfasi: ' + fasi.join(' > ') + '\n' + navigator.userAgent); }, 30000);
 })();

@@ -75,7 +75,7 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
 // spia per i telefoni: se qualcosa si rompe o si blocca, lo scrive a schermo (così basta uno screenshot per capire dove)
 (function () { const fasi = []; window.__fase = (f) => fasi.push(f + ' ' + Math.round(performance.now() / 100) / 10 + 's');
   const mostra = (t) => { let d = document.getElementById('spia'); if (!d) { d = document.createElement('div'); d.id = 'spia'; d.style.cssText = 'position:fixed;left:8px;right:8px;top:60px;z-index:999;background:#fff;color:#000;font:12px/1.35 monospace;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-word'; document.body.appendChild(d); } d.textContent += t + '\n'; };
-  addEventListener('error', (e) => mostra('ERRORE: ' + (e.message || e.target && (e.target.src || e.target.href) || '?') + (e.lineno ? ' riga ' + e.lineno : '') + '\nfasi: ' + fasi.join(' > ')), true);
+  addEventListener('error', (e) => { const f = e.target && (e.target.src || e.target.href); if (f && !f.startsWith(location.origin)) return; mostra('ERRORE: ' + (e.message || e.target && (e.target.src || e.target.href) || '?') + (e.lineno ? ' riga ' + e.lineno : '') + '\nfasi: ' + fasi.join(' > ')); }, true);
   addEventListener('unhandledrejection', (e) => mostra('ERRORE: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason) + '\nfasi: ' + fasi.join(' > ')));
   setTimeout(() => { if (!window.__pronto) mostra('BLOCCATO dopo 30 s\nfasi: ' + fasi.join(' > ') + '\n' + navigator.userAgent); }, 30000);
 })();
@@ -292,7 +292,7 @@ let lead = null; try { lead = JSON.parse(sessionStorage.getItem('eg_lead') || 'n
 if (lead && lead.name) $('ciao-nome').textContent = `Fatto, ${lead.name.split(' ')[0]}!`;
 tvSpenta(); $('carica').style.display = 'none';
 camera.position.set(1.2, 1.9, 2.8); camera.lookAt(-.5, 1, -2); renderer.setAnimationLoop(() => renderer.render(scene, camera));
-await new Promise((ok) => { $('ov-entra').style.display = 'flex'; $('entra').onclick = () => { $('ov-entra').style.display = 'none';
+window.__pronto = true; await new Promise((ok) => { $('ov-entra').style.display = 'flex'; $('entra').onclick = () => { $('ov-entra').style.display = 'none';
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (x) {} VOCE.muted = true; VOCE.src = 'voci/silenzio.m4a'; /* sblocco audio di iPhone con un file muto: su alcuni iPhone «muted» non basta */ VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
 let scelta = new URLSearchParams(location.search).get('io'); try { if (scelta !== 'uomo' && scelta !== 'donna') scelta = sessionStorage.getItem('eg_io') || localStorage.getItem('eg_io'); } catch (x) {}
 if (scelta !== 'uomo' && scelta !== 'donna') scelta = await new Promise((ok) => { $('ov-scelta').style.display = 'flex'; $('ov-scelta').querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { $('ov-scelta').style.display = 'none'; ok(b.dataset.io); }); });
@@ -327,7 +327,7 @@ const OSTACOLI = [[-1.55, -.25, TVZ - 1.3, TVZ + 1.3], [-3.1, -1.6, TVZ - .7, TV
 const libero = (v) => !OSTACOLI.some(([x0, x1, z0, z1]) => v.x > x0 && v.x < x1 && v.z > z0 && v.z < z1);
 
 // ---------- percorso ----------
-__fase('arredi'); window.__pronto = true; const BATTUTE = await fetch('battute.json').then((r) => r.json());
+__fase('arredi'); const BATTUTE = await fetch('battute.json').then((r) => r.json());
 const PRONTE = {};
 for (const k of Object.keys(BATTUTE.marco)) fetch(`voci/${k}.m4a`).then((r) => r.ok ? r.blob() : null).then((b) => { if (b) PRONTE[k] = URL.createObjectURL(b); }).catch(() => {});
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
