@@ -324,8 +324,15 @@ function sottotitolo(nome, testo) { $('sub').style.display = 'block'; $('sub').q
 function marco(k) { const testo = BATTUTE.marco[k]; sottotitolo('Marco', testo); $('m-av').classList.add('parla');
   return new Promise((ok) => { const fine = () => { $('sub').style.display = 'none'; $('m-av').classList.remove('parla'); ok(); };
     VOCE.onended = fine; VOCE.onerror = () => setTimeout(fine, 1500 + testo.length * 45); VOCE.src = PRONTE[k] || `voci/${k}.m4a`; VOCE.play().catch(() => setTimeout(fine, 1500 + testo.length * 45)); }); }
-// shortcut: Luca per ora parla solo con i sottotitoli (in cuffia); quando registra le frasi, si leggono da voci/ come Marco
-async function luca(testo) { sottotitolo('Luca, in cuffia', testo); await pausa(1400 + testo.length * 50); $('sub').style.display = 'none'; }
+// Luca in cuffia: voci/luca-<chiave>.m4a per le frasi del percorso, voci/luca-errore-NN.m4a per le correzioni (numerate nell'ordine in cui compaiono nella call)
+const VOCI_LUCA = {};
+for (const [k, t] of Object.entries(BATTUTE.luca)) VOCI_LUCA[t] = `luca-${k}`;
+for (const k of [...Object.keys(BATTUTE.luca).map((k) => `luca-${k}`), ...Array.from({ length: 14 }, (_, i) => `luca-errore-${String(i + 1).padStart(2, '0')}`)])
+  fetch(`voci/${k}.m4a`).then((r) => r.ok ? r.blob() : null).then((b) => { if (b) PRONTE[k] = URL.createObjectURL(b); }).catch(() => {});
+function luca(testo) { const k = VOCI_LUCA[testo], riserva = 1400 + testo.length * 50; sottotitolo('Luca, in cuffia', testo);
+  return new Promise((ok) => { const fine = () => { $('sub').style.display = 'none'; ok(); };
+    if (!k) return setTimeout(fine, riserva);
+    VOCE.onended = fine; VOCE.onerror = () => setTimeout(fine, riserva); VOCE.src = PRONTE[k] || `voci/${k}.m4a`; VOCE.play().catch(() => setTimeout(fine, riserva)); }); }
 const obiettivo = (t) => { $('obiettivo').style.display = t ? 'block' : 'none'; $('obiettivo').textContent = t; };
 const comandi = (on) => { $('joy').style.display = $('look').style.display = on ? 'block' : 'none'; bloccato = !on; };
 const SCENE = { pc: [new THREE.Vector3(SCR.x + .45, 1.55, SCR.z + 1.15), new THREE.Vector3(SCR.x - .1, .9, SCR.z)], divano: [new THREE.Vector3(-1.2, 1.4, TVZ + .35), new THREE.Vector3(TVX, 1.5, TVZ)] };
@@ -357,7 +364,7 @@ async function videochiamata() {
       ['Beh, quattrocento euro non sono poi tanti.', 'Per lui sono tanti. Usa le sue parole, non le tue.']]],
     ['v-vediamo', 'Cosa gli fai vedere?', [
       ['Tutti i 48 moduli del corso, uno per uno.', 'Lo annoi. Fagli vedere solo quello che risolve il suo problema.'],
-      ['Piattaforma, app, chat, badge, classifiche…', 'Troppe cose che non gli servono. Collega il corso alla call di venerdì.'],
+      ['Piattaforma, app, chat, badge, classifiche…', 'Troppe cose che non gli servono. Collega il discorso alla call di venerdì.'],
       ['Due lezioni a settimana la sera con un insegnante, e prove di call di lavoro come quella di venerdì.', null]]],
     ['v-quanto', 'Ti chiede il prezzo. Cosa dici?', [
       ['Il percorso richiede un investimento di 1.500 €, anche a rate. Rispetto ai 400 € al mese della promozione, come ti sembra?', null],
@@ -366,12 +373,13 @@ async function videochiamata() {
     ['v-pensare', 'Ci deve pensare. Come rispondi?', [
       ['Va bene, ci sentiamo quando hai deciso.', 'Così la vendita muore lì. Scopri cosa c\'è dietro il «ci devo pensare».'],
       ['Giusto parlarne con lei. Secondo te cosa ti chiederà? Così ci pensiamo insieme adesso.', null],
-      ['Guarda che i posti finiscono stasera!', 'Urgenza finta: Marco se ne accorge e si fida meno.']]],
+      ['Guarda che i posti finiscono stasera!', 'Urgenza finta: Marco se ne accorge e si fida di meno.']]],
     ['v-moglie', 'Marco ha detto sì. Cosa fai?', [
       ['Sei sicuro sicuro? Se vuoi pensaci ancora.', 'Ha detto sì: non farlo tornare indietro. Chiudi e fissa il passo dopo.'],
       ['Ottimo! Già che ci sei, ti interessa anche il corso di spagnolo?', 'Una cosa alla volta. Prima chiudi questa.'],
       ['Perfetto. Ti mando adesso il link per l\'iscrizione e fissiamo la prima lezione per martedì sera.', null]]],
   ];
+  TURNI.flatMap(([, , opz]) => opz.map(([, e]) => e).filter(Boolean)).forEach((e, i) => { VOCI_LUCA[e] = `luca-errore-${String(i + 1).padStart(2, '0')}`; });
   for (const [m, domanda, opz] of TURNI) {
     $('call-q').textContent = ''; $('call-opz').innerHTML = ''; await marco(m); let primo = true;
     for (;;) { const i = await new Promise((ok) => { $('call-q').textContent = domanda; const b = $('call-opz'); b.innerHTML = '';
