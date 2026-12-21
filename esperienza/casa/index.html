@@ -288,14 +288,15 @@ function passo() {
   colpo(t + .065, 1700, 1.1, .45, .04);               // punta
 }
 const $ = (id) => document.getElementById(id);
-let lead = null; try { lead = JSON.parse(sessionStorage.getItem('eg_lead') || 'null'); } catch (x) {}
+let lead = null; try { lead = JSON.parse(sessionStorage.getItem('eg_lead') || 'null') || (localStorage.getItem('eg_nome') ? { name: localStorage.getItem('eg_nome') } : null); } catch (x) {}
 if (lead && lead.name) $('ciao-nome').textContent = `Fatto, ${lead.name.split(' ')[0]}!`;
 tvSpenta(); $('carica').style.display = 'none';
 camera.position.set(1.2, 1.9, 2.8); camera.lookAt(-.5, 1, -2); renderer.setAnimationLoop(() => renderer.render(scene, camera));
 await new Promise((ok) => { $('ov-entra').style.display = 'flex'; $('entra').onclick = () => { $('ov-entra').style.display = 'none';
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (x) {} VOCE.muted = true; VOCE.src = 'voci/silenzio.m4a'; /* sblocco audio di iPhone con un file muto: su alcuni iPhone «muted» non basta */ VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
-let scelta = null; try { scelta = sessionStorage.getItem('eg_io'); } catch (x) {}
+let scelta = new URLSearchParams(location.search).get('io'); try { if (scelta !== 'uomo' && scelta !== 'donna') scelta = sessionStorage.getItem('eg_io') || localStorage.getItem('eg_io'); } catch (x) {}
 if (scelta !== 'uomo' && scelta !== 'donna') scelta = await new Promise((ok) => { $('ov-scelta').style.display = 'flex'; $('ov-scelta').querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { $('ov-scelta').style.display = 'none'; ok(b.dataset.io); }); });
+try { localStorage.setItem('eg_io', scelta); } catch (x) {}
 fbq('trackCustom', 'CasaInizio', { personaggio: scelta });
 const car = $('carica'); car.querySelector('b').textContent = 'Stai entrando…'; car.style.display = 'flex'; car.style.background = 'rgba(13,16,22,.6)';
 const io = await personaggio(scelta, null); car.style.display = 'none'; io.position.set(.6, 0, 2.4); io.rotation.y = Math.PI; io.userData.fai('idle');
