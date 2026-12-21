@@ -18,8 +18,9 @@ canvas{display:block}
 #joy{left:22px}#look{right:22px}
 #joy i,#look i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.75);pointer-events:none}
 #joy b,#look b{position:absolute;top:-22px;left:0;right:0;text-align:center;font:600 12px Barlow,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
-#aiuto{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.75);padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px;z-index:20}
-#obiettivo{position:fixed;top:50px;left:50%;transform:translateX(-50%);background:#f0b35b;color:#15171b;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;display:none;white-space:nowrap}
+#aiuto{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.6);padding:4px 10px;border-radius:999px;font-weight:600;font-size:10.5px;opacity:.85;white-space:nowrap;z-index:20}
+#obiettivo{position:fixed;top:50px;left:50%;transform:translateX(-50%);background:#f0b35b;color:#15171b;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;display:none;white-space:nowrap;top:38px;font-size:16px;padding:9px 18px;box-shadow:0 0 0 0 rgba(240,179,91,.7);animation:pulsa 1.4s infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(240,179,91,.75)}70%{box-shadow:0 0 0 14px rgba(240,179,91,0)}100%{box-shadow:0 0 0 0 rgba(240,179,91,0)}}
 #sub{position:fixed;left:50%;bottom:20px;z-index:45!important;transform:translateX(-50%);width:min(640px,92vw);background:rgba(10,12,16,.85);border-radius:14px;padding:12px 16px;font-size:17px;line-height:1.4;z-index:26;display:none}
 #sub b{color:#f0b35b;margin-right:6px}
 .ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:40;background:rgba(6,8,12,.55);padding:16px;box-sizing:border-box}
@@ -299,15 +300,31 @@ async function personaggio(nome, dati) {
   scene.add(o); return o;
 }
 const luca = await personaggio('luca'); luca.position.set(.2, 0, -2.38); luca.userData.fai('sit');
+// segnale che lampeggia sopra Luca finché non lo raggiungi: freccia che rimbalza e anello a terra
+const segnale = new THREE.Group(), matS = new THREE.MeshBasicMaterial({ color: '#f0b35b', transparent: true, depthTest: false }), matA = new THREE.MeshBasicMaterial({ color: '#f0b35b', transparent: true });
+const freccia = new THREE.Mesh(new THREE.ConeGeometry(.12, .24, 24), matS); freccia.rotation.x = Math.PI; freccia.renderOrder = 9; segnale.add(freccia);
+const anello = new THREE.Mesh(new THREE.RingGeometry(.55, .68, 48), matA); anello.rotation.x = -Math.PI / 2; anello.position.y = -1.5; segnale.add(anello);
+segnale.position.set(luca.position.x, 1.52, luca.position.z + .25); scene.add(segnale);
 // i due personaggi si scaricano mentre si legge la prima scheda; alla scelta si ferma quello che non serve
 const ferma = { uomo: new AbortController(), donna: new AbortController() };
 const scarica = Object.fromEntries(['uomo', 'donna'].map((n) => [n, fetch(`personaggi/${n}.glb`, { signal: ferma[n].signal }).then((r) => r.arrayBuffer()).catch(() => null)]));
 document.getElementById('carica').style.display = 'none';
 const VOCE = new Audio(); VOCE.preload = 'auto';
+let actx = null; const rumore = [];
+function passo() {
+  if (!actx || actx.state !== 'running') return;
+  if (!rumore.length) for (let k = 0; k < 2; k++) { const b = actx.createBuffer(1, actx.sampleRate * .12, actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); rumore.push(b); }
+  const t = actx.currentTime, src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+  src.buffer = rumore[Math.random() < .5 ? 0 : 1]; f.type = 'lowpass'; f.frequency.value = 1100 + Math.random() * 500;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.55, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
+  src.connect(f).connect(g).connect(actx.destination); src.start(t);
+  const o = actx.createOscillator(), go = actx.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(55, t + .07);
+  go.gain.setValueAtTime(.35, t); go.gain.exponentialRampToValueAtTime(.0001, t + .08); o.connect(go).connect(actx.destination); o.start(t); o.stop(t + .09);
+}
 // anteprima dell'ufficio dietro le schede iniziali
 camera.position.set(0, 1.8, 2.8); camera.lookAt(0, 1.1, -2); const anteprima = new THREE.Clock(); renderer.setAnimationLoop(() => { for (const m of mixer) m.update(anteprima.getDelta()); luca.userData.fermo(); renderer.render(scene, camera); });
 await new Promise((ok) => { const ov = document.getElementById('ov-entra'); ov.style.display = 'flex';
-  document.getElementById('entra').onclick = () => { ov.style.display = 'none'; VOCE.muted = true; VOCE.src = 'voci/dove.m4a'; VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
+  document.getElementById('entra').onclick = () => { ov.style.display = 'none'; try { actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (x) {} VOCE.muted = true; VOCE.src = 'voci/dove.m4a'; VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
 const scelta = await new Promise((ok) => { const ov = document.getElementById('ov-scelta'); ov.style.display = 'flex';
   ov.querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { ov.style.display = 'none'; ok(b.dataset.io); }); });
 fbq('trackCustom', 'Esperienza3DInizio', { personaggio: scelta });
@@ -389,7 +406,7 @@ const SCENE = {
 const stato = { fase: 'trova', giuste: 0 };
 
 async function incontro() {
-  stato.fase = 'parla'; comandi(false); meta = null; obiettivo('');
+  stato.fase = 'parla'; comandi(false); meta = null; obiettivo(''); segnale.visible = false;
   scena = SCENE.luca; await parla('ciao');
   // ti siedi davanti a Luca
   io.position.set(.2, 0, -.62); io.rotation.y = Math.PI; io.userData.fai('sit'); scena = SCENE.seduto; await pausa(400);
@@ -446,8 +463,8 @@ $('modulo').addEventListener('submit', (e) => {
   fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/e143354b-ca09-4520-bca9-7a04ec3e3be0', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(dopo).catch(dopo);
 });
 
-obiettivo('Trova Luca nel suo ufficio');
-const orologio = new THREE.Clock(), dietro = new THREE.Vector3(), mira = new THREE.Vector3(), guardo = new THREE.Vector3();
+obiettivo('👉 Vai verso Luca');
+let strada = .45; const orologio = new THREE.Clock(), dietro = new THREE.Vector3(), mira = new THREE.Vector3(), guardo = new THREE.Vector3();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(orologio.getDelta(), .05);
   for (const m of mixer) m.update(dt);
@@ -458,12 +475,14 @@ renderer.setAnimationLoop(() => {
   const ang = Math.PI + yawCam, avanti = new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), destra = new THREE.Vector3(-avanti.z, 0, avanti.x);
   // movimento dal joystick e da WASD/frecce, rispetto a dove guardi
   const fw = -joyV.y + ((tasti.w || tasti.arrowup) ? 1 : 0) - ((tasti.s || tasti.arrowdown) ? 1 : 0), sx = joyV.x + ((tasti.d || tasti.arrowright) ? 1 : 0) - ((tasti.a || tasti.arrowleft) ? 1 : 0);
-  const dir = avanti.clone().multiplyScalar(fw).addScaledVector(destra, sx); let cammina = false;
+  const dir = avanti.clone().multiplyScalar(fw).addScaledVector(destra, sx); let cammina = false; const prima = io.position.clone();
   if (bloccato) dir.set(0, 0, 0);
   if (dir.lengthSq() > .02) { meta = null; const l = Math.min(dir.length(), 1); dir.normalize(); dentro(io.position.addScaledVector(dir, 1.5 * l * dt)); cammina = true;
     const r = Math.atan2(dir.x, dir.z); io.rotation.y += Math.atan2(Math.sin(r - io.rotation.y), Math.cos(r - io.rotation.y)) * .2; }
   else if (meta && !bloccato) { dentro(meta); const d = meta.clone().sub(io.position); const l = d.length(); if (l < .05) meta = null; else { d.normalize(); io.position.addScaledVector(d, Math.min(l, 1.4 * dt)); cammina = true; const r = Math.atan2(d.x, d.z); io.rotation.y += Math.atan2(Math.sin(r - io.rotation.y), Math.cos(r - io.rotation.y)) * .2; } }
   if (!bloccato) io.userData.fai(cammina ? 'walk' : 'idle');
+  if (cammina) { strada += io.position.distanceTo(prima); if (strada > .55) { strada = 0; passo(); } } else strada = .45;
+  if (segnale.visible) { const t = orologio.elapsedTime; freccia.position.y = Math.abs(Math.sin(t * 3)) * .18; matS.opacity = matA.opacity = .55 + .45 * Math.abs(Math.sin(t * 4)); anello.scale.setScalar(1 + .15 * Math.sin(t * 4)); }
   if (stato.fase === 'trova' && io.position.distanceTo(luca.position) < 2.7) incontro();
   // camera in terza persona: dietro e sopra il giocatore; lo sguardo alza o abbassa la visuale
   dietro.set(io.position.x - avanti.x * 2.2, 2.0 - pitchCam * .9, io.position.z - avanti.z * 2.2);
