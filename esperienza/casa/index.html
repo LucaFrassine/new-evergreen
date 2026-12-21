@@ -297,6 +297,10 @@ window.__pronto = true; await new Promise((ok) => { $('ov-entra').style.display 
 let scelta = new URLSearchParams(location.search).get('io'); try { if (scelta !== 'uomo' && scelta !== 'donna') scelta = sessionStorage.getItem('eg_io') || localStorage.getItem('eg_io'); } catch (x) {}
 if (scelta !== 'uomo' && scelta !== 'donna') scelta = await new Promise((ok) => { $('ov-scelta').style.display = 'flex'; $('ov-scelta').querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { $('ov-scelta').style.display = 'none'; ok(b.dataset.io); }); });
 try { localStorage.setItem('eg_io', scelta); } catch (x) {}
+// tag su Automato a ogni passo: il contatto è l'id GHL del link nell'email (?c=) oppure l'email lasciata nell'ufficio
+function segna(passo) { let email = lead && lead.email; try { email = email || localStorage.getItem('eg_email'); } catch (x) {} const contatto = new URLSearchParams(location.search).get('c');
+  if (email || contatto) fetch('/api/esperienza', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passo, email, contatto }) }).catch(() => {}); }
+segna('casa');
 fbq('trackCustom', 'CasaInizio', { personaggio: scelta });
 const car = $('carica'); car.querySelector('b').textContent = 'Stai entrando…'; car.style.display = 'flex'; car.style.background = 'rgba(13,16,22,.6)';
 const io = await personaggio(scelta, null); car.style.display = 'none'; io.position.set(.6, 0, 2.4); io.rotation.y = Math.PI; io.userData.fai('idle');
@@ -399,7 +403,7 @@ async function videochiamata() {
     if (primo) stato.giuste++;
   }
   $('call-q').textContent = ''; await marco('v-fatto'); clearInterval(timer); $('ov-call').style.display = 'none';
-  fbq('trackCustom', 'CasaVenditaChiusa', { punteggio: stato.giuste });
+  segna('vendita'); fbq('trackCustom', 'CasaVenditaChiusa', { punteggio: stato.giuste });
   $('vinto-punti').textContent = `Risposte giuste al primo colpo: ${stato.giuste} su ${TURNI.length}.`;
   $('ov-vinto').style.display = 'flex'; await new Promise((ok) => $('continua').onclick = ok); $('ov-vinto').style.display = 'none';
   scena = null; io.position.set(SCR.x - .15, 0, SCR.z + 1.3); guardaVerso(COM); io.userData.fai('idle'); comandi(true);
@@ -433,7 +437,7 @@ function chiudiYT() { if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo()
 async function guardaVideo() {
   stato.fase = 'video'; comandi(false); meta = null; obiettivo(''); punta(null);
   telecomando.visible = false; io.position.set(-1.05, 0, TVZ + .3); io.rotation.y = -Math.PI / 2; io.userData.fai('sit'); scena = SCENE.divano;
-  await luca(BATTUTE.luca.divano); fbq('trackCustom', 'CasaVideoGuida');
+  await luca(BATTUTE.luca.divano); fbq('trackCustom', 'CasaVideoGuida'); segna('video');
   $('esci').style.display = 'block';
   await new Promise((ok) => { fineVideo = ok; $('esci').onclick = ok;
     apriYT(ok).catch(() => { inizioVideo = performance.now(); video = 'finto'; }); });
@@ -442,7 +446,7 @@ async function guardaVideo() {
   luca(BATTUTE.luca.kit); stato.fase = 'kit'; obiettivo('Il Kit è sul tavolino davanti a te'); punta(KIT, .75);
 }
 function apriKit() { stato.fase = 'fine'; obiettivo(''); punta(null); fbq('trackCustom', 'CasaKit'); $('ov-kit').style.display = 'flex'; }
-$('compra').onclick = $('banner-compra').onclick = () => { chiudiYT(); fbq('track', 'InitiateCheckout', { value: 47, currency: 'EUR' }); };
+$('compra').onclick = $('banner-compra').onclick = () => { chiudiYT(); segna('kit'); fbq('track', 'InitiateCheckout', { value: 47, currency: 'EUR' }); };
 $('rivedi').onclick = () => { $('ov-kit').style.display = 'none'; guardaVideo(); };
 
 luca(BATTUTE.luca.inizio); stato.fase = 'pc'; obiettivo('👉 Vai alla scrivania: Marco ti aspetta'); punta(new THREE.Vector3(lap.position.x, 0, lap.position.z), 1.25);

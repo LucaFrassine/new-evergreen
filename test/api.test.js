@@ -77,5 +77,14 @@ const req = (body, query) => ({ method: body ? 'POST' : 'GET', body, query: quer
   assert.deepEqual(JSON.parse(chiamate.filter(c => c.url.endsWith('/contacts/c1/tags') && c.o.method === 'DELETE').at(-1).o.body).tags, ['candidatura-no']);
   r = res(); await require(dir + '/candidatura.js')(req({ ...soloRisposte, contatto: 'zzzzzzzzzzzz' }), r); assert.equal(r.code, 404);
   r = res(); await require(dir + '/candidatura.js')(req(soloRisposte), r); assert.equal(r.code, 400);
+  // esperienza 3D: il tag giusto per ogni passo
+  r = res(); await require(dir + '/esperienza.js')(req({ passo: 'boh', email: 'm@x.it' }), r); assert.equal(r.code, 400);
+  r = res(); await require(dir + '/esperienza.js')(req({ passo: 'casa', contatto: 'c1abcdefghijk' }), r); assert.equal(r.code, 200);
+  assert.deepEqual(JSON.parse(chiamate.filter(c => c.url.endsWith('/contacts/c1/tags')).at(-1).o.body).tags, ['esperienza-casa']);
+  r = res(); await require(dir + '/esperienza.js')(req({ passo: 'kit', email: 'm@x.it' }), r); assert.equal(r.code, 200);
+  assert.deepEqual(JSON.parse(chiamate.filter(c => c.url.endsWith('/contacts/c1/tags')).at(-1).o.body).tags, ['esperienza-click-kit']);
+  r = res(); await require(dir + '/esperienza.js')(req({ passo: 'video', email: 'nuovo@x.it' }), r); assert.equal(r.code, 404);
+  r = res(); await require(dir + '/esperienza.js')(req({ passo: 'optin', email: 'nuovo@x.it', nome: 'Mario' }), r); assert.equal(r.body.creato, true);
+  assert.deepEqual(JSON.parse(chiamate.filter(c => c.url.endsWith('/contacts/') && c.o.method === 'POST').at(-1).o.body).tags, ['esperienza-3d']);
   console.log('tutte le prove superate');
 })().catch(e => { console.error('PROVA FALLITA', e); process.exit(1); });

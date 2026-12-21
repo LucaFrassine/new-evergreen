@@ -475,8 +475,10 @@ $('modulo').addEventListener('submit', (e) => {
   try { sessionStorage.setItem('eg_lead', JSON.stringify({ name: nome, email, phone: tel })); } catch (x) {}
   try { sessionStorage.setItem('eg_io', scelta); } catch (x) {}
   // dopo i dati si entra nella seconda simulazione: casa tua, videochiamata con Marco, video-guida sulla TV, Kit
-  try { localStorage.setItem('eg_nome', nome); } catch (x) {}
-  const dopo = () => { const u = new URLSearchParams(location.search); u.set('io', scelta); location.href = '../casa/?' + u; };
+  try { localStorage.setItem('eg_nome', nome); localStorage.setItem('eg_email', email); } catch (x) {}
+  // tag esperienza-3d su Automato: keepalive, così la richiesta finisce anche mentre si passa alla casa
+  const dopo = () => { fetch('/api/esperienza', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passo: 'optin', email, nome }) }).catch(() => {});
+    const u = new URLSearchParams(location.search); u.set('io', scelta); location.href = '../casa/?' + u; };
   // stesso webhook della landing: il workflow GHL crea il lead e manda il Lead a Meta
   fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/e143354b-ca09-4520-bca9-7a04ec3e3be0', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(dopo).catch(dopo);
 });
