@@ -21,8 +21,12 @@ canvas{display:block}
 #aiuto{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.6);padding:4px 10px;border-radius:999px;font-weight:600;font-size:10.5px;opacity:.85;white-space:nowrap;z-index:20}
 #obiettivo{position:fixed;top:50px;left:50%;transform:translateX(-50%);background:#f0b35b;color:#15171b;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;display:none;white-space:nowrap;top:38px;font-size:16px;padding:9px 18px;box-shadow:0 0 0 0 rgba(240,179,91,.7);animation:pulsa 1.4s infinite}
 @keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(240,179,91,.75)}70%{box-shadow:0 0 0 14px rgba(240,179,91,0)}100%{box-shadow:0 0 0 0 rgba(240,179,91,0)}}
-#sub{position:fixed;left:50%;bottom:20px;z-index:45!important;transform:translateX(-50%);width:min(640px,92vw);background:rgba(10,12,16,.85);border-radius:14px;padding:12px 16px;font-size:17px;line-height:1.4;z-index:26;display:none}
+#sub{position:fixed;left:50%;bottom:12px;z-index:45!important;transform:translateX(-50%);width:min(520px,90vw);background:rgba(10,12,16,.78);border-radius:10px;padding:7px 12px;font-size:13.5px;line-height:1.35;z-index:26;display:none}
 #sub b{color:#f0b35b;margin-right:6px}
+#bolla{position:fixed;z-index:30;display:none;transform:translate(-50%,-100%);flex-direction:column;gap:8px;align-items:stretch;width:max-content;max-width:88vw}
+#bolla button{font:700 15px Barlow,system-ui,sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#bolla .si{background:#f0b35b;color:#15171b;animation:pulsa 1.4s infinite}
+#bolla .no{background:rgba(255,255,255,.88);color:#444;font-weight:600;font-size:13px;padding:8px 16px}
 .ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:40;background:rgba(6,8,12,.55);padding:16px;box-sizing:border-box}
 .card{background:#fff;color:#15171b;border-radius:18px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto;box-sizing:border-box}
 .card h1,.card h2{font:800 32px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 10px}.card h1 span,.card h2 span{color:#C8102E;display:block}
@@ -57,6 +61,7 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
 <div id="aiuto">Joystick o WASD per muoverti · «Guarda», trascina o Q/E per girarti</div>
 <div id="obiettivo"></div>
 <div id="sub"><b></b><span></span></div>
+<div id="bolla"><button class="si" id="si-approfondisco">Sì, voglio la video-guida</button><button class="no" id="no-per-ora">No, non voglio la video-guida</button></div>
 <div id="tel"><div class="av">M</div><b>Marco</b><br><small id="tel-stato">Chiamata in corso</small></div>
 <div class="ov" id="ov-entra"><div class="card">
   <h1>Prova per 4 minuti <span>il lavoro di venditore da remoto</span></h1>
@@ -75,16 +80,10 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
   <div class="crm-tab"><b>Da chiamare</b><i>Appuntamenti</i><i>Clienti</i></div>
   <div class="crm-body"><div class="crm-q" id="crm-q"></div><div id="crm-righe"></div></div>
 </div></div></div>
-<div class="ov" id="ov-domanda"><div class="card">
-  <p style="font-weight:700;color:#C8102E;margin-bottom:4px">Luca ti chiede:</p>
-  <h2>Ti interessa <span>approfondire?</span></h2>
-  <p>In questo momento la video-guida per diventare venditore da remoto è <b>gratis</b>. Dentro c'è il passo dopo: la videochiamata con Marco, dove si chiude la vendita.</p>
-  <button class="btn" id="si-approfondisco">Sì, mi interessa</button>
-  <button class="btn alt" id="no-per-ora" style="border:0;font-weight:600;font-size:14px;color:#777">No, per ora no</button>
-</div></div>
 <div class="ov" id="ov-fine"><div class="card">
   <h2 id="fine-tit">Dove ti mando <span>la video-guida?</span></h2>
-  <ul class="lista"><li>cosa succede nella videochiamata con Marco, dove si chiude la vendita</li><li>chi ti paga e come funziona la provvigione</li><li>quante ore servono, anche se hai già un lavoro</li><li>cosa dice il tuo contratto di lavoro</li></ul>
+  <p style="margin:0 0 8px">Con la video-guida vivi il passo dopo: <b>la videochiamata con Marco, dove si chiude la vendita</b>. Dentro trovi anche:</p>
+  <ul class="lista"><li>chi ti paga e come funziona la provvigione</li><li>quante ore servono, anche se hai già un lavoro</li><li>cosa dice il tuo contratto di lavoro</li></ul>
   <form id="modulo" novalidate>
     <input type="text" id="nome" placeholder="Nome e cognome" autocomplete="name">
     <input type="email" id="email" placeholder="Email" autocomplete="email">
@@ -436,11 +435,11 @@ async function chiamata() {
   // finale (Cialdini: un piccolo sì prima dei dati; Brunson/Halbert: il dono arriva al picco, con un anello aperto su Marco)
   scena = SCENE.finale; obiettivo(''); await parla('fine'); await parla('approfondire');
   fbq('trackCustom', 'Esperienza3DFine', { punteggio: stato.giuste });
-  $('ov-domanda').style.display = 'flex';
+  $('bolla').style.display = 'flex';
 }
-$('si-approfondisco').onclick = async () => { $('ov-domanda').style.display = 'none'; fbq('trackCustom', 'Esperienza3DSi');
+$('si-approfondisco').onclick = async () => { $('bolla').style.display = 'none'; fbq('trackCustom', 'Esperienza3DSi');
   $('fine-tit').innerHTML = 'Dove ti mando <span>la video-guida?</span>'; $('ov-fine').style.display = 'flex'; parla('dove'); };
-$('no-per-ora').onclick = async () => { $('ov-domanda').style.display = 'none';
+$('no-per-ora').onclick = async () => { $('bolla').style.display = 'none';
   $('fine-tit').innerHTML = 'Se cambi idea, <span>la video-guida è qui</span>'; await parla('no'); $('ov-fine').style.display = 'flex'; };
 
 function telefonoValido(v) { v = v.replace(/[\s.\-()]/g, ''); if (/^3\d{8,9}$/.test(v)) v = '+39' + v; else if (/^0039/.test(v)) v = '+' + v.slice(2); return /^\+\d{9,14}$/.test(v) ? v : ''; }
@@ -489,6 +488,8 @@ renderer.setAnimationLoop(() => {
   dietro.x = THREE.MathUtils.clamp(dietro.x, -W / 2 + .2, W / 2 - .2); dietro.z = THREE.MathUtils.clamp(dietro.z, -D / 2 + .2, D / 2 - .2);
   if (scena) { camera.position.lerp(scena[0], .06); guardo.lerp(scena[1], .08); camera.lookAt(guardo); }
   else { camera.position.lerp(dietro, .1); mira.set(io.position.x + avanti.x * 1.5, 1.3 + pitchCam * 1.6, io.position.z + avanti.z * 1.5); guardo.copy(mira); camera.lookAt(mira); }
+  if ($('bolla').style.display === 'flex') { const v = new THREE.Vector3(luca.position.x, 1.6, luca.position.z).project(camera), h = $('bolla').offsetHeight, w = $('bolla').offsetWidth;
+    $('bolla').style.left = THREE.MathUtils.clamp((v.x + 1) / 2 * innerWidth, w / 2 + 8, innerWidth - w / 2 - 8) + 'px'; $('bolla').style.top = THREE.MathUtils.clamp((1 - v.y) / 2 * innerHeight, h + 8, innerHeight - 90) + 'px'; }
   renderer.render(scene, camera);
 });
 </script>
