@@ -54,6 +54,15 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
 .riga small{display:block;color:#666;font-size:12px}.tag{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
 .tag.v{background:#dff3e4;color:#1f7a3a}.tag.g{background:#eceef2;color:#555}.tag.r{background:#fde2e2;color:#b3261e}.tag.b{background:#e3ebff;color:#1d3f8a}
 </style>
+<script>
+// spia per i telefoni: se qualcosa si rompe o si blocca, lo scrive a schermo (così basta uno screenshot per capire dove)
+(function () { const fasi = []; window.__fase = (f) => fasi.push(f + ' ' + Math.round(performance.now() / 100) / 10 + 's');
+  const mostra = (t) => { let d = document.getElementById('spia'); if (!d) { d = document.createElement('div'); d.id = 'spia'; d.style.cssText = 'position:fixed;left:8px;right:8px;top:60px;z-index:999;background:#fff;color:#000;font:12px/1.35 monospace;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-word'; document.body.appendChild(d); } d.textContent += t + '\n'; };
+  addEventListener('error', (e) => mostra('ERRORE: ' + (e.message || e.target && (e.target.src || e.target.href) || '?') + (e.lineno ? ' riga ' + e.lineno : '') + '\nfasi: ' + fasi.join(' > ')), true);
+  addEventListener('unhandledrejection', (e) => mostra('ERRORE: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason) + '\nfasi: ' + fasi.join(' > ')));
+  setTimeout(() => { if (!window.__pronto) mostra('BLOCCATO dopo 30 s\nfasi: ' + fasi.join(' > ') + '\n' + navigator.userAgent); }, 30000);
+})();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -104,13 +113,14 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
 
 <div id="joy"><b>Muoviti</b><i></i></div><div id="look"><b>Guarda</b><i></i></div>
 <script type="module">
+__fase('modulo');
 // Ufficio moderno di Luca con vista su Milano; personaggi Mixamo; arredi in parte CC0 di Poly Haven, in parte costruiti qui.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // i testi sulle texture vanno disegnati con i font già caricati, altrimenti escono con un font di sistema
-await Promise.all(['500 30px Barlow', '600 30px Barlow', '700 30px Barlow', 'italic 500 30px Barlow', '800 30px "Barlow Condensed"'].map((f) => document.fonts.load(f))).catch(() => {});
+await Promise.all(['500 30px Barlow', '600 30px Barlow', '700 30px Barlow', 'italic 500 30px Barlow', '800 30px "Barlow Condensed"'].map((f) => document.fonts.load(f))).catch(() => {}); __fase('font');
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -298,7 +308,7 @@ async function personaggio(nome, dati) {
     tel.position.set(0, .09 * k, .03 * k); tel.rotation.set(0, 0, 0); o.userData.telefono = tel; }
   scene.add(o); return o;
 }
-const luca = await personaggio('luca'); luca.position.set(.2, 0, -2.38); luca.userData.fai('sit');
+__fase('arredi'); const luca = await personaggio('luca'); __fase('luca'); luca.position.set(.2, 0, -2.38); luca.userData.fai('sit');
 // segnale che lampeggia sopra Luca finché non lo raggiungi: freccia che rimbalza e anello a terra
 const segnale = new THREE.Group(), matS = new THREE.MeshBasicMaterial({ color: '#f0b35b', transparent: true, depthTest: false }), matA = new THREE.MeshBasicMaterial({ color: '#f0b35b', transparent: true });
 const freccia = new THREE.Mesh(new THREE.ConeGeometry(.12, .24, 24), matS); freccia.rotation.x = Math.PI; freccia.renderOrder = 9; segnale.add(freccia);
@@ -326,7 +336,7 @@ function passo() {
 }
 // anteprima dell'ufficio dietro le schede iniziali
 camera.position.set(0, 1.8, 2.8); camera.lookAt(0, 1.1, -2); const anteprima = new THREE.Clock(); renderer.setAnimationLoop(() => { for (const m of mixer) m.update(anteprima.getDelta()); luca.userData.fermo(); renderer.render(scene, camera); });
-await new Promise((ok) => { const ov = document.getElementById('ov-entra'); ov.style.display = 'flex';
+__fase('scheda'); window.__pronto = true; await new Promise((ok) => { const ov = document.getElementById('ov-entra'); ov.style.display = 'flex';
   document.getElementById('entra').onclick = () => { ov.style.display = 'none'; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (x) {} VOCE.muted = true; VOCE.src = 'voci/dove.m4a'; VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
 const scelta = await new Promise((ok) => { const ov = document.getElementById('ov-scelta'); ov.style.display = 'flex';
   ov.querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { ov.style.display = 'none'; ok(b.dataset.io); }); });
