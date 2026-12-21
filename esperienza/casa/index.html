@@ -64,6 +64,10 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
 .meet-q{color:#fff;font-weight:700;margin:12px 4px 2px;font-size:15px}
 .meet .opz{background:#f7f6f2}
 #tv-yt{position:fixed;z-index:45;display:none;background:#000;box-shadow:0 0 0 2px #111}#tv-yt iframe{width:100%;height:100%;border:0;display:block}
+#banner-kit{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:47;display:none;align-items:center;gap:12px;background:rgba(255,255,255,.96);border-radius:14px;padding:10px 12px 10px 16px;font:500 14px Barlow;color:#15171b;box-shadow:0 8px 30px rgba(0,0,0,.35);width:max-content;max-width:94vw;animation:sale .4s ease-out}
+#banner-kit a{background:#C8102E;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;white-space:nowrap}
+@media (max-width:640px){#banner-kit{flex-direction:column;text-align:center;gap:8px}}
+@keyframes sale{from{opacity:0;transform:translate(-50%,20px)}}
 #esci{position:fixed;top:12px;right:12px;z-index:46;display:none;border:0;border-radius:999px;padding:8px 14px;font:700 13px Barlow;background:rgba(255,255,255,.9);cursor:pointer}
 .prezzo{font:800 44px "Barlow Condensed";color:#C8102E;margin:4px 0 6px}
 </style>
@@ -76,6 +80,7 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
 <div id="sub"><b></b><span></span></div>
 <button id="esci">Salta il video ›</button>
 <div id="tv-yt"><div id="tv-player"></div></div>
+<div id="banner-kit"><span><b>Kit Seconda Entrata</b> · le parole esatte per le tue prime telefonate · 47 €</span><a id="banner-compra" href="../../checkout.html">Voglio il Kit Seconda Entrata ›</a></div>
 <div class="ov" id="ov-entra"><div class="card">
   <h1><span id="ciao-nome">Fatto!</span> Seconda prova: la videochiamata</h1>
   <p>Al telefono hai fissato l'appuntamento con Marco. Ora sei a casa tua, è sera: Marco ti aspetta in videochiamata sul portatile. <b>Chiudi la vendita</b>, poi mettiti sul divano e guarda la video-guida.</p>
@@ -104,18 +109,18 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
   <h2>Il Kit <span>Seconda Entrata</span></h2>
   <p>Manuale «Da Zero a Venditore» + Script del Primo Approccio: le parole esatte per aprire la telefonata, sia con chi non ti conosce sia con chi ha già prenotato.</p>
   <div class="prezzo">47 €</div>
-  <a class="btn" id="compra" href="../../checkout.html">Prendi il Kit</a>
+  <a class="btn" id="compra" href="../../checkout.html">Voglio il Kit Seconda Entrata</a>
   <a class="btn alt" href="../../candidatura.html">Fai il provino con Luca</a>
   <button class="btn alt" id="rivedi" style="border:0;font-size:14px;color:#777">Rivedi la video-guida</button>
 </div></div>
 <div id="joy"><b>Muoviti</b><i></i></div><div id="look"><b>Guarda</b><i></i></div>
 <script type="module">
-// Seconda simulazione (pagina dopo l'opt-in dell'ufficio): casa del giocatore con TV, divano, comodino col telecomando, scrivania con portatile e Kit.
+// Seconda simulazione (pagina dopo l'opt-in dell'ufficio): casa del giocatore con TV, divano, comodino col telecomando, tavolino col Kit, scrivania con portatile.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 // shortcut: la video-guida vera non c'è ancora; quando c'è, metti qui il percorso del file mp4 e sulla TV parte quello al posto del video finto
-const YT_ID = 'lxrLGlw3UNQ'; // la video-guida vera su YouTube: si apre sopra lo schermo della TV
+const YT_ID = 'lxrLGlw3UNQ', BANNER_KIT_DA = 380; // 6:20: nel video il Kit arriva a 6:24 e a 7:21 dici «sotto questo video trovi il pulsante» // la video-guida vera su YouTube: si apre sopra lo schermo della TV
 // i testi sulle texture vanno disegnati con i font già caricati, altrimenti escono con un font di sistema
 await Promise.all(['500 30px Barlow', '600 30px Barlow', '700 30px Barlow', 'italic 500 30px Barlow', '800 30px "Barlow Condensed"'].map((f) => document.fonts.load(f))).catch(() => {});
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -218,12 +223,12 @@ const lb = new THREE.Mesh(new THREE.BoxGeometry(.34, .015, .24), alu); lb.positi
 const lc = new THREE.Mesh(new THREE.BoxGeometry(.34, .23, .01), alu); lc.position.set(0, .12, -.12); lc.rotation.x = -.2; lc.castShadow = true; lap.add(lc);
 const lapTex = tela(512, 340, (g) => { g.fillStyle = '#2a2e36'; g.fillRect(0, 0, 512, 340); g.fillStyle = '#3d6fb6'; g.beginPath(); g.arc(256, 150, 60, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '800 60px Barlow'; g.textAlign = 'center'; g.fillText('M', 256, 172); g.font = '600 26px Barlow'; g.fillText('Marco · in attesa', 256, 270); });
 const ls = new THREE.Mesh(new THREE.PlaneGeometry(.31, .2), new THREE.MeshBasicMaterial({ map: lapTex })); ls.position.z = .006; lc.add(ls);
-// il Kit: un manuale con la copertina, appoggiato accanto al portatile
+// il Kit: un manuale con la copertina, appoggiato sul tavolino davanti al divano
 const copertina = tela(420, 560, (g, w, h) => { g.fillStyle = '#15171b'; g.fillRect(0, 0, w, h); g.fillStyle = '#C8102E'; g.fillRect(30, 40, 60, 8);
   g.fillStyle = '#fff'; g.font = '800 70px "Barlow Condensed"'; ['KIT', 'SECONDA', 'ENTRATA'].forEach((t, i) => g.fillText(t, 30, 130 + i * 70));
   g.fillStyle = '#f0b35b'; g.font = '600 26px Barlow'; g.fillText('Da Zero a Venditore', 30, 400); g.fillText('+ Script del Primo Approccio', 30, 436); });
-const KIT = new THREE.Vector3(SCR.x + .55, .8, SCR.z + .05);
-const kit = new THREE.Mesh(new THREE.BoxGeometry(.24, .035, .32), [nero, nero, new THREE.MeshStandardMaterial({ map: copertina, roughness: .6 }), nero, nero, nero]); kit.position.copy(KIT); kit.rotation.y = -.25; kit.castShadow = true; scene.add(kit);
+const KIT = new THREE.Vector3(-2.2, .41, TVZ + .1); // sul tavolino davanti al divano (piano a 0,39 m)
+const kit = new THREE.Mesh(new THREE.BoxGeometry(.24, .035, .32), [nero, nero, new THREE.MeshStandardMaterial({ map: copertina, roughness: .6 }), nero, nero, nero]); kit.position.copy(KIT); kit.rotation.y = Math.PI / 2 + .3; kit.castShadow = true; scene.add(kit);
 metti('modern_arm_chair_01', SCR.x - .15, 0, SCR.z + .75, Math.PI);
 metti('desk_lamp_arm_01', SCR.x - .75, .78, SCR.z - .2, .6);
 // lampada da terra accanto al divano e piante
@@ -262,7 +267,7 @@ let actx = null, passiOut = null, piede = 0; const rumore = [];
 function passo() {
   if (!actx || actx.state !== 'running') return;
   if (!rumore.length) for (let k = 0; k < 3; k++) { const b = actx.createBuffer(1, actx.sampleRate * .09, actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4); rumore.push(b); }
-  if (!passiOut) { const c = actx.createDynamicsCompressor(); c.threshold.value = -20; c.ratio.value = 6; passiOut = actx.createGain(); passiOut.gain.value = 5; passiOut.connect(c).connect(actx.destination); }
+  if (!passiOut) { const c = actx.createDynamicsCompressor(); c.threshold.value = -20; c.ratio.value = 6; passiOut = actx.createGain(); passiOut.gain.value = 2; passiOut.connect(c).connect(actx.destination); }
   const t = actx.currentTime, v = .85 + Math.random() * .3; piede ^= 1;
   const colpo = (quando, freq, q, vol, dur) => { const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
     s.buffer = rumore[Math.floor(Math.random() * 3)]; s.playbackRate.value = .9 + Math.random() * .25; f.type = 'bandpass'; f.frequency.value = freq * (.9 + Math.random() * .2); f.Q.value = q;
@@ -414,11 +419,11 @@ async function guardaVideo() {
   await new Promise((ok) => { fineVideo = ok; $('esci').onclick = ok;
     apriYT(ok).catch(() => { inizioVideo = performance.now(); video = 'finto'; }); });
   chiudiYT(); video = null; fineVideo = null; $('esci').style.display = 'none'; tvSpenta('Grazie per aver guardato');
-  scena = null; io.position.set(-.1, 0, TVZ + .3); guardaVerso(KIT); io.userData.fai('idle'); comandi(true); telecomando.visible = true;
-  luca(BATTUTE.luca.kit); stato.fase = 'kit'; obiettivo('Vai alla scrivania: c\'è il Kit'); punta(KIT, 1.15);
+  scena = null; $('banner-kit').style.display = 'none'; io.position.set(-2.95, 0, TVZ + 2.05); guardaVerso(KIT); io.userData.fai('idle'); comandi(true); telecomando.visible = true;
+  luca(BATTUTE.luca.kit); stato.fase = 'kit'; obiettivo('Il Kit è sul tavolino davanti a te'); punta(KIT, .75);
 }
 function apriKit() { stato.fase = 'fine'; obiettivo(''); punta(null); fbq('trackCustom', 'CasaKit'); $('ov-kit').style.display = 'flex'; }
-$('compra').onclick = () => fbq('track', 'InitiateCheckout', { value: 47, currency: 'EUR' });
+$('compra').onclick = $('banner-compra').onclick = () => { chiudiYT(); fbq('track', 'InitiateCheckout', { value: 47, currency: 'EUR' }); };
 $('rivedi').onclick = () => { $('ov-kit').style.display = 'none'; guardaVideo(); };
 
 luca(BATTUTE.luca.inizio); stato.fase = 'pc'; obiettivo('👉 Vai alla scrivania: Marco ti aspetta'); punta(new THREE.Vector3(lap.position.x, 0, lap.position.z), 1.25);
@@ -444,9 +449,9 @@ renderer.setAnimationLoop(() => {
   if (bersaglio) { const t = orologio.elapsedTime; freccia.position.set(bersaglio.x, freccia.userData.y + Math.abs(Math.sin(t * 3)) * .15, bersaglio.z); matS.opacity = .55 + .45 * Math.abs(Math.sin(t * 4)); }
   if (stato.fase === 'pc' && vicino(new THREE.Vector3(SCR.x - .15, 0, SCR.z + .75), 1.0)) videochiamata();
   if (stato.fase === 'tele' && vicino(COM, 1.0)) guardaVideo();
-  if (stato.fase === 'kit' && vicino(new THREE.Vector3(KIT.x, 0, SCR.z + .7), 1.0)) apriKit();
+  if (stato.fase === 'kit' && vicino(new THREE.Vector3(KIT.x, 0, KIT.z), .95)) apriKit();
   if (video === 'finto' && disegnaVideo() && fineVideo) fineVideo();
-  if (video === 'yt') piazzaYT();
+  if (video === 'yt') { piazzaYT(); if (ytPlayer && ytPlayer.getCurrentTime && ytPlayer.getCurrentTime() >= BANNER_KIT_DA && $('banner-kit').style.display !== 'flex') $('banner-kit').style.display = 'flex'; }
   dietro.set(io.position.x - avanti.x * 2.2, 2.0 - pitchCam * .9, io.position.z - avanti.z * 2.2);
   dietro.x = THREE.MathUtils.clamp(dietro.x, -W / 2 + .2, W / 2 - .2); dietro.z = THREE.MathUtils.clamp(dietro.z, -D / 2 + .2, D / 2 - .2);
   if (scena) { camera.position.lerp(scena[0], .06); guardo.lerp(scena[1], .08); camera.lookAt(guardo); }

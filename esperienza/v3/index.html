@@ -314,7 +314,7 @@ let actx = null, passiOut = null, piede = 0; const rumore = [];
 function passo() {
   if (!actx || actx.state !== 'running') return;
   if (!rumore.length) for (let k = 0; k < 3; k++) { const b = actx.createBuffer(1, actx.sampleRate * .09, actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4); rumore.push(b); }
-  if (!passiOut) { const c = actx.createDynamicsCompressor(); c.threshold.value = -20; c.ratio.value = 6; passiOut = actx.createGain(); passiOut.gain.value = 5; passiOut.connect(c).connect(actx.destination); }
+  if (!passiOut) { const c = actx.createDynamicsCompressor(); c.threshold.value = -20; c.ratio.value = 6; passiOut = actx.createGain(); passiOut.gain.value = 2; passiOut.connect(c).connect(actx.destination); }
   const t = actx.currentTime, v = .85 + Math.random() * .3; piede ^= 1;
   const colpo = (quando, freq, q, vol, dur) => { const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
     s.buffer = rumore[Math.floor(Math.random() * 3)]; s.playbackRate.value = .9 + Math.random() * .25; f.type = 'bandpass'; f.frequency.value = freq * (.9 + Math.random() * .2); f.Q.value = q;

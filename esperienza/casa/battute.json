@@ -1,20 +1,20 @@
 {
- "_nota": "Marco: voce ElevenLabs (file in voci/). Luca: per ora solo testo, in cuffia; da registrare con la sua voce.",
- "marco": {
-  "v-ciao": "Ciao! Eccomi, ti sento bene. Allora, dimmi pure.",
-  "v-venerdi": "Guarda, venerdì ho avuto una call con i colleghi inglesi e ho capito la metà. Mi sono sentito un po' in imbarazzo.",
-  "v-rischio": "Che lo diano a un altro. È una promozione, sono quasi quattrocento euro in più al mese. E alla mia età non mi ricapita.",
-  "v-vediamo": "Sì, fammi vedere.",
-  "v-quanto": "Ok, mi piace. E quanto costa?",
-  "v-pensare": "Mmh. Mi sembra giusto, però ci devo pensare. Magari ne parlo con mia moglie.",
-  "v-moglie": "Mi chiederà se ce la faccio con il lavoro. Però con le lezioni la sera... sì, ce la faccio. Ok, dai, partiamo.",
-  "v-fatto": "Fatto, ho pagato. Grazie, davvero. Martedì sera ci sono."
- },
- "luca": {
-  "inizio": "Bravo, ce l'hai fatta. Questa è casa tua. Sulla scrivania c'è il portatile: Marco ti aspetta in videochiamata. Io ti seguo in cuffia.",
-  "seduto": "Ricordati: prima fai parlare lui, poi presenti. Il prezzo arriva solo alla fine.",
-  "chiusa": "Hai chiuso la tua prima vendita. Hai visto? Domande giuste, nell'ordine giusto. Adesso prendi il telecomando sul comodino e guarda la video-guida: ti spiego come si fa davvero.",
-  "divano": "Mettiti comodo. Questa è la video-guida.",
-  "kit": "Ultima cosa: sulla scrivania c'è il Kit. Dentro ci sono le parole esatte per aprire le telefonate."
- }
+  "_nota": "Marco: voce ElevenLabs (file in voci/). Luca: per ora solo testo, in cuffia; da registrare con la sua voce.",
+  "marco": {
+    "v-ciao": "Ciao! Eccomi, ti sento bene. Allora, dimmi pure.",
+    "v-venerdi": "Guarda, venerdì ho avuto una call con i colleghi inglesi e ho capito la metà. Mi sono sentito un po' in imbarazzo.",
+    "v-rischio": "Che lo diano a un altro. È una promozione, sono quasi quattrocento euro in più al mese. E alla mia età non mi ricapita.",
+    "v-vediamo": "Sì, fammi vedere.",
+    "v-quanto": "Ok, mi piace. E quanto costa?",
+    "v-pensare": "Mmh. Mi sembra giusto, però ci devo pensare. Magari ne parlo con mia moglie.",
+    "v-moglie": "Mi chiederà se ce la faccio con il lavoro. Però con le lezioni la sera... sì, ce la faccio. Ok, dai, partiamo.",
+    "v-fatto": "Fatto, ho pagato. Grazie, davvero. Martedì sera ci sono."
+  },
+  "luca": {
+    "inizio": "Bravo, ce l'hai fatta. Questa è casa tua. Sulla scrivania c'è il portatile: Marco ti aspetta in videochiamata. Io ti seguo in cuffia.",
+    "seduto": "Ricordati: prima fai parlare lui, poi presenti. Il prezzo arriva solo alla fine.",
+    "chiusa": "Hai chiuso la tua prima vendita. Hai visto? Domande giuste, nell'ordine giusto. Adesso prendi il telecomando sul comodino e guarda la video-guida: ti spiego come si fa davvero.",
+    "divano": "Mettiti comodo. Questa è la video-guida.",
+    "kit": "Ultima cosa: davanti a te, sul tavolino, c'è il Kit. Dentro ci sono le parole esatte per aprire le telefonate."
+  }
 }
