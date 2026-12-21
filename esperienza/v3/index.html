@@ -457,7 +457,9 @@ $('modulo').addEventListener('submit', (e) => {
     utm_content: q.get('utm_content') || '', utm_term: q.get('utm_term') || '', fbclid: q.get('fbclid') || '', fbp: ck('_fbp'), fbc: ck('_fbc'),
     punteggio: String(stato.giuste) };
   try { sessionStorage.setItem('eg_lead', JSON.stringify({ name: nome, email, phone: tel })); } catch (x) {}
-  const dopo = () => { $('ov-fine').style.display = 'none'; $('dopo-nome').textContent = parti[0]; $('ov-dopo').style.display = 'flex'; };
+  try { sessionStorage.setItem('eg_io', scelta); } catch (x) {}
+  // dopo i dati si entra nella seconda simulazione: casa tua, videochiamata con Marco, video-guida sulla TV, Kit
+  const dopo = () => { location.href = '../casa/' + location.search; };
   // stesso webhook della landing: il workflow GHL crea il lead e manda il Lead a Meta
   fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/e143354b-ca09-4520-bca9-7a04ec3e3be0', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(dopo).catch(dopo);
 });
