@@ -608,8 +608,10 @@ function optin(e, k){
   try { sessionStorage.setItem('eg_lead', JSON.stringify({ name: name, email: email, phone: phone })); } catch (err) {}
   // Percorso nuovo di gennaio (domande → video → Kit): per ora solo in prova, aprendo la landing con ?percorso=nuovo.
   function avanti(){ window.location.href = PERCORSO_NUOVO ? 'domande.html' : 'thankyou.html'; }
-  // Lo stesso webhook della pagina di prima: il workflow GHL crea il lead e manda il Lead a Meta (API di conversione).
-  fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/e143354b-ca09-4520-bca9-7a04ec3e3be0', {
+  // Webhook del workflow «Gennaio – Iscrizione dalla landing»: crea il contatto, tag optin-evergreen1, opportunità in «Gennaio 2027».
+  // Lead a Meta dal sito (API Conversions), il contatto lo crea il webhook di Automato
+  fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function(){});
+  fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/92f62f62-b506-45bf-a6c8-be4543e5b6b0', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
   }).then(avanti).catch(avanti);
   return false;

@@ -647,8 +647,10 @@ function submitLeadForm(e) {
 
   function showThankyou() { window.location.href = 'grazie.html'; }
 
-  // L'evento "Lead" a Meta lo manda il workflow di GoHighLevel (API di conversione): qui non lo ripetiamo.
-  fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/e143354b-ca09-4520-bca9-7a04ec3e3be0', {
+  // L'evento "Lead" a Meta lo manda /api/lead (API Conversions), non il pixel: niente doppio conteggio.
+  // Lead a Meta dal sito (API Conversions), il contatto lo crea il webhook di Automato
+  fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function(){});
+  fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/92f62f62-b506-45bf-a6c8-be4543e5b6b0', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
