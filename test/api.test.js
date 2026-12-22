@@ -91,5 +91,12 @@ const req = (body, query) => ({ method: body ? 'POST' : 'GET', body, query: quer
   r = res(); await require(dir + '/esperienza.js')(req({ passo: 'video', email: 'nuovo@x.it' }), r); assert.equal(r.code, 404);
   r = res(); await require(dir + '/esperienza.js')(req({ passo: 'optin', email: 'nuovo@x.it', nome: 'Mario' }), r); assert.equal(r.body.creato, true);
   assert.deepEqual(JSON.parse(chiamate.filter(c => c.url.endsWith('/contacts/') && c.o.method === 'POST').at(-1).o.body).tags, ['esperienza-3d']);
+  // quiz: dati non validi, contatto esistente (campi poi tag, telefono non toccato), contatto nuovo con il link deciso dal server
+  r = res(); await require(dir + '/quiz.js')(req({ nome: 'Mario', email: 'm@x.it', whatsapp: '123', esito: 'kit' }), r); assert.equal(r.code, 400);
+  r = res(); await require(dir + '/quiz.js')(req({ nome: 'Mario', email: 'm@x.it', whatsapp: '333 1234567', esito: 'chiamata', blocco: 'b' }), r); assert.equal(r.code, 200);
+  assert.deepEqual(JSON.parse(chiamate.filter(c => c.url.endsWith('/contacts/c1/tags')).at(-1).o.body).tags, ['optin-quiz', 'quiz-chiamata']);
+  r = res(); await require(dir + '/quiz.js')(req({ nome: 'Anna', email: 'nuovo@x.it', whatsapp: '3331234567', esito: 'gratis', link: 'https://male.it' }), r); assert.equal(r.code, 200);
+  const q = JSON.parse(chiamate.filter(c => c.url.endsWith('/contacts/') && c.o.method === 'POST').at(-1).o.body);
+  assert.equal(q.phone, '+393331234567'); assert(q.customFields.some(f => f.field_value === 'https://youtu.be/MEFPuR38Dkc'));
   console.log('tutte le prove superate');
 })().catch(e => { console.error('PROVA FALLITA', e); process.exit(1); });
