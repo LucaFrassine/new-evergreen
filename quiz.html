@@ -84,15 +84,16 @@
     <div class="eyebrow">Test completato</div>
     <h1 class="dom"><span id="pNome"></span>, il tuo piano è pronto.</h1>
     <p class="perche">Dove te lo mando?</p>
-    <form id="fWa">
-      <label for="wa"><b>Il tuo WhatsApp</b> <span class="muted">(il piano arriva qui)</span></label>
-      <input class="campo" id="wa" type="tel" autocomplete="tel" placeholder="Es. 333 123 4567" required>
-      <div class="errore" id="eWa">Scrivi un numero di cellulare valido.</div>
+    <!-- Prima l'email (passo più facile: chi si ferma qui resta nelle email), poi WhatsApp. Come Hormozi e Cardone. -->
+    <form id="fMail">
+      <label for="mail"><b>La tua email</b> <span class="muted">(il piano arriva qui)</span></label>
+      <input class="campo" id="mail" type="email" autocomplete="email" placeholder="nome@esempio.it" required>
       <button class="btn" type="submit">Continua →</button>
     </form>
-    <form id="fMail" style="display:none">
-      <label for="mail"><b>La tua email</b> <span class="muted">(per la copia da conservare)</span></label>
-      <input class="campo" id="mail" type="email" autocomplete="email" placeholder="nome@esempio.it" required>
+    <form id="fWa" style="display:none">
+      <label for="wa"><b>Il tuo WhatsApp</b> <span class="muted">(ti mando anche lì il piano e, se il tuo profilo è adatto, Luca ti chiama per guardarlo insieme)</span></label>
+      <input class="campo" id="wa" type="tel" autocomplete="tel" placeholder="Es. 333 123 4567" required>
+      <div class="errore" id="eWa">Scrivi un numero di cellulare valido.</div>
       <button class="btn" type="submit">Mostrami il mio piano →</button>
     </form>
     <p class="nota">Lasciando i dati accetti di essere contattato da Luca Frassine su WhatsApp, per telefono e per email. Puoi disiscriverti quando vuoi.</p>
@@ -182,9 +183,9 @@
     e.preventDefault();
     var n = $('wa').value.replace(/[^\d+]/g, '');
     if (!/^(\+?39)?3\d{8,9}$/.test(n)) { $('eWa').style.display = 'block'; return; }
-    $('eWa').style.display = 'none'; r.whatsapp = n; $('fWa').style.display = 'none'; $('fMail').style.display = ''; $('mail').focus();
+    $('eWa').style.display = 'none'; r.whatsapp = n; risultato();
   };
-  $('fMail').onsubmit = function (e) { e.preventDefault(); r.email = $('mail').value.trim(); risultato(); };
+  $('fMail').onsubmit = function (e) { e.preventDefault(); r.email = $('mail').value.trim(); $('fMail').style.display = 'none'; $('fWa').style.display = ''; $('wa').focus(); };
 
   // Profilo, blocco e piano dalle risposte (regole semplici: il piano scritto dall'AI è il passo dopo la prova)
   function risultato () {
