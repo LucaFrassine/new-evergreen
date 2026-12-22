@@ -62,7 +62,6 @@
       <ul class="check" style="font-size:15px">
         <li>Manuel Pierobon, 45 anni, Belluno · dipendente su turni, due bambini</li>
         <li>Mauro Merchiori, 59 anni, Monza Brianza · ex dirigente commerciale</li>
-        <li>Daniele Ceccotti, 55 anni · piccolo imprenditore</li>
       </ul>
       <p><a href="https://youtu.be/MEFPuR38Dkc" target="_blank" rel="noopener"><b>Guarda la testimonianza di Manuel →</b></a></p>
       <p style="margin:0"><b>Cosa non ti prometto:</b> cifre, guadagni facili, «lascia il lavoro». Ti dico cosa serve e quanto tempo richiede.</p>
@@ -115,7 +114,7 @@
     <div class="esito" style="border-color:var(--red)"><div class="eyebrow" style="font-size:12px">Il tuo blocco n. 1</div><p id="rBlocco" style="margin:6px 0 0;font-size:19px"></p></div>
     <div class="esito"><div class="eyebrow" style="font-size:12px">Il tuo profilo</div><h2 id="rProfilo"></h2><p id="rProfiloTxt" style="margin:0"></p></div>
     <div class="esito"><div class="eyebrow" style="font-size:12px">Il Piano Seconda Entrata: 90 giorni</div>
-      <div class="fase" style="border-color:var(--ok)"><b>Da fare questa settimana</b>Scegli 3 aziende che vendono a distanza (assicurazioni, energia, software, formazione) e cercano commerciali da remoto, anche lontane da casa tua. Ti serviranno nella fase 3, quando ti proporrai.</div>
+      <div class="fase" style="border-color:var(--ok)"><b>Da fare questa settimana</b><b>1. (10 minuti)</b> Leggi ad alta voce le prime 3 frasi del copione che trovi nel tuo piano e registrati con il telefono. Riascoltati: dove esiti, lì c'è da allenarsi.<br><b>2.</b> Poi scegli 3 aziende che fanno pubblicità online e ricevono richieste di informazioni (affitti brevi, agenzie di marketing, formazione online, servizi alle imprese), anche lontane da casa tua. Ti serviranno nella fase 3, quando ti proporrai.</div>
       <div class="fase"><b>Giorni 1-30 · Le basi</b><span id="rF1"></span></div>
       <div class="fase"><b>Giorni 31-60 · Le prime chiamate</b><span id="rF2"></span></div>
       <div class="fase"><b>Giorni 61-90 · Proporti a un'azienda</b><span id="rF3"></span></div>
@@ -246,7 +245,8 @@
     // Kit e WhatsApp di Luca agli altri (nessuno resta senza un passo); piano gratis a chi vuole partire da solo e gratis.
     var presto = (r.quando === 'Subito' || r.quando === 'Entro un mese') && r.ore !== 'Meno di 5';
     var seguito = /^Con qualcuno/.test(r.partenza);
-    var esito = r.partenza === 'Da solo, con il piano gratuito' ? 'gratis' : (presto && seguito) ? 'chiamata' : 'kit';
+    // chi sta cercando lavoro parte dal Kit, non dalla chiamata (decisione di Luca 22/12)
+    var esito = r.partenza === 'Da solo, con il piano gratuito' ? 'gratis' : (presto && seguito && r.lavoro !== 'Sto cercando lavoro') ? 'chiamata' : 'kit';
     document.querySelectorAll('.nomeQui').forEach(function (x) { x.textContent = nome; });
     $('rAdatto').style.display = esito === 'chiamata' ? '' : 'none';
     $('rKit').style.display = esito === 'kit' ? '' : 'none';

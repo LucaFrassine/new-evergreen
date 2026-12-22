@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/esperienza", "destination": "/", "permanent": false },
+    { "source": "/esperienza/:path*", "destination": "/", "permanent": false }
+  ]
+}
