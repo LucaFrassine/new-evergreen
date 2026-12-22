@@ -44,8 +44,8 @@
   <!-- Ingresso: solo il nome (Hormozi e Cardone partono così) -->
   <div class="schermo on" data-s="ingresso">
     <div class="eyebrow">Test gratuito · 2 minuti</div>
-    <h1 style="font-size:clamp(32px,6vw,48px);margin:10px 0 12px">Dipendente e vuoi una seconda entrata? <span class="red">Scopri cosa ti blocca davvero</span> e ricevi il tuo piano di 90 giorni.</h1>
-    <p class="muted">9 domande sulla tua situazione: lavoro, ore libere, esperienza. Il piano si costruisce sulle tue risposte.</p>
+    <h1 style="font-size:clamp(32px,6vw,48px);margin:10px 0 12px">Scopri <span class="red">l'unica cosa che ti blocca</span> dal crearti una seconda entrata accanto al tuo lavoro.</h1>
+    <p class="muted">9 domande sulla tua situazione: lavoro, ore libere, esperienza. Alla fine ricevi <b>Il Piano Seconda Entrata: 90 giorni</b>, costruito sulle tue risposte.</p>
     <div class="passi">
       <div><b class="n">1</b><span><b>Il tuo blocco n. 1</b><br><span class="muted">Subito, alla fine del test</span></span></div>
       <div><b class="n">2</b><span><b>Il tuo piano di 90 giorni</b><br><span class="muted">Su WhatsApp e per email</span></span></div>
@@ -103,21 +103,27 @@
   <div class="schermo" data-s="risultato">
     <div class="eyebrow">Il tuo risultato</div>
     <h1 class="dom" id="rTitolo"></h1>
+    <p class="muted" id="rParole" style="display:none"></p>
+    <div class="esito" style="border-color:var(--red)"><div class="eyebrow" style="font-size:12px">Il tuo blocco n. 1</div><p id="rBlocco" style="margin:6px 0 0;font-size:19px"></p></div>
     <div class="esito"><div class="eyebrow" style="font-size:12px">Il tuo profilo</div><h2 id="rProfilo"></h2><p id="rProfiloTxt" style="margin:0"></p></div>
-    <div class="esito"><div class="eyebrow" style="font-size:12px">Il tuo blocco n. 1</div><p id="rBlocco" style="margin:6px 0 0;font-size:19px"></p></div>
-    <div class="esito"><div class="eyebrow" style="font-size:12px">Il tuo piano di 90 giorni</div>
+    <div class="esito"><div class="eyebrow" style="font-size:12px">Il Piano Seconda Entrata: 90 giorni</div>
       <div class="fase"><b>Giorni 1-30 · Le basi</b><span id="rF1"></span></div>
-      <div class="fase"><b>Giorni 31-60 · Le prime chiamate</b>Role play, poi le prime telefonate vere con un copione davanti.</div>
-      <div class="fase"><b>Giorni 61-90 · Il primo incarico</b>Scegliere l'azienda giusta per te e proporti come venditore da remoto.</div>
+      <div class="fase"><b>Giorni 31-60 · Le prime chiamate</b><span id="rF2"></span></div>
+      <div class="fase"><b>Giorni 61-90 · Il primo incarico</b><span id="rF3"></span></div>
     </div>
     <p class="muted">Sono Luca Frassine e formo venditori da remoto. Il piano che hai qui è il primo passo che faccio fare a tutti.</p>
     <div id="rAdatto" style="display:none">
-      <div class="esito" style="border-color:var(--red)"><b><span class="nomeQui"></span>, il tuo profilo è adatto per guardare il piano insieme.</b><br>Ti chiamo entro pochi minuti dal <b>348 259 6299</b>: salvalo, così rispondi.</div>
-      <a class="btn" data-link="calendarioCall" href="#" target="_blank" rel="noopener">Preferisci scegliere tu l'orario? Prenota qui<small>Chiamata conoscitiva con Luca · 30 minuti</small></a>
+      <div class="esito" style="border-color:var(--red);font-size:19px"><span class="nomeQui"></span>, il tuo profilo è adatto. <b>Ti chiamo io, Luca, entro 5 minuti dal 348 259 6299.</b> Salvalo adesso: se non lo conosci, non rispondi. Guardiamo insieme il tuo blocco n. 1 e la fase 1 del piano, e ti dico se il percorso fa per te. Se non fa per te, te lo dico.</div>
+      <a class="btn" href="tel:+393482596299">Salva il numero di Luca<small>348 259 6299</small></a>
+      <a class="link-no" data-link="calendarioCall" href="#" target="_blank" rel="noopener">Non puoi rispondere adesso? Scegli tu l'orario.</a>
     </div>
     <div id="rKit" style="display:none">
-      <div class="esito">Il primo passo del tuo piano è il <b>Kit Seconda Entrata</b>: il manuale «Da Zero a Venditore» e lo script per la prima telefonata.</div>
+      <div class="esito"><span class="nomeQui"></span>, il primo passo del tuo piano è il <b>Kit Seconda Entrata</b>: il manuale «Da Zero a Venditore» e lo script per la prima telefonata. Prendilo adesso e inizia dalla fase 1. Su WhatsApp ti scrivo io, Luca, dal 348 259 6299: salvalo, così vedi il messaggio.</div>
       <a class="btn" data-link="checkoutKit" href="#">Prendi il Kit · 47 €<small>Pagamento unico · Accesso immediato</small></a>
+    </div>
+    <div id="rGratis" style="display:none">
+      <div class="esito">Il tuo piano ti arriva su WhatsApp e per email. Comincia dalla fase 1 questa settimana. Quando vorrai una guida, la strada c'è.</div>
+      <a class="btn" href="https://youtu.be/MEFPuR38Dkc" target="_blank" rel="noopener">Guarda cosa dice Manuel →<small>Dipendente su turni, due bambini</small></a>
     </div>
   </div>
 
@@ -144,8 +150,8 @@
       ['Le spese aumentano e lo stipendio no', 'Voglio più sicurezza per la mia famiglia', 'Il mio lavoro non mi basta più', 'Voglio costruire qualcosa di mio'], true],
     ['quando', '{n}, se il piano ti convince, quando partiresti?', '',
       ['Subito', 'Entro un mese', 'Più avanti', 'Di solito rimando']],
-    ['budget', 'Ultima: per partire con una guida, quanto saresti pronto a investire?', 'Serve a proporti la strada adatta al tuo budget, anche gratuita.',
-      ['Per ora niente', 'Fino a 100 €', 'Da 100 a 1.000 €', 'Oltre 1.000 €']]
+    ['budget', 'Ultima, {n}: se trovi la strada giusta, quanto metteresti per partire con qualcuno che ti segue?', 'Così ti propongo la strada adatta a te, anche gratuita.',
+      ['Per ora niente, parto da solo', 'Fino a 100 €', 'Da 100 a 500 €', 'Da 500 a 1.500 €', 'Oltre 1.500 €']]
   ];
   var TOT = DOMANDE.filter(function (d) { return d !== 'testim'; }).length;
   var r = {}, nome = '', i = 0, storia = [];
@@ -192,28 +198,46 @@
     var paura = r.telefono === 'Mi blocco solo a pensarci' || r.blocco === 'Ho paura di sbagliare o di fare brutte figure';
     var venduto = r.esperienza === 'Sì, è stato il mio lavoro';
     var oreTante = r.ore === 'Da 10 a 20' || r.ore === 'Più di 20';
+    var comunica = r.telefono === 'Nessun problema, mi piace parlare';
     var profilo =
       paura ? ['Il Riservato', 'Non ti manca la voglia: ti manca un copione. Chi parte da qui, di solito, è quello che ascolta meglio, e nella vendita ascoltare vale più che parlare.'] :
       (r.lavoro === 'Sto cercando lavoro' || r.blocco === 'Ci ho già provato e non ha funzionato') ? ['Il Ripartente', 'Hai già fatto il passo più difficile: decidere di cambiare. Stavolta serve una strada con qualcuno che ti corregge.'] :
       (venduto && oreTante) ? ['Il Pronto', 'Sei più vicino di quanto pensi: devi solo trasformare quello che sai in un lavoro da remoto.'] :
-      ['Il Comunicatore', 'Hai già la parte che non si insegna. Ti manca il metodo: cosa chiedere, in che ordine, come chiudere.'];
-    // «Tu pensi che sia X, le tue risposte dicono Y» (Hormozi)
+      comunica ? ['Il Comunicatore', 'Parlare con le persone non ti spaventa, ed è la parte più difficile da insegnare. Ti manca il metodo: cosa chiedere, in che ordine, come chiudere.'] :
+      ['Il Principiante', 'Parti da zero, e non è uno svantaggio: non hai abitudini sbagliate da togliere. Ti serve un ordine e qualcuno che ti corregga mentre provi.'];
+    // «Tu pensi che sia X, le tue risposte dicono Y», e si chiude sul problema che risolve il percorso (Hormozi)
     var vero =
-      paura ? 'Dalle tue risposte, il tuo blocco vero è la paura del telefono. Si supera con un copione e un po\' di prove, non con il coraggio.' :
-      (r.blocco === 'Non ho tempo' && r.ore !== 'Meno di 5') ? 'Dalle tue risposte non è il tempo: ne hai abbastanza. Ti manca un metodo che ti dica cosa fare in quelle ore.' :
-      venduto ? 'Dalle tue risposte, il tuo blocco vero è il punto di partenza: sai già vendere, ti manca il modo per farlo da remoto, accanto al tuo lavoro.' :
-      'Dalle tue risposte, il tuo blocco vero è il metodo: oggi non sai cosa fare, in che ordine e con quali parole.';
-    $('rTitolo').textContent = nome + ', ecco il tuo piano.';
+      paura ? 'Dalle tue risposte, il tuo blocco vero è la paura del telefono. Si supera con un copione e con le prove, non con il coraggio. Il copione è nel piano. Quello che il piano non può darti è qualcuno che ti ascolti e ti corregga mentre provi.' :
+      (r.blocco === 'Non ho tempo' && r.ore !== 'Meno di 5') ? 'Dalle tue risposte non è il tempo: le ore ci sono. Ti manca sapere cosa farci. Il piano te lo dice. Farlo senza nessuno che ti corregga è il punto dove quasi tutti si fermano.' :
+      venduto ? 'Dalle tue risposte, il tuo blocco vero è il passaggio al lavoro da remoto: sai già vendere, ti manca sapere dove trovare l\'azienda e come proporti. Il piano ti dà l\'ordine, la parte più difficile è la prima proposta.' :
+      'Dalle tue risposte, il tuo blocco vero è il metodo. Non ti manca la voglia: ti manca un ordine, cioè cosa fare, quando e con quali parole. Il piano ti dà l\'ordine. Le parole giuste si imparano provando con qualcuno.';
+    var stesso = paura && r.blocco === 'Ho paura di sbagliare o di fare brutte figure';
+    $('rTitolo').textContent = stesso ? nome + ', ecco il tuo blocco n. 1.' : nome + ', il tuo blocco n. 1 non è quello che pensi.';
+    var parole = r.adesso_parole || r.adesso;
+    $('rParole').textContent = 'Hai scritto: «' + parole + '». Il piano parte da lì.'; $('rParole').style.display = parole ? '' : 'none';
     $('rProfilo').textContent = profilo[0]; $('rProfiloTxt').textContent = profilo[1];
     $('rBlocco').textContent = 'Tu pensi che il problema sia «' + r.blocco.toLowerCase() + '». ' + vero;
     var ore = { 'Meno di 5': '3-4 ore a settimana', 'Da 5 a 10': '5-6 ore a settimana', 'Da 10 a 20': '8-10 ore a settimana', 'Più di 20': '10 ore a settimana' }[r.ore];
     $('rF1').textContent = 'Come funziona la vendita da remoto e le prime domande da fare al cliente. Ti bastano ' + ore + (r.lavoro === 'Part-time o su turni' ? ', da incastrare tra i turni.' : ', la sera o nel weekend.');
-    // Profilo adatto alla chiamata: parte presto, ha almeno 5 ore, è pronto a investire almeno 100 €
-    var adatto = (r.quando === 'Subito' || r.quando === 'Entro un mese') && r.ore !== 'Meno di 5' && (r.budget === 'Da 100 a 1.000 €' || r.budget === 'Oltre 1.000 €');
+    // fasi 2 e 3 dalle risposte (Cardone: il piano deve usare le risposte)
+    $('rF2').textContent = r.telefono === 'Mi blocco solo a pensarci'
+      ? 'Prima 10 role play con il copione davanti, poi le prime telefonate vere. Si parte dalle chiamate facili.'
+      : 'Role play sulle obiezioni più comuni, poi le prime telefonate vere con il copione.';
+    $('rF3').textContent = {
+      'Un\'entrata stabile accanto allo stipendio': 'Scegliere un\'azienda che lavori con te accanto al tuo orario, e proporti.',
+      'Arrivare a cambiare lavoro': 'Scegliere l\'azienda giusta e prepararti a farne un lavoro vero.',
+      'Qualche centinaio di euro in più al mese': 'Proporti per un primo incarico piccolo, da gestire la sera.'
+    }[r.obiettivo] || 'Scegliere l\'azienda giusta per te e proporti come venditore da remoto.';
+    // Tre uscite: chiamata se parte presto, ha almeno 5 ore e mette almeno 500 € (Hormozi);
+    // Kit e WhatsApp di Luca se il budget è piccolo (Cardone: nessuno resta senza un passo); piano gratis se «niente».
+    var presto = (r.quando === 'Subito' || r.quando === 'Entro un mese') && r.ore !== 'Meno di 5';
+    var esito = r.budget === 'Per ora niente, parto da solo' ? 'gratis'
+      : (presto && (r.budget === 'Da 500 a 1.500 €' || r.budget === 'Oltre 1.500 €')) ? 'chiamata' : 'kit';
     document.querySelectorAll('.nomeQui').forEach(function (x) { x.textContent = nome; });
-    $('rAdatto').style.display = adatto ? '' : 'none';
-    $('rKit').style.display = adatto ? 'none' : '';
-    try { sessionStorage.setItem('eg_quiz', JSON.stringify({ nome: nome, risposte: r, profilo: profilo[0], adatto: adatto })); } catch (e) {}
+    $('rAdatto').style.display = esito === 'chiamata' ? '' : 'none';
+    $('rKit').style.display = esito === 'kit' ? '' : 'none';
+    $('rGratis').style.display = esito === 'gratis' ? '' : 'none';
+    try { sessionStorage.setItem('eg_quiz', JSON.stringify({ nome: nome, risposte: r, profilo: profilo[0], esito: esito })); } catch (e) {}
     mostra('risultato');
   }
 })();
