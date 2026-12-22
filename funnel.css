@@ -72,3 +72,15 @@ footer a{color:#4a4e56}
 .prova-prima{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:var(--soft);font-size:15px;text-align:center;color:var(--ink)}
 .btn-sec{background:#fff;color:var(--red);border:2px solid var(--red)}
 .btn-sec:hover{background:#fde8eb}
+/* Testimonianze video: copertina con il volto, il video parte al clic */
+.prove{display:grid;gap:16px;max-width:980px}
+@media (min-width:800px){.prove{grid-template-columns:repeat(3,1fr)}}
+.testim{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.testim-video,.testim-iframe{display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;position:relative;cursor:pointer;background:#000 center/cover no-repeat}
+.testim-video .play-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:var(--red);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.testim-video .play-btn::after{content:"";position:absolute;left:22px;top:17px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.testim-video .durata{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:3px 7px;border-radius:4px}
+.testim figcaption{padding:12px 14px 14px;font-style:italic;font-size:15px;line-height:1.5}
+.testim .chi{display:block;font-style:normal;color:var(--muted);font-size:13px;margin-top:6px}
+/* sul telefono le 3 testimonianze scorrono di lato, così il prezzo resta vicino */
+@media (max-width:799px){.prove{grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.testim{scroll-snap-align:start}}

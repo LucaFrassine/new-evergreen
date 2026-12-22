@@ -37,8 +37,18 @@ fbq('init','1453532389593829');fbq('track','PageView');
     <h2 style="font-size:clamp(30px,4.5vw,44px);text-align:center;margin:8px 0 10px">Il Kit Seconda Entrata</h2>
     <p class="muted" style="text-align:center;max-width:620px;margin:0 auto 26px">Il metodo che uso nelle trattative vere, per provarlo da solo prima di decidere qualsiasi altra cosa. Lo apri stasera e in venti minuti hai scritto il tuo primo approccio.</p>
     <div class="prove">
-    <div class="cit">«Avevo provato percorsi molto teorici che non riuscivo mai a portare a termine, perché il tempo è poco. […] Ed è una cosa che posso fare anche facendo già un lavoro a tempo pieno.»<div class="chi">Manuel Pierobon, 45 anni, Belluno · dipendente su turni, sposato con due bambini</div></div>
-    <div class="cit">«Pensavo: è tanto che vendo, non ne ho bisogno. Invece è totalmente un altro mondo, ci vuole proprio un metodo.»<div class="chi">Mauro Merchiori, 59 anni · 30 anni da dirigente commerciale in multinazionale</div></div>
+      <figure class="testim">
+        <button type="button" class="testim-video" data-yt="mLvceQ0DszA" aria-label="Guarda la testimonianza di Mauro Merchiori" style="background-image:url(img/testimonianza-mLvceQ0DszA.jpg)"><span class="play-btn" aria-hidden="true"></span><span class="durata">▶ 15 min</span></button>
+        <figcaption>«Pensavo: è tanto che vendo, non ne ho bisogno. Invece è totalmente un altro mondo, ci vuole proprio un metodo.»<span class="chi">Mauro Merchiori, 59 anni · 30 anni da dirigente commerciale in multinazionale</span></figcaption>
+      </figure>
+      <figure class="testim">
+        <button type="button" class="testim-video" data-yt="MEFPuR38Dkc" aria-label="Guarda la testimonianza di Manuel Pierobon" style="background-image:url(img/testimonianza-MEFPuR38Dkc.jpg)"><span class="play-btn" aria-hidden="true"></span><span class="durata">▶ 12 min</span></button>
+        <figcaption>«Avevo provato percorsi molto teorici che non riuscivo mai a portare a termine, perché il tempo è poco. […] Ed è una cosa che posso fare anche facendo già un lavoro a tempo pieno.»<span class="chi">Manuel Pierobon, 45 anni, Belluno · dipendente su turni, sposato con due bambini</span></figcaption>
+      </figure>
+      <figure class="testim">
+        <button type="button" class="testim-video" data-yt="mqNGUvzMru8" aria-label="Guarda la testimonianza di Daniele" style="background-image:url(img/testimonianza-mqNGUvzMru8.jpg)"><span class="play-btn" aria-hidden="true"></span><span class="durata">▶ 12 min</span></button>
+        <figcaption>Vent’anni di vendita alle aziende, poi si è rimesso in discussione: racconta cosa ha scoperto nelle simulazioni e la frase che per lui è stata «illuminante».<span class="chi">Daniele, 55 anni · venditore e piccolo imprenditore</span></figcaption>
+      </figure>
     </div>
     <div class="card">
       <ul class="stack">
@@ -96,6 +106,11 @@ fbq('init','1453532389593829');fbq('track','PageView');
   // dopo 4 minuti la barra compare anche a chi sta ancora guardando il video
   var tempo = false; setTimeout(function () { tempo = true; aggiorna(); }, 240000);
   function aggiorna () { barra.classList.toggle('on', (window.scrollY > 250 || tempo) && !kitVisibile); }
+  // testimonianze: il video parte al clic, al posto della copertina
+  document.querySelectorAll('.testim-video').forEach(function (b) { b.addEventListener('click', function () {
+    var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.className = 'testim-iframe'; b.replaceWith(f);
+  }); });
   // il player di YouTube si carica solo al clic: prima si vede la copertina pulita, senza «Guarda su YouTube»
   document.getElementById('video').addEventListener('click', function () {
     var f = document.createElement('iframe');
