@@ -640,34 +640,6 @@ document.querySelectorAll('a[href^="#"]:not([data-popup])').forEach(function(a){
   a.addEventListener('click',function(ev){var t=document.querySelector(a.getAttribute('href'));if(t){ev.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
 });
 </script>
-<!-- ══════════ COOKIE BANNER ══════════ -->
-<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Consenso cookie">
-  <div class="cookie-text">
-    <strong>Utilizziamo i cookie</strong> per migliorare la tua esperienza e mostrarti contenuti pertinenti tramite il pixel di Meta. Continuando accetti l'utilizzo dei cookie in conformità con la nostra <a href="https://docs.google.com/document/d/1LqYkz9saGNPjY5Xi_R4_JUgPIa0f58wKjiAPFfpzNrc/edit" rel="noopener">Cookie Policy</a> e <a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" rel="noopener">Privacy Policy</a>.
-  </div>
-  <div class="cookie-actions">
-    <button class="cookie-accept" onclick="acceptCookies()">Accetta</button>
-    <button class="cookie-reject" onclick="rejectCookies()">Solo necessari</button>
-  </div>
-</div>
-
-<script>
-(function() {
-  var banner = document.getElementById('cookie-banner');
-  var consent = localStorage.getItem('cookie_consent');
-  if (!consent) {
-    setTimeout(function() { banner.classList.add('visible'); }, 800);
-  }
-  window.acceptCookies = function() {
-    localStorage.setItem('cookie_consent', 'accepted');
-    banner.classList.remove('visible');
-  };
-  window.rejectCookies = function() {
-    localStorage.setItem('cookie_consent', 'rejected');
-    banner.classList.remove('visible');
-  };
-})();
-</script>
-
+<script src="cookie.js"></script>
 </body>
 </html>
