@@ -10,18 +10,7 @@
 <link rel="stylesheet" href="funnel.css">
 <script src="funnel-config.js"></script>
 <!-- Funnel C (quiz): a fine test il contatto e il piano vanno in Automato (/api/quiz) e il Lead a Meta (/api/lead). -->
-<!-- Meta Pixel -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1453532389593829');
-fbq('track','PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1453532389593829&ev=PageView&noscript=1"/></noscript>
-<!-- End Meta Pixel -->
+<script src="cookie.js"></script>
 <style>
 .schermo{display:none}.schermo.on{display:block;animation:entra .25s ease}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -115,7 +104,7 @@ fbq('track','PageView');
       <button class="btn" type="submit">Mostrami il mio piano →</button>
       <p class="nota" style="margin-top:12px">Ti scrive Luca in persona dal 348 259 6299, non un call center.</p>
     </form>
-    <p class="nota">Lasciando i dati accetti di essere contattato da Luca Frassine su WhatsApp, per telefono e per email. Puoi disiscriverti quando vuoi.</p>
+    <p class="nota">Lasciando i dati accetti la <a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" target="_blank" rel="noopener">Privacy Policy</a> e di essere contattato da Luca Frassine su WhatsApp, per telefono e per email. Puoi disiscriverti quando vuoi.</p>
   </div>
 
   <!-- Risultato -->
