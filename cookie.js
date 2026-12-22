@@ -13,16 +13,14 @@
   if (scelta === 'accepted') return caricaPixel();
   if (scelta === 'rejected') return;
   var css = document.createElement('style');
-  css.textContent = '.ck{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;border-top:3px solid var(--red,#c8102e);box-shadow:0 -4px 24px rgba(0,0,0,.15);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:14px;line-height:1.45}'
-    + '.ck p{flex:1 1 320px;margin:0;color:#3d4048}.ck a{color:inherit}.ck div{display:flex;gap:8px}'
-    + '.ck button{font:inherit;font-weight:600;border-radius:8px;padding:10px 16px;cursor:pointer;border:1.5px solid #1a1a1a;background:#fff;color:#1a1a1a}.ck button.si{background:#1a1a1a;color:#fff}';
+  // piccolo e in un angolo: non copre la pagina (richiesta di Luca); i due pulsanti hanno lo stesso peso, come chiede il Garante
+  css.textContent = '.ck{position:fixed;left:10px;bottom:10px;z-index:9999;max-width:330px;background:#fff;border:1px solid #e3e5e8;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.12);padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:11.5px;line-height:1.35;color:#555}'
+    + '.ck a{color:inherit}.ck button{font:inherit;font-weight:600;border-radius:6px;padding:5px 9px;cursor:pointer;border:1px solid #1a1a1a;background:#fff;color:#1a1a1a;white-space:nowrap}';
   document.head.appendChild(css);
   var b = document.createElement('div');
   b.className = 'ck'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Consenso cookie');
-  b.innerHTML = '<p><b>Cookie.</b> Usiamo i cookie tecnici per far funzionare la pagina. Con il tuo consenso usiamo anche il pixel di Meta, per misurare le inserzioni e mostrarti contenuti pertinenti. '
-    + '<a href="https://docs.google.com/document/d/1LqYkz9saGNPjY5Xi_R4_JUgPIa0f58wKjiAPFfpzNrc/edit" target="_blank" rel="noopener">Cookie Policy</a> · '
-    + '<a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" target="_blank" rel="noopener">Privacy Policy</a></p>'
-    + '<div><button type="button" class="no">Solo necessari</button><button type="button" class="si">Accetta</button></div>';
+  b.innerHTML = '<span>Cookie di Meta solo se accetti. <a href="https://docs.google.com/document/d/1LqYkz9saGNPjY5Xi_R4_JUgPIa0f58wKjiAPFfpzNrc/edit" target="_blank" rel="noopener">Info</a></span>'
+    + '<button type="button" class="no">Rifiuta</button><button type="button" class="si">Accetta</button>';
   function chiudi (v) { localStorage.setItem('cookie_consent', v); b.remove(); if (v === 'accepted') caricaPixel(); }
   b.querySelector('.si').onclick = function () { chiudi('accepted'); };
   b.querySelector('.no').onclick = function () { chiudi('rejected'); };
