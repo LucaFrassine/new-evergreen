@@ -63,3 +63,12 @@ footer a{color:#4a4e56}
 @media (max-width:600px){.stack .v{white-space:normal;text-align:right;max-width:32%;min-width:4.2em;font-size:14px}.sotto-video{max-width:420px;margin-inline:auto}}
 /* Al sole: rosso più chiaro sugli sfondi neri, grigi più scuri sul bianco, testi piccoli più chiari sul nero */
 
+/* Copertina del video-guida: il player di YouTube si carica al clic */
+.video-copertina{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),#000 url(img/copertina-videoguida.jpg) center/cover no-repeat}
+.video-copertina .play-btn{width:74px;height:74px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.video-copertina .play-btn::after{content:"";border-left:24px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.video-copertina .play-txt{color:#fff;font-family:var(--h);font-weight:700;font-size:18px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.prove{max-width:680px;margin:0 auto 22px}
+.prova-prima{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:var(--soft);font-size:15px;text-align:center;color:var(--ink)}
+.btn-sec{background:#fff;color:var(--red);border:2px solid var(--red)}
+.btn-sec:hover{background:#fde8eb}

@@ -24,7 +24,7 @@ fbq('init','1453532389593829');fbq('track','PageView');
     <h1 style="font-size:clamp(32px,5vw,48px);margin:10px 0 8px">Come costruirti una seconda entrata da venditore, <span class="red">senza lasciare il tuo lavoro</span></h1>
     <p class="muted solo-desktop">Guardala fino alla fine: in fondo ti dico come iniziare già stasera. La guida PDF e la scheda sul lavoro dipendente ti arrivano via email.</p>
 
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/lxrLGlw3UNQ?rel=0&modestbranding=1&playsinline=1" title="Video-guida: venditore da remoto, la sera da casa" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="video"><button type="button" class="video-copertina" id="video" aria-label="Guarda la video-guida"><span class="play-btn" aria-hidden="true"></span><span class="play-txt">Guarda la video-guida</span></button></div>
     <!-- Su telefono il Kit è molto più sotto: questa riga fa capire subito che c'è un'offerta -->
     <a class="sotto-video" href="#kit">Sotto il video: il <b>Kit Seconda Entrata</b> a 47 € <span aria-hidden="true">↓</span></a>
   </div>
@@ -36,7 +36,10 @@ fbq('init','1453532389593829');fbq('track','PageView');
     <div class="eyebrow" style="text-align:center">Se vuoi iniziare stasera</div>
     <h2 style="font-size:clamp(30px,4.5vw,44px);text-align:center;margin:8px 0 10px">Il Kit Seconda Entrata</h2>
     <p class="muted" style="text-align:center;max-width:620px;margin:0 auto 26px">Il metodo che uso nelle trattative vere, per provarlo da solo prima di decidere qualsiasi altra cosa. Lo apri stasera e in venti minuti hai scritto il tuo primo approccio.</p>
-
+    <div class="prove">
+    <div class="cit">«Avevo provato percorsi molto teorici che non riuscivo mai a portare a termine, perché il tempo è poco. […] Ed è una cosa che posso fare anche facendo già un lavoro a tempo pieno.»<div class="chi">Manuel Pierobon, 45 anni, Belluno · dipendente su turni, sposato con due bambini</div></div>
+    <div class="cit">«Pensavo: è tanto che vendo, non ne ho bisogno. Invece è totalmente un altro mondo, ci vuole proprio un metodo.»<div class="chi">Mauro Merchiori, 59 anni · 30 anni da dirigente commerciale in multinazionale</div></div>
+    </div>
     <div class="card">
       <ul class="stack">
         <li><div><b>Manuale «Da Zero a Venditore»</b><span class="d">Il sistema completo in 24 pagine: la mentalità, le 9 fasi della vendita, la qualifica, la presentazione, le obiezioni e la chiusura, con esempi reali.</span></div><div class="v">87 €</div></li>
@@ -48,7 +51,7 @@ fbq('init','1453532389593829');fbq('track','PageView');
         <div class="nota">Una volta sola · nessun abbonamento · accesso subito</div>
       </div>
       <a class="btn" data-link="checkoutKit" href="#">Voglio il Kit Seconda Entrata<small>Pagamento sicuro con Stripe · lo scarichi subito</small></a>
-      <p class="muted" style="font-size:14px;text-align:center;margin:14px 0 0">Se poi decidi di fare il percorso completo con me, quello che spendi nel Kit te lo scalo, se entri entro 14 giorni.</p>
+      <p class="prova-prima"><b>Provalo prima di decidere.</b> Il Kit è il primo passo: se poi entri nel percorso completo con me entro 14 giorni, i 47 € te li scalo.</p>
     </div>
   </div>
 </section>
@@ -63,8 +66,6 @@ fbq('init','1453532389593829');fbq('track','PageView');
       <li>puoi dedicare 3-4 ore a settimana per imparare, la sera o nel weekend;</li>
       <li>non hai la parlantina: il metodo funziona con le domande, non con le chiacchiere.</li>
     </ul>
-    <div class="cit">«Avevo provato percorsi molto teorici che non riuscivo mai a portare a termine, perché il tempo è poco. […] Ed è una cosa che posso fare anche facendo già un lavoro a tempo pieno.»<div class="chi">Manuel Pierobon, 45 anni, Belluno · dipendente su turni, sposato con due bambini</div></div>
-    <div class="cit">«Pensavo: è tanto che vendo, non ne ho bisogno. Invece è totalmente un altro mondo, ci vuole proprio un metodo.»<div class="chi">Mauro Merchiori, 59 anni · 30 anni da dirigente commerciale in multinazionale</div></div>
     <div style="max-width:420px;margin:26px auto 0"><a class="btn" data-link="checkoutKit" href="#">Prendo il Kit a 47 €</a></div>
   </div>
 </section>
@@ -74,7 +75,7 @@ fbq('init','1453532389593829');fbq('track','PageView');
   <div class="wrap" style="text-align:center">
     <h3 style="font-size:26px;margin-bottom:8px">Vuoi il percorso completo, con le aziende partner?</h3>
     <p class="muted" style="max-width:600px;margin:0 auto 14px">Seguo personalmente un numero limitato di persone. Se pensi di essere il profilo giusto, candidati: leggo la tua candidatura e, se c'è un posto, parliamo.</p>
-    <a data-link="candidatura" href="#" style="color:var(--red);font-weight:600">Candidati per parlare con Luca →</a>
+    <a class="btn btn-sec" data-link="candidatura" href="#" style="max-width:420px;margin:0 auto">Candidati per parlare con Luca</a>
   </div>
 </section>
 
@@ -92,7 +93,16 @@ fbq('init','1453532389593829');fbq('track','PageView');
 (function () {
   var barra = document.getElementById('barra-kit'), kit = document.getElementById('kit'), kitVisibile = false;
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { kitVisibile = e[0].isIntersecting; aggiorna(); }).observe(kit);
-  function aggiorna () { barra.classList.toggle('on', window.scrollY > 250 && !kitVisibile); }
+  // dopo 4 minuti la barra compare anche a chi sta ancora guardando il video
+  var tempo = false; setTimeout(function () { tempo = true; aggiorna(); }, 240000);
+  function aggiorna () { barra.classList.toggle('on', (window.scrollY > 250 || tempo) && !kitVisibile); }
+  // il player di YouTube si carica solo al clic: prima si vede la copertina pulita, senza «Guarda su YouTube»
+  document.getElementById('video').addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/lxrLGlw3UNQ?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.title = 'Video-guida: venditore da remoto, la sera da casa'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    this.replaceWith(f);
+  });
   window.addEventListener('scroll', aggiorna, { passive: true });
   document.querySelector('.sotto-video').addEventListener('click', function (ev) { ev.preventDefault(); kit.scrollIntoView({ behavior: 'smooth' }); });
 })();

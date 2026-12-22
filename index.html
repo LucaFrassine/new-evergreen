@@ -59,7 +59,7 @@ a{color:inherit}
 .hlist{grid-area:list;border-top:1px solid #2a2b34;padding-top:24px}
 .hlist h3{font-size:21px;margin-bottom:16px}
 .hlist .ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0}
-.video{position:relative;aspect-ratio:16/10;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),#000 url(https://i.ytimg.com/vi/lxrLGlw3UNQ/maxresdefault.jpg) center/cover no-repeat;border:1px solid #2a2b34;border-radius:8px;overflow:hidden;
+.video{position:relative;aspect-ratio:16/10;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),#000 url(img/copertina-videoguida.jpg) center/cover no-repeat;border:1px solid #2a2b34;border-radius:8px;overflow:hidden;
   display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
 .video .play{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid #fff;display:flex;align-items:center;justify-content:center}
 .video .play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
@@ -522,10 +522,9 @@ form input::placeholder{color:#6b6f76}
         <input type="email" name="email" id="email1" placeholder="La tua email" autocomplete="email" required>
         <input type="tel" name="whatsapp" id="tel1" placeholder="Il tuo numero WhatsApp" autocomplete="tel" required>
       </div>
-      <label class="consent"><input type="checkbox" required><span>Ho letto la <a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" target="_blank" rel="noopener">Privacy Policy</a> e acconsento a essere ricontattato.</span></label>
       <p class="errore" id="errore1" style="display:none;color:#C8102E;font-size:14px;margin:8px 0 0"></p>
-      <button class="btn block" type="submit" id="invia1">Guarda ora la video-guida gratuita</button>
-      <p class="micro">È gratis. Zero spam. Accesso immediato.</p>
+      <button class="btn block" type="submit" id="invia1">Guardala adesso</button>
+      <p class="micro">È gratis. Cliccando accetti la <a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" target="_blank" rel="noopener">Privacy Policy</a> e di ricevere la video-guida e i miei messaggi su email e WhatsApp.</p>
     </form>
   </div>
 </div>
@@ -597,7 +596,6 @@ function optin(e, k){
   if (name.length < 2) return errore('Scrivi il tuo nome e cognome.');
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return errore('Controlla l’email: sembra incompleta.');
   if (!phone) return errore('Scrivi un numero di cellulare valido (es. 333 123 4567).');
-  if (!e.target.querySelector('.consent input').checked) return errore('Spunta il consenso alla Privacy Policy.');
   var btn = document.getElementById('invia' + k); btn.textContent = 'Invio in corso...'; btn.disabled = true;
   var parti = name.split(' ');
   var payload = {
