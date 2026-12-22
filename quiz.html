@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Il tuo Piano Seconda Entrata · Luca Frassine</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="funnel.css">
+<script src="funnel-config.js"></script>
+<!-- Funnel C (quiz), VERSIONE DI PROVA: nessun pixel e nessun invio a GHL. Le risposte restano solo nel browser. -->
+<style>
+.prova{background:#111;color:#fff;text-align:center;font-size:13px;padding:6px 10px}
+.schermo{display:none}.schermo.on{display:block;animation:entra .25s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.barra{height:6px;background:#eceef1;border-radius:3px;overflow:hidden;margin:4px 0 6px}.barra i{display:block;height:100%;background:var(--red);transition:width .3s}
+.conta{font-size:13px;color:var(--muted)}
+.dom{font-size:clamp(28px,5vw,40px);margin:18px 0 8px}
+.perche{color:var(--muted);margin-bottom:18px}
+.scelte{display:grid;gap:10px}
+.scelte button{font:inherit;text-align:left;background:#fff;border:1.5px solid #d9dbe0;border-radius:8px;padding:15px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.scelte button:hover{border-color:var(--red);background:#fff7f8}
+.campo{width:100%;font:inherit;font-size:18px;padding:15px 14px;border:1.5px solid #d9dbe0;border-radius:8px;margin:6px 0 14px}
+.campo:focus{outline:2px solid var(--red);border-color:var(--red)}
+.passi{display:grid;gap:10px;margin:22px 0}
+.passi div{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.passi b.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--h)}
+.nota{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.indietro{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;margin-top:18px;padding:0}
+.esito{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+.esito h2{font-size:30px;margin-bottom:8px}
+.fase{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:14px 0}.fase b{display:block}
+.testim{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;font-size:18px}
+.errore{color:var(--red);font-size:14px;margin:-8px 0 12px;display:none}
+</style>
+</head>
+<body class="scuro" style="min-height:100vh">
+<div class="prova">VERSIONE DI PROVA · i dati non vengono inviati a nessuno</div>
+<div class="topbar"><div class="wrap"><div class="logo"><b>VENDORA</b>Luca Frassine</div><div class="help">Test gratuito · 2 minuti</div></div></div>
+<section style="padding-top:28px">
+<div class="wrap" style="max-width:640px" id="app">
+
+  <!-- Ingresso: solo il nome (Hormozi e Cardone partono così) -->
+  <div class="schermo on" data-s="ingresso">
+    <div class="eyebrow">Test gratuito · 2 minuti</div>
+    <h1 style="font-size:clamp(32px,6vw,48px);margin:10px 0 12px">Dipendente e vuoi una seconda entrata? <span class="red">Scopri cosa ti blocca davvero</span> e ricevi il tuo piano di 90 giorni.</h1>
+    <p class="muted">9 domande sulla tua situazione: lavoro, ore libere, esperienza. Il piano si costruisce sulle tue risposte.</p>
+    <div class="passi">
+      <div><b class="n">1</b><span><b>Il tuo blocco n. 1</b><br><span class="muted">Subito, alla fine del test</span></span></div>
+      <div><b class="n">2</b><span><b>Il tuo piano di 90 giorni</b><br><span class="muted">Su WhatsApp e per email</span></span></div>
+      <div><b class="n">3</b><span><b>Una chiamata con Luca</b><br><span class="muted">Se il tuo profilo è adatto</span></span></div>
+    </div>
+    <form id="fNome">
+      <label for="nome"><b>Come ti chiami?</b> <span class="muted">Lo uso per costruire il tuo piano.</span></label>
+      <input class="campo" id="nome" autocomplete="given-name" placeholder="Il tuo nome" required maxlength="40">
+      <button class="btn" type="submit">Inizia il test →</button>
+      <p class="nota">Gratis · Nessuna carta · Le tue risposte restano private</p>
+    </form>
+  </div>
+
+  <!-- Domande: generate da DOMANDE qui sotto -->
+  <div class="schermo" data-s="domanda">
+    <div class="conta" id="conta"></div><div class="barra"><i id="barra"></i></div>
+    <h2 class="dom" id="testo"></h2>
+    <p class="perche" id="perche"></p>
+    <div class="scelte" id="scelte"></div>
+    <div id="libero" style="display:none;margin-top:12px"><input class="campo" id="liberoTxt" placeholder="Se vuoi, scrivilo con parole tue" maxlength="200"></div>
+    <button class="indietro" type="button" id="indietro">← Indietro</button>
+  </div>
+
+  <!-- Prova sociale a metà quiz (Brunson) -->
+  <div class="schermo" data-s="testim">
+    <div class="eyebrow">Una persona come te</div>
+    <div class="testim" style="margin:16px 0 20px">
+      <b>Manuel Pierobon</b><div class="muted" style="font-size:15px;margin-bottom:10px">45 anni, Belluno · dipendente su turni, sposato con due bambini</div>
+      «Non serve essere un chiacchierone: venditore si può diventare. Ed è una cosa che posso fare anche facendo già un lavoro a tempo pieno.»
+    </div>
+    <button class="btn" type="button" id="dopoTestim">Continua →</button>
+  </div>
+
+  <!-- Il piano è pronto, poi i contatti uno alla volta (Cardone) -->
+  <div class="schermo" data-s="pronto">
+    <div class="eyebrow">Test completato</div>
+    <h1 class="dom"><span id="pNome"></span>, il tuo piano è pronto.</h1>
+    <p class="perche">Dove te lo mando?</p>
+    <form id="fWa">
+      <label for="wa"><b>Il tuo WhatsApp</b> <span class="muted">(il piano arriva qui)</span></label>
+      <input class="campo" id="wa" type="tel" autocomplete="tel" placeholder="Es. 333 123 4567" required>
+      <div class="errore" id="eWa">Scrivi un numero di cellulare valido.</div>
+      <button class="btn" type="submit">Continua →</button>
+    </form>
+    <form id="fMail" style="display:none">
+      <label for="mail"><b>La tua email</b> <span class="muted">(per la copia da conservare)</span></label>
+      <input class="campo" id="mail" type="email" autocomplete="email" placeholder="nome@esempio.it" required>
+      <button class="btn" type="submit">Mostrami il mio piano →</button>
+    </form>
+    <p class="nota">Lasciando i dati accetti di essere contattato da Luca Frassine su WhatsApp, per telefono e per email. Puoi disiscriverti quando vuoi.</p>
+  </div>
+
+  <!-- Risultato -->
+  <div class="schermo" data-s="risultato">
+    <div class="eyebrow">Il tuo risultato</div>
+    <h1 class="dom" id="rTitolo"></h1>
+    <div class="esito"><div class="eyebrow" style="font-size:12px">Il tuo profilo</div><h2 id="rProfilo"></h2><p id="rProfiloTxt" style="margin:0"></p></div>
+    <div class="esito"><div class="eyebrow" style="font-size:12px">Il tuo blocco n. 1</div><p id="rBlocco" style="margin:6px 0 0;font-size:19px"></p></div>
+    <div class="esito"><div class="eyebrow" style="font-size:12px">Il tuo piano di 90 giorni</div>
+      <div class="fase"><b>Giorni 1-30 · Le basi</b><span id="rF1"></span></div>
+      <div class="fase"><b>Giorni 31-60 · Le prime chiamate</b>Role play, poi le prime telefonate vere con un copione davanti.</div>
+      <div class="fase"><b>Giorni 61-90 · Il primo incarico</b>Scegliere l'azienda giusta per te e proporti come venditore da remoto.</div>
+    </div>
+    <p class="muted">Sono Luca Frassine e formo venditori da remoto. Il piano che hai qui è il primo passo che faccio fare a tutti.</p>
+    <div id="rAdatto" style="display:none">
+      <div class="esito" style="border-color:var(--red)"><b><span class="nomeQui"></span>, il tuo profilo è adatto per guardare il piano insieme.</b><br>Ti chiamo entro pochi minuti dal <b>348 259 6299</b>: salvalo, così rispondi.</div>
+      <a class="btn" data-link="calendarioCall" href="#" target="_blank" rel="noopener">Preferisci scegliere tu l'orario? Prenota qui<small>Chiamata conoscitiva con Luca · 30 minuti</small></a>
+    </div>
+    <div id="rKit" style="display:none">
+      <div class="esito">Il primo passo del tuo piano è il <b>Kit Seconda Entrata</b>: il manuale «Da Zero a Venditore» e lo script per la prima telefonata.</div>
+      <a class="btn" data-link="checkoutKit" href="#">Prendi il Kit · 47 €<small>Pagamento unico · Accesso immediato</small></a>
+    </div>
+  </div>
+
+</div>
+</section>
+<script>
+(function () {
+  // [id, testo ({n} = nome), perché, scelte, campo libero]
+  var DOMANDE = [
+    ['blocco', '{n}, secondo te cosa ti blocca oggi?', 'Non c\'è una risposta sbagliata: la confronto con le altre risposte.',
+      ['Non so da dove partire', 'Non ho tempo', 'Non so vendere', 'Ho paura di sbagliare o di fare brutte figure', 'Ci ho già provato e non ha funzionato']],
+    ['lavoro', 'Che lavoro fai oggi?', 'Così il piano si adatta ai tuoi orari.',
+      ['Dipendente a tempo pieno', 'Part-time o su turni', 'Partita IVA', 'Sto cercando lavoro']],
+    ['ore', '{n}, quante ore libere hai a settimana?', 'Conta anche le sere e il weekend.',
+      ['Meno di 5', 'Da 5 a 10', 'Da 10 a 20', 'Più di 20']],
+    ['esperienza', 'Hai mai venduto qualcosa, anche per caso?', '',
+      ['Mai', 'Qualcosa, ad amici o online', 'Sì, è stato il mio lavoro']],
+    ['telefono', 'Se domani dovessi chiamare uno sconosciuto per proporgli qualcosa…', '',
+      ['Mi blocco solo a pensarci', 'Ce la farei, se avessi un copione', 'Nessun problema, mi piace parlare']],
+    ['obiettivo', 'Cosa vorresti dalla seconda entrata nei prossimi 12 mesi?', '',
+      ['Qualche centinaio di euro in più al mese', 'Un\'entrata stabile accanto allo stipendio', 'Arrivare a cambiare lavoro']],
+    'testim',
+    ['adesso', '{n}, perché proprio adesso?', '',
+      ['Le spese aumentano e lo stipendio no', 'Voglio più sicurezza per la mia famiglia', 'Il mio lavoro non mi basta più', 'Voglio costruire qualcosa di mio'], true],
+    ['quando', '{n}, se il piano ti convince, quando partiresti?', '',
+      ['Subito', 'Entro un mese', 'Più avanti', 'Di solito rimando']],
+    ['budget', 'Ultima: per partire con una guida, quanto saresti pronto a investire?', 'Serve a proporti la strada adatta al tuo budget, anche gratuita.',
+      ['Per ora niente', 'Fino a 100 €', 'Da 100 a 1.000 €', 'Oltre 1.000 €']]
+  ];
+  var TOT = DOMANDE.filter(function (d) { return d !== 'testim'; }).length;
+  var r = {}, nome = '', i = 0, storia = [];
+  var $ = function (id) { return document.getElementById(id); };
+  function mostra (s) {
+    document.querySelectorAll('.schermo').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-s') === s); });
+    window.scrollTo(0, 0);
+  }
+  function domanda () {
+    var d = DOMANDE[i];
+    if (d === 'testim') return mostra('testim');
+    var num = DOMANDE.slice(0, i + 1).filter(function (x) { return x !== 'testim'; }).length;
+    $('conta').textContent = 'Domanda ' + num + ' di ' + TOT;
+    $('barra').style.width = (num / TOT * 100) + '%';
+    $('testo').textContent = d[1].replace('{n}', nome);
+    $('perche').textContent = d[2]; $('perche').style.display = d[2] ? '' : 'none';
+    $('libero').style.display = d[4] ? '' : 'none';
+    var box = $('scelte'); box.innerHTML = '';
+    d[3].forEach(function (s) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = s;
+      b.onclick = function () {
+        r[d[0]] = s;
+        if (d[4]) r[d[0] + '_parole'] = $('liberoTxt').value.trim();
+        avanti();
+      };
+      box.appendChild(b);
+    });
+    mostra('domanda');
+  }
+  function avanti () { storia.push(i); i++; if (i < DOMANDE.length) domanda(); else { $('pNome').textContent = nome; mostra('pronto'); } }
+  $('indietro').onclick = function () { if (storia.length) { i = storia.pop(); domanda(); } else mostra('ingresso'); };
+  $('dopoTestim').onclick = avanti;
+  $('fNome').onsubmit = function (e) { e.preventDefault(); nome = $('nome').value.trim().split(' ')[0]; nome = nome.charAt(0).toUpperCase() + nome.slice(1); i = 0; storia = []; domanda(); };
+  $('fWa').onsubmit = function (e) {
+    e.preventDefault();
+    var n = $('wa').value.replace(/[^\d+]/g, '');
+    if (!/^(\+?39)?3\d{8,9}$/.test(n)) { $('eWa').style.display = 'block'; return; }
+    $('eWa').style.display = 'none'; r.whatsapp = n; $('fWa').style.display = 'none'; $('fMail').style.display = ''; $('mail').focus();
+  };
+  $('fMail').onsubmit = function (e) { e.preventDefault(); r.email = $('mail').value.trim(); risultato(); };
+
+  // Profilo, blocco e piano dalle risposte (regole semplici: il piano scritto dall'AI è il passo dopo la prova)
+  function risultato () {
+    var paura = r.telefono === 'Mi blocco solo a pensarci' || r.blocco === 'Ho paura di sbagliare o di fare brutte figure';
+    var venduto = r.esperienza === 'Sì, è stato il mio lavoro';
+    var oreTante = r.ore === 'Da 10 a 20' || r.ore === 'Più di 20';
+    var profilo =
+      paura ? ['Il Riservato', 'Non ti manca la voglia: ti manca un copione. Chi parte da qui, di solito, è quello che ascolta meglio, e nella vendita ascoltare vale più che parlare.'] :
+      (r.lavoro === 'Sto cercando lavoro' || r.blocco === 'Ci ho già provato e non ha funzionato') ? ['Il Ripartente', 'Hai già fatto il passo più difficile: decidere di cambiare. Stavolta serve una strada con qualcuno che ti corregge.'] :
+      (venduto && oreTante) ? ['Il Pronto', 'Sei più vicino di quanto pensi: devi solo trasformare quello che sai in un lavoro da remoto.'] :
+      ['Il Comunicatore', 'Hai già la parte che non si insegna. Ti manca il metodo: cosa chiedere, in che ordine, come chiudere.'];
+    // «Tu pensi che sia X, le tue risposte dicono Y» (Hormozi)
+    var vero =
+      paura ? 'Dalle tue risposte, il tuo blocco vero è la paura del telefono. Si supera con un copione e un po\' di prove, non con il coraggio.' :
+      (r.blocco === 'Non ho tempo' && r.ore !== 'Meno di 5') ? 'Dalle tue risposte non è il tempo: ne hai abbastanza. Ti manca un metodo che ti dica cosa fare in quelle ore.' :
+      venduto ? 'Dalle tue risposte, il tuo blocco vero è il punto di partenza: sai già vendere, ti manca il modo per farlo da remoto, accanto al tuo lavoro.' :
+      'Dalle tue risposte, il tuo blocco vero è il metodo: oggi non sai cosa fare, in che ordine e con quali parole.';
+    $('rTitolo').textContent = nome + ', ecco il tuo piano.';
+    $('rProfilo').textContent = profilo[0]; $('rProfiloTxt').textContent = profilo[1];
+    $('rBlocco').textContent = 'Tu pensi che il problema sia «' + r.blocco.toLowerCase() + '». ' + vero;
+    var ore = { 'Meno di 5': '3-4 ore a settimana', 'Da 5 a 10': '5-6 ore a settimana', 'Da 10 a 20': '8-10 ore a settimana', 'Più di 20': '10 ore a settimana' }[r.ore];
+    $('rF1').textContent = 'Come funziona la vendita da remoto e le prime domande da fare al cliente. Ti bastano ' + ore + (r.lavoro === 'Part-time o su turni' ? ', da incastrare tra i turni.' : ', la sera o nel weekend.');
+    // Profilo adatto alla chiamata: parte presto, ha almeno 5 ore, è pronto a investire almeno 100 €
+    var adatto = (r.quando === 'Subito' || r.quando === 'Entro un mese') && r.ore !== 'Meno di 5' && (r.budget === 'Da 100 a 1.000 €' || r.budget === 'Oltre 1.000 €');
+    document.querySelectorAll('.nomeQui').forEach(function (x) { x.textContent = nome; });
+    $('rAdatto').style.display = adatto ? '' : 'none';
+    $('rKit').style.display = adatto ? 'none' : '';
+    try { sessionStorage.setItem('eg_quiz', JSON.stringify({ nome: nome, risposte: r, profilo: profilo[0], adatto: adatto })); } catch (e) {}
+    mostra('risultato');
+  }
+})();
+</script>
+</body>
+</html>
