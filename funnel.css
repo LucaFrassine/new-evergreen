@@ -74,7 +74,7 @@ footer a{color:#4a4e56}
 .btn-sec:hover{background:#fde8eb}
 /* Testimonianze video: copertina con il volto, il video parte al clic */
 .prove{display:grid;gap:16px;max-width:980px}
-@media (min-width:800px){.prove{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:800px){.prove{grid-template-columns:repeat(2,1fr)}}
 .testim{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .testim-video,.testim-iframe{display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;position:relative;cursor:pointer;background:#000 center/cover no-repeat}
 .testim-video .play-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:var(--red);box-shadow:0 4px 14px rgba(0,0,0,.4)}
