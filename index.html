@@ -59,11 +59,11 @@ a{color:inherit}
 .hlist{grid-area:list;border-top:1px solid #2a2b34;padding-top:24px}
 .hlist h3{font-size:21px;margin-bottom:16px}
 .hlist .ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0}
-.video{position:relative;aspect-ratio:16/10;background:#000 center/cover no-repeat;border:1px solid #2a2b34;border-radius:8px;overflow:hidden;
+.video{position:relative;aspect-ratio:16/10;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),#000 url(https://i.ytimg.com/vi/lxrLGlw3UNQ/maxresdefault.jpg) center/cover no-repeat;border:1px solid #2a2b34;border-radius:8px;overflow:hidden;
   display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
 .video .play{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid #fff;display:flex;align-items:center;justify-content:center}
 .video .play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
-.video span{color:#cfd2da;font-size:15px}
+.video span{color:#fff;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 a.video{text-decoration:none}
 .proof{display:flex;align-items:center;gap:10px;margin-top:14px;color:#c7cad2;font-size:14px}
 .card{background:#14151c;border:1px solid #2a2b34;border-radius:10px;padding:24px}
@@ -291,6 +291,9 @@ fbq('track','PageView');
 .pop-box h3{font-size:26px;margin:0 30px 6px 0;color:#fff}
 .pop-sub{font-size:15px;color:#b9bcc6;margin-bottom:14px}
 .pop-x{position:absolute;top:8px;right:10px;background:none;border:0;color:#b9bcc6;font-size:30px;line-height:1;cursor:pointer;padding:4px 8px}
+.pop-anteprima{position:relative;aspect-ratio:16/9;margin:0;border-radius:8px;overflow:hidden;background:#000 url(https://i.ytimg.com/vi/lxrLGlw3UNQ/hqdefault.jpg) center/cover no-repeat}
+.pop-anteprima iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.pop-nota{font-size:13px;color:#6b6f78;margin:6px 0 12px}
 @keyframes popin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .sticky-cta{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:900;width:calc(100% - 32px);max-width:420px;font-size:20px;padding:15px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s ease}
 .sticky-cta.on{transform:translate(-50%,0)}
@@ -510,6 +513,8 @@ form input::placeholder{color:#6b6f76}
   <div class="pop-box card">
     <button type="button" class="pop-x" aria-label="Chiudi" data-chiudi>&times;</button>
     <h3 id="pop-t">Dove ti mando la video-guida?</h3>
+    <div class="pop-anteprima" id="pop-anteprima"></div>
+    <p class="pop-nota">▶ Anteprima: lascia i dati e la guardi intera</p>
     <p class="pop-sub">Lascia i tuoi dati e la guardi subito. Insieme ricevi la guida PDF e la scheda sul lavoro dipendente.</p>
     <form onsubmit="return optin(event, 1)" novalidate>
       <div class="f">
@@ -605,18 +610,25 @@ function optin(e, k){
   };
   try { sessionStorage.setItem('eg_lead', JSON.stringify({ name: name, email: email, phone: phone })); } catch (err) {}
   function avanti(){ window.location.href = 'domande.html'; }
-  // Lo stesso webhook della pagina di prima: il workflow GHL crea il lead e manda il Lead a Meta (API di conversione).
-  fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/e143354b-ca09-4520-bca9-7a04ec3e3be0', {
+  // Webhook del workflow «Gennaio – Iscrizione dalla landing»: crea il contatto, tag optin-evergreen1, opportunità in «Gennaio 2027».
+  // Lead a Meta dal sito (API Conversions), il contatto lo crea il webhook di Automato
+  fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function(){});
+  fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/92f62f62-b506-45bf-a6c8-be4543e5b6b0', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
   }).then(avanti).catch(avanti);
   return false;
 }
 // Popup di iscrizione: lo aprono il video e tutti i pulsanti con data-popup.
 var POPUP = document.getElementById('popup');
+var ANTEPRIMA = document.getElementById('pop-anteprima');
 function apriPopup(ev){ if(ev) ev.preventDefault(); POPUP.hidden = false; document.body.classList.add('pop-aperto');
-  setTimeout(function(){ document.getElementById('nome1').focus(); }, 50);
+  if (!ANTEPRIMA.querySelector('iframe')) { var f = document.createElement('iframe'); f.title = 'Anteprima della video-guida'; f.allow = 'autoplay; encrypted-media'; f.tabIndex = -1;
+    f.src = 'https://www.youtube-nocookie.com/embed/lxrLGlw3UNQ?autoplay=1&mute=1&controls=0&disablekb=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&start=0&end=25&loop=1&playlist=lxrLGlw3UNQ';
+    ANTEPRIMA.insertBefore(f, ANTEPRIMA.firstChild); }
+  // sul telefono niente tastiera subito: prima si vede l'anteprima
+  if (window.matchMedia('(min-width:700px)').matches) setTimeout(function(){ document.getElementById('nome1').focus(); }, 50);
   if (window.fbq && !apriPopup.fatto) { fbq('trackCustom', 'AperturaModulo'); apriPopup.fatto = true; } }
-function chiudiPopup(){ POPUP.hidden = true; document.body.classList.remove('pop-aperto'); }
+function chiudiPopup(){ POPUP.hidden = true; document.body.classList.remove('pop-aperto'); var f = ANTEPRIMA.querySelector('iframe'); if (f) f.remove(); }
 document.querySelectorAll('[data-popup]').forEach(function(a){ a.addEventListener('click', apriPopup); });
 POPUP.addEventListener('click', function(ev){ if (ev.target === POPUP || ev.target.hasAttribute('data-chiudi')) chiudiPopup(); });
 document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && !POPUP.hidden) chiudiPopup(); });

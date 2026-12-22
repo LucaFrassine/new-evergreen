@@ -18,10 +18,15 @@ canvas{display:block}
 #joy{left:22px}#look{right:22px}
 #joy i,#look i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.75);pointer-events:none}
 #joy b,#look b{position:absolute;top:-22px;left:0;right:0;text-align:center;font:600 12px Barlow,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
-#aiuto{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.75);padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px;z-index:20}
-#obiettivo{position:fixed;top:50px;left:50%;transform:translateX(-50%);background:#f0b35b;color:#15171b;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;display:none;white-space:nowrap}
-#sub{position:fixed;left:50%;bottom:20px;z-index:45!important;transform:translateX(-50%);width:min(640px,92vw);background:rgba(10,12,16,.85);border-radius:14px;padding:12px 16px;font-size:17px;line-height:1.4;z-index:26;display:none}
+#aiuto{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.6);padding:4px 10px;border-radius:999px;font-weight:600;font-size:10.5px;opacity:.85;white-space:nowrap;z-index:20}
+#obiettivo{position:fixed;top:50px;left:50%;transform:translateX(-50%);background:#f0b35b;color:#15171b;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;display:none;white-space:nowrap;top:38px;font-size:16px;padding:9px 18px;box-shadow:0 0 0 0 rgba(240,179,91,.7);animation:pulsa 1.4s infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(240,179,91,.75)}70%{box-shadow:0 0 0 14px rgba(240,179,91,0)}100%{box-shadow:0 0 0 0 rgba(240,179,91,0)}}
+#sub{position:fixed;left:50%;bottom:12px;z-index:45!important;transform:translateX(-50%);width:min(520px,90vw);background:rgba(10,12,16,.78);border-radius:10px;padding:7px 12px;font-size:13.5px;line-height:1.35;z-index:26;display:none}
 #sub b{color:#f0b35b;margin-right:6px}
+#bolla{position:fixed;z-index:30;display:none;transform:translate(-50%,-100%);flex-direction:column;gap:8px;align-items:stretch;width:max-content;max-width:88vw}
+#bolla button{font:700 15px Barlow,system-ui,sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#bolla .si{background:#f0b35b;color:#15171b;animation:pulsa 1.4s infinite}
+#bolla .no{background:rgba(255,255,255,.88);color:#444;font-weight:600;font-size:13px;padding:8px 16px}
 .ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:40;background:rgba(6,8,12,.55);padding:16px;box-sizing:border-box}
 .card{background:#fff;color:#15171b;border-radius:18px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto;box-sizing:border-box}
 .card h1,.card h2{font:800 32px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 10px}.card h1 span,.card h2 span{color:#C8102E;display:block}
@@ -56,6 +61,7 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
 <div id="aiuto">Joystick o WASD per muoverti · «Guarda», trascina o Q/E per girarti</div>
 <div id="obiettivo"></div>
 <div id="sub"><b></b><span></span></div>
+<div id="bolla"><button class="si" id="si-approfondisco">Sì, voglio la video-guida</button><button class="no" id="no-per-ora">No, non voglio la video-guida</button></div>
 <div id="tel"><div class="av">M</div><b>Marco</b><br><small id="tel-stato">Chiamata in corso</small></div>
 <div class="ov" id="ov-entra"><div class="card">
   <h1>Prova per 4 minuti <span>il lavoro di venditore da remoto</span></h1>
@@ -74,23 +80,17 @@ button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0
   <div class="crm-tab"><b>Da chiamare</b><i>Appuntamenti</i><i>Clienti</i></div>
   <div class="crm-body"><div class="crm-q" id="crm-q"></div><div id="crm-righe"></div></div>
 </div></div></div>
-<div class="ov" id="ov-domanda"><div class="card">
-  <p style="font-weight:700;color:#C8102E;margin-bottom:4px">Luca ti chiede:</p>
-  <h2>Ti interessa <span>approfondire?</span></h2>
-  <p>In questo momento la video-guida per diventare venditore da remoto è <b>gratis</b>. Dentro c'è il passo dopo: la videochiamata con Marco, dove si chiude la vendita.</p>
-  <button class="btn" id="si-approfondisco">Sì, mi interessa</button>
-  <button class="btn alt" id="no-per-ora" style="border:0;font-weight:600;font-size:14px;color:#777">No, per ora no</button>
-</div></div>
 <div class="ov" id="ov-fine"><div class="card">
   <h2 id="fine-tit">Dove ti mando <span>la video-guida?</span></h2>
-  <ul class="lista"><li>cosa succede nella videochiamata con Marco, dove si chiude la vendita</li><li>chi ti paga e come funziona la provvigione</li><li>quante ore servono, anche se hai già un lavoro</li><li>cosa dice il tuo contratto di lavoro</li></ul>
+  <p style="margin:0 0 8px">Ricevi la video-guida e sblocchi la seconda prova: <b>fai tu la videochiamata con Marco, dove si chiude la vendita</b>. Nella video-guida trovi anche:</p>
+  <ul class="lista"><li>chi ti paga e come funziona la provvigione</li><li>quante ore servono, anche se hai già un lavoro</li><li>cosa dice il tuo contratto di lavoro</li></ul>
   <form id="modulo" novalidate>
     <input type="text" id="nome" placeholder="Nome e cognome" autocomplete="name">
     <input type="email" id="email" placeholder="Email" autocomplete="email">
     <input type="tel" id="telefono" placeholder="Numero WhatsApp" autocomplete="tel">
     <label class="consenso"><input type="checkbox" id="consenso"><span>Ho letto la <a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" target="_blank" rel="noopener">Privacy Policy</a> e acconsento a essere ricontattato.</span></label>
     <div id="errore"></div>
-    <button class="btn" id="invia" type="submit">Mandami la video-guida</button>
+    <button class="btn" id="invia" type="submit">Voglio la video-guida e la videochiamata</button>
   </form>
   <span class="small">Gratis · la guardi subito · ti puoi disiscrivere quando vuoi</span>
 </div></div>
@@ -299,19 +299,41 @@ async function personaggio(nome, dati) {
   scene.add(o); return o;
 }
 const luca = await personaggio('luca'); luca.position.set(.2, 0, -2.38); luca.userData.fai('sit');
+// segnale che lampeggia sopra Luca finché non lo raggiungi: freccia che rimbalza e anello a terra
+const segnale = new THREE.Group(), matS = new THREE.MeshBasicMaterial({ color: '#f0b35b', transparent: true, depthTest: false }), matA = new THREE.MeshBasicMaterial({ color: '#f0b35b', transparent: true });
+const freccia = new THREE.Mesh(new THREE.ConeGeometry(.12, .24, 24), matS); freccia.rotation.x = Math.PI; freccia.renderOrder = 9; segnale.add(freccia);
+const anello = new THREE.Mesh(new THREE.RingGeometry(.55, .68, 48), matA); anello.rotation.x = -Math.PI / 2; anello.position.y = -1.5; segnale.add(anello);
+segnale.position.set(luca.position.x, 1.52, luca.position.z + .25); scene.add(segnale);
 // i due personaggi si scaricano mentre si legge la prima scheda; alla scelta si ferma quello che non serve
 const ferma = { uomo: new AbortController(), donna: new AbortController() };
 const scarica = Object.fromEntries(['uomo', 'donna'].map((n) => [n, fetch(`personaggi/${n}.glb`, { signal: ferma[n].signal }).then((r) => r.arrayBuffer()).catch(() => null)]));
 document.getElementById('carica').style.display = 'none';
 const VOCE = new Audio(); VOCE.preload = 'auto';
+let actx = null, passiOut = null, piede = 0; const rumore = [];
+// passo su parquet: tacco (click 2-3 kHz), corpo del legno (300-400 Hz) e punta più leggera; niente bassi sotto i 150 Hz, che le casse di portatile e telefono non riproducono
+function passo() {
+  if (!actx || actx.state !== 'running') return;
+  if (!rumore.length) for (let k = 0; k < 3; k++) { const b = actx.createBuffer(1, actx.sampleRate * .09, actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4); rumore.push(b); }
+  if (!passiOut) { const c = actx.createDynamicsCompressor(); c.threshold.value = -20; c.ratio.value = 6; passiOut = actx.createGain(); passiOut.gain.value = 2; passiOut.connect(c).connect(actx.destination); }
+  const t = actx.currentTime, v = .85 + Math.random() * .3; piede ^= 1;
+  const colpo = (quando, freq, q, vol, dur) => { const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+    s.buffer = rumore[Math.floor(Math.random() * 3)]; s.playbackRate.value = .9 + Math.random() * .25; f.type = 'bandpass'; f.frequency.value = freq * (.9 + Math.random() * .2); f.Q.value = q;
+    g.gain.setValueAtTime(.0001, quando); g.gain.exponentialRampToValueAtTime(vol * v, quando + .003); g.gain.exponentialRampToValueAtTime(.0001, quando + dur);
+    s.connect(f).connect(g).connect(passiOut); s.start(quando); s.stop(quando + dur + .01); };
+  colpo(t, piede ? 2600 : 2300, .9, 1, .035);        // tacco
+  colpo(t, 340, 2.2, 1.4, .09);                       // legno
+  colpo(t + .065, 1700, 1.1, .45, .04);               // punta
+}
 // anteprima dell'ufficio dietro le schede iniziali
 camera.position.set(0, 1.8, 2.8); camera.lookAt(0, 1.1, -2); const anteprima = new THREE.Clock(); renderer.setAnimationLoop(() => { for (const m of mixer) m.update(anteprima.getDelta()); luca.userData.fermo(); renderer.render(scene, camera); });
 await new Promise((ok) => { const ov = document.getElementById('ov-entra'); ov.style.display = 'flex';
-  document.getElementById('entra').onclick = () => { ov.style.display = 'none'; VOCE.muted = true; VOCE.src = 'voci/dove.m4a'; VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
+  document.getElementById('entra').onclick = () => { ov.style.display = 'none'; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (x) {} VOCE.muted = true; VOCE.src = 'voci/silenzio.m4a'; /* sblocco audio di iPhone con un file muto: su alcuni iPhone «muted» non basta */ VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
 const scelta = await new Promise((ok) => { const ov = document.getElementById('ov-scelta'); ov.style.display = 'flex';
   ov.querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { ov.style.display = 'none'; ok(b.dataset.io); }); });
 fbq('trackCustom', 'Esperienza3DInizio', { personaggio: scelta });
 ferma[scelta === 'uomo' ? 'donna' : 'uomo'].abort();
+// la scelta resta anche per la seconda simulazione, che può aprirsi in un'altra scheda o dal link nell'email
+try { localStorage.setItem('eg_io', scelta); sessionStorage.setItem('eg_io', scelta); } catch (x) {}
 const car = document.getElementById('carica'); car.querySelector('b').textContent = 'Stai entrando…'; car.querySelector('#barra').style.display = 'none'; document.getElementById('pct').textContent = '';
 car.style.display = 'flex'; car.style.background = 'rgba(13,16,22,.6)';
 const io = await personaggio(scelta, await scarica[scelta]); car.style.display = 'none'; io.position.set(0, 0, 2.4); io.rotation.y = Math.PI; io.userData.fai('idle');
@@ -389,7 +411,7 @@ const SCENE = {
 const stato = { fase: 'trova', giuste: 0 };
 
 async function incontro() {
-  stato.fase = 'parla'; comandi(false); meta = null; obiettivo('');
+  stato.fase = 'parla'; comandi(false); meta = null; obiettivo(''); segnale.visible = false;
   scena = SCENE.luca; await parla('ciao');
   // ti siedi davanti a Luca
   io.position.set(.2, 0, -.62); io.rotation.y = Math.PI; io.userData.fai('sit'); scena = SCENE.seduto; await pausa(400);
@@ -419,11 +441,11 @@ async function chiamata() {
   // finale (Cialdini: un piccolo sì prima dei dati; Brunson/Halbert: il dono arriva al picco, con un anello aperto su Marco)
   scena = SCENE.finale; obiettivo(''); await parla('fine'); await parla('approfondire');
   fbq('trackCustom', 'Esperienza3DFine', { punteggio: stato.giuste });
-  $('ov-domanda').style.display = 'flex';
+  $('bolla').style.display = 'flex';
 }
-$('si-approfondisco').onclick = async () => { $('ov-domanda').style.display = 'none'; fbq('trackCustom', 'Esperienza3DSi');
+$('si-approfondisco').onclick = async () => { $('bolla').style.display = 'none'; fbq('trackCustom', 'Esperienza3DSi');
   $('fine-tit').innerHTML = 'Dove ti mando <span>la video-guida?</span>'; $('ov-fine').style.display = 'flex'; parla('dove'); };
-$('no-per-ora').onclick = async () => { $('ov-domanda').style.display = 'none';
+$('no-per-ora').onclick = async () => { $('bolla').style.display = 'none';
   $('fine-tit').innerHTML = 'Se cambi idea, <span>la video-guida è qui</span>'; await parla('no'); $('ov-fine').style.display = 'flex'; };
 
 function telefonoValido(v) { v = v.replace(/[\s.\-()]/g, ''); if (/^3\d{8,9}$/.test(v)) v = '+39' + v; else if (/^0039/.test(v)) v = '+' + v.slice(2); return /^\+\d{9,14}$/.test(v) ? v : ''; }
@@ -441,13 +463,20 @@ $('modulo').addEventListener('submit', (e) => {
     utm_content: q.get('utm_content') || '', utm_term: q.get('utm_term') || '', fbclid: q.get('fbclid') || '', fbp: ck('_fbp'), fbc: ck('_fbc'),
     punteggio: String(stato.giuste) };
   try { sessionStorage.setItem('eg_lead', JSON.stringify({ name: nome, email, phone: tel })); } catch (x) {}
-  const dopo = () => { $('ov-fine').style.display = 'none'; $('dopo-nome').textContent = parti[0]; $('ov-dopo').style.display = 'flex'; };
-  // stesso webhook della landing: il workflow GHL crea il lead e manda il Lead a Meta
-  fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/e143354b-ca09-4520-bca9-7a04ec3e3be0', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(dopo).catch(dopo);
+  try { sessionStorage.setItem('eg_io', scelta); } catch (x) {}
+  // dopo i dati si entra nella seconda simulazione: casa tua, videochiamata con Marco, video-guida sulla TV, Kit
+  try { localStorage.setItem('eg_nome', nome); localStorage.setItem('eg_email', email); } catch (x) {}
+  // tag esperienza-3d su Automato: keepalive, così la richiesta finisce anche mentre si passa alla casa
+  const dopo = () => { fetch('/api/esperienza', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passo: 'optin', email, nome }) }).catch(() => {});
+    const u = new URLSearchParams(location.search); u.set('io', scelta); location.href = '../casa/?' + u; };
+  // stesso webhook della landing: il workflow di Automato crea il contatto e l'opportunità
+  // Lead a Meta dal sito (API Conversions), il contatto lo crea il webhook di Automato
+  fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function(){});
+  fetch('https://services.leadconnectorhq.com/hooks/EKDcSusSbbWCUYQ2J1G0/webhook-trigger/92f62f62-b506-45bf-a6c8-be4543e5b6b0', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(dopo).catch(dopo);
 });
 
-obiettivo('Trova Luca nel suo ufficio');
-const orologio = new THREE.Clock(), dietro = new THREE.Vector3(), mira = new THREE.Vector3(), guardo = new THREE.Vector3();
+obiettivo('👉 Vai verso Luca');
+let strada = .45; const orologio = new THREE.Clock(), dietro = new THREE.Vector3(), mira = new THREE.Vector3(), guardo = new THREE.Vector3();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(orologio.getDelta(), .05);
   for (const m of mixer) m.update(dt);
@@ -458,18 +487,22 @@ renderer.setAnimationLoop(() => {
   const ang = Math.PI + yawCam, avanti = new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), destra = new THREE.Vector3(-avanti.z, 0, avanti.x);
   // movimento dal joystick e da WASD/frecce, rispetto a dove guardi
   const fw = -joyV.y + ((tasti.w || tasti.arrowup) ? 1 : 0) - ((tasti.s || tasti.arrowdown) ? 1 : 0), sx = joyV.x + ((tasti.d || tasti.arrowright) ? 1 : 0) - ((tasti.a || tasti.arrowleft) ? 1 : 0);
-  const dir = avanti.clone().multiplyScalar(fw).addScaledVector(destra, sx); let cammina = false;
+  const dir = avanti.clone().multiplyScalar(fw).addScaledVector(destra, sx); let cammina = false; const prima = io.position.clone();
   if (bloccato) dir.set(0, 0, 0);
   if (dir.lengthSq() > .02) { meta = null; const l = Math.min(dir.length(), 1); dir.normalize(); dentro(io.position.addScaledVector(dir, 1.5 * l * dt)); cammina = true;
     const r = Math.atan2(dir.x, dir.z); io.rotation.y += Math.atan2(Math.sin(r - io.rotation.y), Math.cos(r - io.rotation.y)) * .2; }
   else if (meta && !bloccato) { dentro(meta); const d = meta.clone().sub(io.position); const l = d.length(); if (l < .05) meta = null; else { d.normalize(); io.position.addScaledVector(d, Math.min(l, 1.4 * dt)); cammina = true; const r = Math.atan2(d.x, d.z); io.rotation.y += Math.atan2(Math.sin(r - io.rotation.y), Math.cos(r - io.rotation.y)) * .2; } }
   if (!bloccato) io.userData.fai(cammina ? 'walk' : 'idle');
+  if (cammina) { strada += io.position.distanceTo(prima); if (strada > .55) { strada = 0; passo(); } } else strada = .45;
+  if (segnale.visible) { const t = orologio.elapsedTime; freccia.position.y = Math.abs(Math.sin(t * 3)) * .18; matS.opacity = matA.opacity = .55 + .45 * Math.abs(Math.sin(t * 4)); anello.scale.setScalar(1 + .15 * Math.sin(t * 4)); }
   if (stato.fase === 'trova' && io.position.distanceTo(luca.position) < 2.7) incontro();
   // camera in terza persona: dietro e sopra il giocatore; lo sguardo alza o abbassa la visuale
   dietro.set(io.position.x - avanti.x * 2.2, 2.0 - pitchCam * .9, io.position.z - avanti.z * 2.2);
   dietro.x = THREE.MathUtils.clamp(dietro.x, -W / 2 + .2, W / 2 - .2); dietro.z = THREE.MathUtils.clamp(dietro.z, -D / 2 + .2, D / 2 - .2);
   if (scena) { camera.position.lerp(scena[0], .06); guardo.lerp(scena[1], .08); camera.lookAt(guardo); }
   else { camera.position.lerp(dietro, .1); mira.set(io.position.x + avanti.x * 1.5, 1.3 + pitchCam * 1.6, io.position.z + avanti.z * 1.5); guardo.copy(mira); camera.lookAt(mira); }
+  if ($('bolla').style.display === 'flex') { const v = new THREE.Vector3(luca.position.x, 1.6, luca.position.z).project(camera), h = $('bolla').offsetHeight, w = $('bolla').offsetWidth;
+    $('bolla').style.left = THREE.MathUtils.clamp((v.x + 1) / 2 * innerWidth, w / 2 + 8, innerWidth - w / 2 - 8) + 'px'; $('bolla').style.top = THREE.MathUtils.clamp((1 - v.y) / 2 * innerHeight, h + 8, innerHeight - 90) + 'px'; }
   renderer.render(scene, camera);
 });
 </script>

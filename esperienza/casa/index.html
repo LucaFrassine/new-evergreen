@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa tua · la videochiamata con Marco</title>
+<meta name="robots" content="noindex">
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1453532389593829');fbq('track','PageView');</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500&family=Barlow+Condensed:wght@800&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0d1016;overflow:hidden;touch-action:none;font-family:Barlow,sans-serif;color:#fff}
+canvas{display:block}
+#carica{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d1016;z-index:30;gap:14px}
+#carica b{font:800 30px "Barlow Condensed",sans-serif;text-transform:uppercase}
+#barra{width:220px;height:6px;background:#262a33;border-radius:9px;overflow:hidden}#barra i{display:block;height:100%;width:0;background:#f0b35b;transition:width .2s}
+#joy,#look{position:fixed;bottom:22px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);z-index:25;touch-action:none;user-select:none}
+#joy{left:22px}#look{right:22px}
+#joy i,#look i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.75);pointer-events:none}
+#joy b,#look b{position:absolute;top:-22px;left:0;right:0;text-align:center;font:600 12px Barlow,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
+#aiuto{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.6);padding:4px 10px;border-radius:999px;font-weight:600;font-size:10.5px;opacity:.85;white-space:nowrap;z-index:20}
+#obiettivo{position:fixed;top:50px;left:50%;transform:translateX(-50%);background:#f0b35b;color:#15171b;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;z-index:20;display:none;white-space:nowrap;top:38px;font-size:16px;padding:9px 18px;box-shadow:0 0 0 0 rgba(240,179,91,.7);animation:pulsa 1.4s infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(240,179,91,.75)}70%{box-shadow:0 0 0 14px rgba(240,179,91,0)}100%{box-shadow:0 0 0 0 rgba(240,179,91,0)}}
+#sub{position:fixed;left:50%;bottom:12px;z-index:45!important;transform:translateX(-50%);width:min(520px,90vw);background:rgba(10,12,16,.78);border-radius:10px;padding:7px 12px;font-size:13.5px;line-height:1.35;z-index:26;display:none}
+#sub b{color:#f0b35b;margin-right:6px}
+#bolla{position:fixed;z-index:30;display:none;transform:translate(-50%,-100%);flex-direction:column;gap:8px;align-items:stretch;width:max-content;max-width:88vw}
+#bolla button{font:700 15px Barlow,system-ui,sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#bolla .si{background:#f0b35b;color:#15171b;animation:pulsa 1.4s infinite}
+#bolla .no{background:rgba(255,255,255,.88);color:#444;font-weight:600;font-size:13px;padding:8px 16px}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:40;background:rgba(6,8,12,.55);padding:16px;box-sizing:border-box}
+.card{background:#fff;color:#15171b;border-radius:18px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto;box-sizing:border-box}
+.card h1,.card h2{font:800 32px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 10px}.card h1 span,.card h2 span{color:#C8102E;display:block}
+.card p{margin:0 0 14px;line-height:1.45}.small{display:block;text-align:center;font-size:12px;color:#777;margin-top:10px}
+.btn{display:block;width:100%;border:0;border-radius:999px;background:#15171b;color:#fff;font:700 17px Barlow,sans-serif;padding:14px;cursor:pointer;margin-top:8px;text-align:center;text-decoration:none;box-sizing:border-box}
+.btn.alt{background:#fff;color:#15171b;border:2px solid #15171b}.btn:disabled{opacity:.5}
+.chi{display:flex;gap:12px}.chi button{flex:1;border:2px solid #ddd;border-radius:14px;background:#f6f5f2;padding:18px 8px;font:700 18px Barlow,sans-serif;cursor:pointer}.chi button span{display:block;font-size:40px}
+.opz{display:block;width:100%;text-align:left;border:2px solid #e2e0da;background:#f7f6f2;border-radius:12px;padding:12px 14px;margin-top:8px;font:600 15px/1.35 Barlow,sans-serif;cursor:pointer;color:#15171b}
+.opz:hover{border-color:#15171b}.opz small{display:block;font-weight:500;color:#666;margin-top:3px}
+.pc{background:#eef3fb;border-radius:14px;padding:16px}.pc .bar{font:700 13px Barlow;color:#1d3f8a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+#tel{position:fixed;top:90px;right:16px;background:#15171b;border-radius:18px;padding:14px 18px;z-index:27;display:none;text-align:center;min-width:150px}
+#tel .av{width:52px;height:52px;border-radius:50%;background:#2f6b3a;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font:800 24px Barlow}#tel small{color:#9aa3b5}
+.punti{font:800 54px "Barlow Condensed";color:#C8102E}
+input[type=text],input[type=email],input[type=tel]{width:100%;box-sizing:border-box;padding:13px;border:2px solid #ddd;border-radius:12px;font:500 16px Barlow;margin-bottom:8px}
+.consenso{display:flex;gap:8px;font-size:13px;align-items:flex-start;margin:4px 0 6px}#errore{color:#C8102E;font-size:14px;min-height:18px}
+.lista{margin:0 0 12px;padding-left:20px;line-height:1.5}
+#ov-crm .schermo{background:#1b1d22;border-radius:16px;padding:10px;width:min(760px,100%);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.crm{background:#f4f6fa;color:#15171b;border-radius:8px;overflow:hidden;font-size:14px}
+.crm-top{display:flex;align-items:center;gap:10px;background:#1d3f8a;color:#fff;padding:10px 14px;font-weight:700}.crm-top span{margin-left:auto;font-weight:500;font-size:12px;opacity:.8}
+.crm-tab{display:flex;gap:6px;padding:10px 14px 0;font-size:12px;font-weight:700;color:#666}.crm-tab b{background:#fff;border-radius:8px 8px 0 0;padding:6px 10px;color:#1d3f8a}.crm-tab i{font-style:normal;padding:6px 10px}
+.crm-body{background:#fff;padding:12px 14px}.crm-q{font-weight:700;margin-bottom:8px}
+.riga{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid #e6e8ee;border-radius:10px;margin-bottom:6px;background:#fff;text-align:left;width:100%;font:inherit;color:inherit}
+button.riga{cursor:pointer}button.riga:hover{border-color:#1d3f8a;background:#f0f4ff}.riga.off{opacity:.55}
+.riga .av{width:34px;height:34px;border-radius:50%;background:#d9e2f5;color:#1d3f8a;display:flex;align-items:center;justify-content:center;font-weight:800}
+.riga small{display:block;color:#666;font-size:12px}.tag{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.tag.v{background:#dff3e4;color:#1f7a3a}.tag.g{background:#eceef2;color:#555}.tag.r{background:#fde2e2;color:#b3261e}.tag.b{background:#e3ebff;color:#1d3f8a}
+#ov-call{background:rgba(6,8,12,.35);align-items:flex-start;padding-top:56px}
+.meet{width:min(760px,100%);background:#1b1d22;border-radius:16px;padding:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.meet-top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:#cfd5e2;padding:2px 6px 8px}.meet-top i{width:8px;height:8px;border-radius:50%;background:#e5484d;display:inline-block}.meet-top span{margin-left:auto;font-weight:600;color:#8d95a6}
+.meet-main{position:relative;background:#2a2e36;border-radius:12px;height:min(30vh,240px);display:flex;align-items:center;justify-content:center}
+.av{width:96px;height:96px;border-radius:50%;background:#3d6fb6;display:flex;align-items:center;justify-content:center;font:800 40px Barlow;color:#fff;transition:box-shadow .15s}
+.av.parla{box-shadow:0 0 0 6px rgba(116,214,138,.85)}
+.meet-main b{position:absolute;left:12px;bottom:10px;font-size:13px;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px}
+.tu{position:absolute;right:10px;bottom:10px;width:110px;height:70px;border-radius:8px;background:#3a3f49;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#cfd5e2}
+.meet-q{color:#fff;font-weight:700;margin:12px 4px 2px;font-size:15px}
+.meet .opz{background:#f7f6f2}
+#tv-yt{position:fixed;z-index:45;display:none;background:#000;box-shadow:0 0 0 2px #111}#tv-yt iframe{width:100%;height:100%;border:0;display:block}
+#banner-kit{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:47;display:none;align-items:center;gap:12px;background:rgba(255,255,255,.96);border-radius:14px;padding:10px 12px 10px 16px;font:500 14px Barlow;color:#15171b;box-shadow:0 8px 30px rgba(0,0,0,.35);width:max-content;max-width:94vw;animation:sale .4s ease-out}
+#banner-kit a{background:#C8102E;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;white-space:nowrap}
+@media (max-width:640px){#banner-kit{flex-direction:column;text-align:center;gap:8px}}
+@keyframes sale{from{opacity:0;transform:translate(-50%,20px)}}
+#esci{position:fixed;top:12px;right:12px;z-index:46;display:none;border:0;border-radius:999px;padding:8px 14px;font:700 13px Barlow;background:rgba(255,255,255,.9);cursor:pointer}
+.prezzo{font:800 44px "Barlow Condensed";color:#C8102E;margin:4px 0 6px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="carica"><b>Casa tua</b><div id="barra"><i></i></div><span id="pct">0%</span></div>
+<div id="aiuto">Joystick o WASD per muoverti · «Guarda», trascina o Q/E per girarti</div>
+<div id="obiettivo"></div>
+<div id="sub"><b></b><span></span></div>
+<button id="esci">Salta il video ›</button>
+<div id="tv-yt"><div id="tv-player"></div></div>
+<div id="banner-kit"><span><b>Kit Seconda Entrata</b> · le parole esatte per le tue prime telefonate · 47 €</span><a id="banner-compra" href="../../checkout.html">Voglio il Kit Seconda Entrata ›</a></div>
+<div class="ov" id="ov-entra"><div class="card">
+  <h1><span id="ciao-nome">Fatto!</span> Seconda prova: la videochiamata</h1>
+  <p>Al telefono hai fissato l'appuntamento con Marco. Ora sei a casa tua, è sera: Marco ti aspetta in videochiamata sul portatile. <b>Chiudi la vendita</b>, poi mettiti sul divano e guarda la video-guida.</p>
+  <button class="btn" id="entra">Entra in casa</button>
+  <span class="small">Attiva l'audio · funziona anche da telefono · la video-guida ti arriva anche per email</span>
+</div></div>
+<div class="ov" id="ov-scelta"><div class="card">
+  <h2>Sei un uomo <span>o una donna?</span></h2>
+  <p>Scegli il personaggio.</p>
+  <div class="chi"><button data-io="uomo"><span>🧑🏻</span>Uomo</button><button data-io="donna"><span>👩🏻</span>Donna</button></div>
+</div></div>
+<div class="ov" id="ov-call"><div class="meet">
+  <div class="meet-top"><i></i> Videochiamata · Marco · corso di inglese per il lavoro <span id="timer">00:00</span></div>
+  <div class="meet-main"><div class="av" id="m-av">M</div><b>Marco</b><div class="tu">Tu</div></div>
+  <div class="meet-q" id="call-q"></div><div id="call-opz"></div>
+</div></div>
+<div class="ov" id="ov-vinto"><div class="card">
+  <h2>Vendita chiusa! <span>Marco ha detto sì</span></h2>
+  <p>Corso di inglese per il lavoro: <b>1.500 €</b>. Con una provvigione del 10%, su questa vendita avresti preso:</p>
+  <div class="prezzo">150 €</div>
+  <p id="vinto-punti" style="font-size:14px;color:#555"></p>
+  <span class="small" style="text-align:left;margin:0 0 12px">Esempio indicativo, non una promessa di guadagno.</span>
+  <button class="btn" id="continua">Continua</button>
+</div></div>
+<div class="ov" id="ov-kit"><div class="card">
+  <h2>Il Kit <span>Seconda Entrata</span></h2>
+  <p>Manuale «Da Zero a Venditore» + Script del Primo Approccio: le parole esatte per aprire la telefonata, sia con chi non ti conosce sia con chi ha già prenotato.</p>
+  <div class="prezzo">47 €</div>
+  <a class="btn" id="compra" href="../../checkout.html">Voglio il Kit Seconda Entrata</a>
+  <a class="btn alt" href="../../candidatura.html">Fai il provino con Luca</a>
+  <button class="btn alt" id="rivedi" style="border:0;font-size:14px;color:#777">Rivedi la video-guida</button>
+</div></div>
+<div id="joy"><b>Muoviti</b><i></i></div><div id="look"><b>Guarda</b><i></i></div>
+<script type="module">
+// Seconda simulazione (pagina dopo l'opt-in dell'ufficio): casa del giocatore con TV, divano, comodino col telecomando, tavolino col Kit, scrivania con portatile.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+// shortcut: la video-guida vera non c'è ancora; quando c'è, metti qui il percorso del file mp4 e sulla TV parte quello al posto del video finto
+const YT_ID = 'lxrLGlw3UNQ', BANNER_KIT_DA = 380; // 6:20: nel video il Kit arriva a 6:24 e a 7:21 dici «sotto questo video trovi il pulsante» // la video-guida vera su YouTube: si apre sopra lo schermo della TV
+// i testi sulle texture vanno disegnati con i font già caricati, altrimenti escono con un font di sistema
+await Promise.all(['500 30px Barlow', '600 30px Barlow', '700 30px Barlow', 'italic 500 30px Barlow', '800 30px "Barlow Condensed"'].map((f) => document.fonts.load(f))).catch(() => {});
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#0d1016');
+const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .35;
+const camera = new THREE.PerspectiveCamera(innerWidth < innerHeight ? 70 : 55, innerWidth / innerHeight, .05, 60);
+
+const tela = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, ...o });
+
+
+// ---------- soggiorno 8 x 6, alto 3: vetrata sulla città in fondo, TV a sinistra, scrivania a destra ----------
+const W = 8, D = 6, H = 3;
+const rovere = tela(1024, 1024, (g, w) => { g.fillStyle = '#a98a6a'; g.fillRect(0, 0, w, w);
+  for (let i = 0; i < 8; i++) for (let j = -1; j < 3; j++) { const y = j * 384 + (i % 2) * 192; g.fillStyle = `hsl(30,${24 + Math.random() * 8}%,${48 + Math.random() * 8}%)`; g.fillRect(i * 128 + 1, y + 1, 126, 382); } });
+rovere.wrapS = rovere.wrapT = THREE.RepeatWrapping; rovere.repeat.set(3.5, 3);
+const pav = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat('#ffffff', { map: rovere, roughness: .5 })); pav.rotation.x = -Math.PI / 2; pav.receiveShadow = true; scene.add(pav);
+function parete(w, x, z, ry, colore) { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, H), mat(colore, { roughness: .95 })); p.position.set(x, H / 2, z); p.rotation.y = ry; p.receiveShadow = true; scene.add(p); return p; }
+parete(D, -W / 2, 0, Math.PI / 2, '#3b4250');    // parete della TV, blu ardesia
+parete(D, W / 2, 0, -Math.PI / 2, '#ebe6de');
+parete(W, 0, D / 2, Math.PI, '#ebe6de');
+const soff = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat('#f2f0ec')); soff.rotation.x = Math.PI / 2; soff.position.y = H; scene.add(soff);
+const milano = tela(2048, 900, (g, w, h) => {
+  const cielo = g.createLinearGradient(0, 0, 0, h); cielo.addColorStop(0, '#0b1230'); cielo.addColorStop(.55, '#2a2f5e'); cielo.addColorStop(.8, '#7a4a62'); cielo.addColorStop(1, '#e08a5a'); g.fillStyle = cielo; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 90; i++) g.fillRect(Math.random() * w, Math.random() * h * .35, 1.6, 1.6);
+  const finestre = (x, y, bw, bh, p = .45, c = '#ffd58a') => { g.fillStyle = c; for (let yy = y + 10; yy < y + bh - 6; yy += 14) for (let xx = x + 6; xx < x + bw - 6; xx += 10) if (Math.random() < p) g.fillRect(xx, yy, 5, 7); };
+  const base = h - 40;
+  // città lontana
+  for (let x = 0; x < w; x += 46) { const hh = 60 + Math.random() * 110; g.fillStyle = '#161a35'; g.fillRect(x, base - hh, 44, hh + 40); finestre(x, base - hh, 44, hh, .25, '#e8b871'); }
+  // Duomo con la Madonnina
+  g.fillStyle = '#20244a'; const dx = 330; g.fillRect(dx, base - 120, 260, 160);
+  for (let i = 0; i < 14; i++) { const sx = dx + 8 + i * 18, sh = 40 + (i % 3) * 20; g.beginPath(); g.moveTo(sx, base - 120); g.lineTo(sx + 5, base - 120 - sh); g.lineTo(sx + 10, base - 120); g.fill(); }
+  g.beginPath(); g.moveTo(dx + 118, base - 120); g.lineTo(dx + 130, base - 270); g.lineTo(dx + 142, base - 120); g.fill(); g.fillStyle = '#ffcc55'; g.beginPath(); g.arc(dx + 130, base - 276, 5, 0, 7); g.fill();
+  // Pirellone: losanga sottile
+  g.fillStyle = '#1b2046'; g.beginPath(); g.moveTo(760, base); g.lineTo(752, base - 430); g.lineTo(800, base - 440); g.lineTo(848, base - 430); g.lineTo(840, base); g.fill(); finestre(756, base - 430, 88, 430, .55, '#cfe3ff');
+  // Unicredit con la guglia
+  g.fillStyle = '#1a2152'; g.beginPath(); g.moveTo(980, base); g.lineTo(980, base - 380); g.quadraticCurveTo(1030, base - 470, 1080, base - 520); g.lineTo(1080, base); g.fill();
+  g.fillRect(1076, base - 720, 4, 200); g.fillStyle = '#ff3b3b'; g.beginPath(); g.arc(1078, base - 724, 4, 0, 7); g.fill(); finestre(984, base - 420, 92, 420, .5, '#bfe0ff');
+  // Bosco Verticale: due torri con il verde
+  for (const [bx, bh] of [[1180, 300], [1260, 250]]) { g.fillStyle = '#1d2440'; g.fillRect(bx, base - bh, 62, bh); finestre(bx, base - bh, 62, bh, .5); g.fillStyle = '#3e7a4c'; for (let y = base - bh + 8; y < base; y += 16) { g.fillRect(bx - 6, y, 10, 6); g.fillRect(bx + 58, y + 6, 10, 6); } }
+  // CityLife: il Dritto (Isozaki), lo Storto (Hadid), il Curvo (Libeskind)
+  g.fillStyle = '#1a2050'; g.fillRect(1480, base - 560, 70, 560); g.fillRect(1470, base - 590, 6, 590); g.fillRect(1554, base - 590, 6, 590); finestre(1480, base - 560, 70, 560, .55, '#d6ecff');
+  g.fillStyle = '#1c2254'; for (let i = 0; i < 24; i++) { const y = base - i * 18, sk = Math.sin(i / 24 * Math.PI) * 14; g.fillRect(1610 + sk, y - 18, 64, 19); } finestre(1612, base - 430, 64, 430, .5, '#ffe2a8');
+  g.fillStyle = '#1b2150'; g.beginPath(); g.moveTo(1740, base); g.lineTo(1740, base - 300); g.quadraticCurveTo(1790, base - 330, 1830, base - 260); g.lineTo(1830, base); g.fill(); finestre(1742, base - 300, 86, 300, .5);
+  // luci della strada
+  g.fillStyle = '#0c0f22'; g.fillRect(0, base, w, 40); g.fillStyle = '#ffb35c'; for (let x = 10; x < w; x += 34) g.fillRect(x, base + 14, 3, 3);
+});
+const vista = new THREE.Mesh(new THREE.PlaneGeometry(10.5, 4.2), new THREE.MeshBasicMaterial({ map: milano })); vista.position.set(0, 1.55, -D / 2 - 1.2); scene.add(vista);
+const nero = mat('#15171b', { metalness: .7, roughness: .35 });
+const vetro = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshPhysicalMaterial({ color: '#9fb4c8', transparent: true, opacity: .12, roughness: .05 })); vetro.position.set(0, H / 2, -D / 2); scene.add(vetro);
+for (let x = -W / 2; x <= W / 2 + .01; x += W / 4) { const m = new THREE.Mesh(new THREE.BoxGeometry(.05, H, .06), nero); m.position.set(x, H / 2, -D / 2); scene.add(m); }
+for (const y of [.02, H - .03]) { const m = new THREE.Mesh(new THREE.BoxGeometry(W, .06, .08), nero); m.position.set(0, y, -D / 2); scene.add(m); }
+
+// ---------- luci ----------
+scene.add(new THREE.HemisphereLight('#a8b6e0', '#5a4632', .6));
+const luna = new THREE.DirectionalLight('#8fa6ff', .5); luna.position.set(-2, 4, -6); scene.add(luna);
+const lampada = new THREE.PointLight('#ffcf9a', 7, 7, 1.5); lampada.position.set(-.3, 2.4, -1.2); lampada.castShadow = true; scene.add(lampada);
+const spot = new THREE.SpotLight('#ffe0b8', 40, 8, Math.PI / 4, .7, 1.5); spot.position.set(2.6, 2.9, -1.6); spot.target.position.set(2.6, .7, -2.2); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); scene.add(spot, spot.target);
+const lumeTv = new THREE.PointLight('#7fa8ff', 3, 4, 2); lumeTv.position.set(-3.4, 1.5, -.2); scene.add(lumeTv);
+
+// ---------- arredi ----------
+const loader = new GLTFLoader(), gestione = loader.manager;
+gestione.onProgress = (u, n, tot) => { const p = Math.round(n / tot * 100); document.querySelector('#barra i').style.width = p + '%'; document.getElementById('pct').textContent = p + '%'; };
+function metti(nome, x, y, z, ry = 0, s = 1) { loader.load(`../v3/modelli/${nome}/${nome}.gltf`, (g) => { const o = g.scene; o.position.set(x, y, z); o.rotation.y = ry; o.scale.setScalar(s);
+  o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(o); }); }
+const box = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; scene.add(b); return b; };
+const noce = mat('#5b3a24', { roughness: .4 });
+// TV grande a parete sopra un mobile basso
+const TVX = -W / 2 + .06, TVZ = -.2;
+const tvTela = document.createElement('canvas'); tvTela.width = 1280; tvTela.height = 720; const tvG = tvTela.getContext('2d');
+const tvTex = new THREE.CanvasTexture(tvTela); tvTex.colorSpace = THREE.SRGBColorSpace;
+const tvSchermo = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.35), new THREE.MeshBasicMaterial({ map: tvTex, toneMapped: false })); tvSchermo.position.set(TVX + .03, 1.55, TVZ); tvSchermo.rotation.y = Math.PI / 2; scene.add(tvSchermo);
+box(.04, 1.43, 2.48, nero, TVX, 1.55, TVZ);
+box(.42, .45, 2.6, mat('#2b2622', { roughness: .5 }), -W / 2 + .22, .225, TVZ);
+function tvSpenta(riga = 'Prendi il telecomando sul comodino') { tvG.fillStyle = '#0b0e14'; tvG.fillRect(0, 0, 1280, 720); tvG.fillStyle = '#f0b35b'; tvG.font = '800 64px "Barlow Condensed"'; tvG.textAlign = 'center'; tvG.fillText('VIDEO-GUIDA', 640, 330);
+  tvG.fillStyle = '#9aa3b5'; tvG.font = '600 38px Barlow'; tvG.fillText(riga, 640, 400); tvG.textAlign = 'left'; tvTex.needsUpdate = true; }
+// divano rivolto verso la TV, tappeto e tavolino
+const tessuto = mat('#7d8590', { roughness: .95 }), cuscino = mat('#8b939e', { roughness: 1 });
+box(.95, .42, 2.3, tessuto, -1.0, .21, TVZ); box(.24, .5, 2.3, tessuto, -.4, .67, TVZ); box(.95, .3, .2, tessuto, -1.0, .57, TVZ - 1.15); box(.95, .3, .2, tessuto, -1.0, .57, TVZ + 1.15);
+for (let i = 0; i < 2; i++) box(.85, .12, 1.02, cuscino, -1.05, .48, TVZ - .52 + i * 1.04);
+const tappeto = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3), mat('#cdbfa8', { roughness: 1 })); tappeto.rotation.x = -Math.PI / 2; tappeto.position.set(-2.2, .004, TVZ); tappeto.receiveShadow = true; scene.add(tappeto);
+metti('modern_coffee_table_01', -2.3, 0, TVZ, Math.PI / 2);
+// comodino accanto al divano, con il telecomando
+const COM = new THREE.Vector3(-1.0, 0, 1.45);
+box(.5, .55, .45, noce, COM.x, .275, COM.z);
+const telecomando = new THREE.Group(); telecomando.position.set(COM.x, .565, COM.z); telecomando.rotation.y = .4; scene.add(telecomando);
+const tc = new THREE.Mesh(new THREE.BoxGeometry(.05, .022, .18), nero); tc.castShadow = true; telecomando.add(tc);
+const tasto = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .006, 12), new THREE.MeshBasicMaterial({ color: '#e5484d' })); tasto.position.set(0, .013, -.06); telecomando.add(tasto);
+// scrivania a destra, verso la vetrata: portatile e Kit
+const SCR = new THREE.Vector3(2.6, 0, -2.25);
+box(1.8, .045, .8, noce, SCR.x, .76, SCR.z);
+for (const [x, z] of [[-.85, -.35], [-.85, .35], [.85, -.35], [.85, .35]]) box(.04, .74, .04, nero, SCR.x + x, .37, SCR.z + z);
+const lap = new THREE.Group(); lap.position.set(SCR.x - .15, .783, SCR.z + .05); scene.add(lap);
+const alu = mat('#b9bcc2', { metalness: .8, roughness: .35 });
+const lb = new THREE.Mesh(new THREE.BoxGeometry(.34, .015, .24), alu); lb.position.y = .008; lb.castShadow = true; lap.add(lb);
+const lc = new THREE.Mesh(new THREE.BoxGeometry(.34, .23, .01), alu); lc.position.set(0, .12, -.12); lc.rotation.x = -.2; lc.castShadow = true; lap.add(lc);
+const lapTex = tela(512, 340, (g) => { g.fillStyle = '#2a2e36'; g.fillRect(0, 0, 512, 340); g.fillStyle = '#3d6fb6'; g.beginPath(); g.arc(256, 150, 60, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '800 60px Barlow'; g.textAlign = 'center'; g.fillText('M', 256, 172); g.font = '600 26px Barlow'; g.fillText('Marco · in attesa', 256, 270); });
+const ls = new THREE.Mesh(new THREE.PlaneGeometry(.31, .2), new THREE.MeshBasicMaterial({ map: lapTex })); ls.position.z = .006; lc.add(ls);
+// il Kit: un manuale con la copertina, appoggiato sul tavolino davanti al divano
+const copertina = tela(420, 560, (g, w, h) => { g.fillStyle = '#15171b'; g.fillRect(0, 0, w, h); g.fillStyle = '#C8102E'; g.fillRect(30, 40, 60, 8);
+  g.fillStyle = '#fff'; g.font = '800 70px "Barlow Condensed"'; ['KIT', 'SECONDA', 'ENTRATA'].forEach((t, i) => g.fillText(t, 30, 130 + i * 70));
+  g.fillStyle = '#f0b35b'; g.font = '600 26px Barlow'; g.fillText('Da Zero a Venditore', 30, 400); g.fillText('+ Script del Primo Approccio', 30, 436); });
+const KIT = new THREE.Vector3(-2.2, .41, TVZ + .1); // sul tavolino davanti al divano (piano a 0,39 m)
+const kit = new THREE.Mesh(new THREE.BoxGeometry(.24, .035, .32), [nero, nero, new THREE.MeshStandardMaterial({ map: copertina, roughness: .6 }), nero, nero, nero]); kit.position.copy(KIT); kit.rotation.y = Math.PI / 2 + .3; kit.castShadow = true; scene.add(kit);
+metti('modern_arm_chair_01', SCR.x - .15, 0, SCR.z + .75, Math.PI);
+metti('desk_lamp_arm_01', SCR.x - .75, .78, SCR.z - .2, .6);
+// lampada da terra accanto al divano e piante
+box(.03, 1.6, .03, nero, -.3, .8, -1.75); const paral = new THREE.Mesh(new THREE.CylinderGeometry(.16, .2, .25, 24, 1, true), mat('#efe6d6', { side: THREE.DoubleSide, emissive: '#ffcf9a', emissiveIntensity: .4 })); paral.position.set(-.3, 1.68, -1.75); scene.add(paral);
+function vaso(x, z) { const v = new THREE.Mesh(new THREE.CylinderGeometry(.2, .16, .42, 24), mat('#9a9893')); v.position.set(x, .21, z); v.castShadow = true; scene.add(v);
+  for (let i = 0; i < 14; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(.18 + Math.random() * .1, 10, 8), mat('#2f6b3a', { roughness: .7 })); f.position.set(x + (Math.random() - .5) * .4, .7 + Math.random() * .9, z + (Math.random() - .5) * .4); f.castShadow = true; scene.add(f); } }
+vaso(-3.6, -2.6); vaso(.6, -2.6); vaso(3.6, 2.6);
+
+// ---------- personaggi ----------
+const mixer = [];
+async function personaggio(nome, dati) {
+  const g = dati ? await loader.parseAsync(dati, '') : await loader.loadAsync(`../v3/personaggi/${nome}.glb`); const o = g.scene; o.scale.setScalar(.01);
+  o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; } });
+  // le animazioni Mixamo spostano le anche in avanti: le teniamo ferme sul posto (x e z della posa di riposo)
+  let hips = null; o.traverse((b) => { if (!hips && b.isBone && /Hips$/.test(b.name)) hips = b; });
+  const hx = hips ? hips.position.x : 0, hz = hips ? hips.position.z : 0;
+  const mx = new THREE.AnimationMixer(o); mixer.push(mx); o.userData.fermo = () => { if (hips) { hips.position.x = hx; hips.position.z = hz; } }; const azioni = {};
+  for (const c of g.animations) azioni[c.name] = [mx.clipAction(c)];
+  const clip = (n) => g.animations.find((c) => c.name === n), basso = (t) => /(Hips|UpLeg|Leg|Foot|Toe)/.test(t.name.split('.')[0]);
+  if (clip('sit') && clip('phone')) azioni.sitphone = [mx.clipAction(new THREE.AnimationClip('sit-gambe', -1, clip('sit').tracks.filter(basso))),
+    mx.clipAction(new THREE.AnimationClip('phone-busto', -1, clip('phone').tracks.filter((t) => !basso(t))))];
+  o.userData.fai = (k) => { if (o.userData.ora === k || !azioni[k]) return; for (const a of azioni[k]) a.reset().fadeIn(.3).play();
+    if (o.userData.ora) for (const a of azioni[o.userData.ora]) a.fadeOut(.3); o.userData.ora = k; };
+  // un telefono agganciato alla mano destra: le misure sono in metri, compensando la scala dell'osso
+  let mano = null; o.traverse((b) => { if (!mano && b.isBone && /RightHand$/.test(b.name)) mano = b; });
+  if (mano) { o.updateMatrixWorld(true); const k = 1 / mano.getWorldScale(new THREE.Vector3()).x;
+    const tel = new THREE.Group(); tel.scale.setScalar(k); tel.visible = false; mano.add(tel);
+    const corpo = new THREE.Mesh(new THREE.BoxGeometry(.075, .155, .009), new THREE.MeshStandardMaterial({ color: '#15171b', metalness: .6, roughness: .3 })); tel.add(corpo);
+    const vetroT = new THREE.Mesh(new THREE.PlaneGeometry(.068, .145), new THREE.MeshBasicMaterial({ color: '#2a4f9a' })); vetroT.position.z = .0047; tel.add(vetroT);
+    tel.position.set(0, .09 * k, .03 * k); tel.rotation.set(0, 0, 0); o.userData.telefono = tel; }
+  scene.add(o); return o;
+}
+const VOCE = new Audio(); VOCE.preload = 'auto';
+let actx = null, passiOut = null, piede = 0; const rumore = [];
+// passo su parquet: tacco (click 2-3 kHz), corpo del legno (300-400 Hz) e punta più leggera; niente bassi sotto i 150 Hz, che le casse di portatile e telefono non riproducono
+function passo() {
+  if (!actx || actx.state !== 'running') return;
+  if (!rumore.length) for (let k = 0; k < 3; k++) { const b = actx.createBuffer(1, actx.sampleRate * .09, actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4); rumore.push(b); }
+  if (!passiOut) { const c = actx.createDynamicsCompressor(); c.threshold.value = -20; c.ratio.value = 6; passiOut = actx.createGain(); passiOut.gain.value = 2; passiOut.connect(c).connect(actx.destination); }
+  const t = actx.currentTime, v = .85 + Math.random() * .3; piede ^= 1;
+  const colpo = (quando, freq, q, vol, dur) => { const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+    s.buffer = rumore[Math.floor(Math.random() * 3)]; s.playbackRate.value = .9 + Math.random() * .25; f.type = 'bandpass'; f.frequency.value = freq * (.9 + Math.random() * .2); f.Q.value = q;
+    g.gain.setValueAtTime(.0001, quando); g.gain.exponentialRampToValueAtTime(vol * v, quando + .003); g.gain.exponentialRampToValueAtTime(.0001, quando + dur);
+    s.connect(f).connect(g).connect(passiOut); s.start(quando); s.stop(quando + dur + .01); };
+  colpo(t, piede ? 2600 : 2300, .9, 1, .035);        // tacco
+  colpo(t, 340, 2.2, 1.4, .09);                       // legno
+  colpo(t + .065, 1700, 1.1, .45, .04);               // punta
+}
+const $ = (id) => document.getElementById(id);
+let lead = null; try { lead = JSON.parse(sessionStorage.getItem('eg_lead') || 'null') || (localStorage.getItem('eg_nome') ? { name: localStorage.getItem('eg_nome') } : null); } catch (x) {}
+if (lead && lead.name) $('ciao-nome').textContent = `Fatto, ${lead.name.split(' ')[0]}!`;
+tvSpenta(); $('carica').style.display = 'none';
+camera.position.set(1.2, 1.9, 2.8); camera.lookAt(-.5, 1, -2); renderer.setAnimationLoop(() => renderer.render(scene, camera));
+await new Promise((ok) => { $('ov-entra').style.display = 'flex'; $('entra').onclick = () => { $('ov-entra').style.display = 'none';
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (x) {} VOCE.muted = true; VOCE.src = 'voci/silenzio.m4a'; /* sblocco audio di iPhone con un file muto: su alcuni iPhone «muted» non basta */ VOCE.play().then(() => { VOCE.pause(); VOCE.muted = false; }).catch(() => { VOCE.muted = false; }); ok(); }; });
+let scelta = new URLSearchParams(location.search).get('io'); try { if (scelta !== 'uomo' && scelta !== 'donna') scelta = sessionStorage.getItem('eg_io') || localStorage.getItem('eg_io'); } catch (x) {}
+if (scelta !== 'uomo' && scelta !== 'donna') scelta = await new Promise((ok) => { $('ov-scelta').style.display = 'flex'; $('ov-scelta').querySelectorAll('[data-io]').forEach((b) => b.onclick = () => { $('ov-scelta').style.display = 'none'; ok(b.dataset.io); }); });
+try { localStorage.setItem('eg_io', scelta); } catch (x) {}
+// tag su Automato a ogni passo: il contatto è l'id GHL del link nell'email (?c=) oppure l'email lasciata nell'ufficio
+function segna(passo) { let email = lead && lead.email; try { email = email || localStorage.getItem('eg_email'); } catch (x) {} const contatto = new URLSearchParams(location.search).get('c');
+  if (email || contatto) fetch('/api/esperienza', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passo, email, contatto }) }).catch(() => {}); }
+segna('casa');
+fbq('trackCustom', 'CasaInizio', { personaggio: scelta });
+const car = $('carica'); car.querySelector('b').textContent = 'Stai entrando…'; car.style.display = 'flex'; car.style.background = 'rgba(13,16,22,.6)';
+const io = await personaggio(scelta, null); car.style.display = 'none'; io.position.set(.6, 0, 2.4); io.rotation.y = Math.PI; io.userData.fai('idle');
+
+let scena = null, bloccato = false, meta = null, yawCam = 0, pitchCam = 0, giu = null, mosso = 0;
+const joyV = { x: 0, y: 0 }, lookV = { x: 0, y: 0 }, tasti = {};
+const ray = new THREE.Raycaster(), p = new THREE.Vector2();
+function stick(id, v) { const el = document.getElementById(id), k = el.querySelector('i'); let att = null;
+  const muovi = (e) => { const r = el.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } v.x = x; v.y = y; k.style.transform = `translate(${x * 34}px,${y * 34}px)`; };
+  el.addEventListener('pointerdown', (e) => { e.stopPropagation(); att = e.pointerId; el.setPointerCapture(att); meta = null; muovi(e); });
+  el.addEventListener('pointermove', (e) => { if (e.pointerId === att) muovi(e); });
+  const fine = (e) => { if (e.pointerId !== att) return; att = null; v.x = v.y = 0; k.style.transform = ''; };
+  el.addEventListener('pointerup', fine); el.addEventListener('pointercancel', fine); }
+stick('joy', joyV); stick('look', lookV);
+addEventListener('keydown', (e) => { tasti[e.key.toLowerCase()] = true; if (e.key.startsWith('Arrow')) e.preventDefault(); });
+addEventListener('keyup', (e) => { tasti[e.key.toLowerCase()] = false; });
+// trascinare sullo schermo gira lo sguardo (orizzontale e verticale); un tocco senza trascinare = cammina lì
+renderer.domElement.addEventListener('pointerdown', (e) => { giu = { x: e.clientX, y: e.clientY, id: e.pointerId }; mosso = 0; });
+addEventListener('pointermove', (e) => { if (!giu || e.pointerId !== giu.id) return; const dx = e.clientX - giu.x, dy = e.clientY - giu.y; mosso += Math.abs(dx) + Math.abs(dy);
+  yawCam -= dx * .005; pitchCam = THREE.MathUtils.clamp(pitchCam + dy * .004, -.5, .6); giu.x = e.clientX; giu.y = e.clientY; });
+addEventListener('pointerup', (e) => { const era = giu; if (!era || e.pointerId !== era.id) return; giu = null; if (mosso > 10 || bloccato) return;
+  p.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(p, camera);
+  const h = ray.intersectObject(pav)[0]; if (h) meta = new THREE.Vector3(h.point.x, 0, h.point.z); });
+const dentro = (v) => { v.x = THREE.MathUtils.clamp(v.x, -W / 2 + .4, W / 2 - .4); v.z = THREE.MathUtils.clamp(v.z, -D / 2 + .4, D / 2 - .4); return v; };
+addEventListener('resize', () => { camera.fov = innerWidth < innerHeight ? 70 : 55; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+// muri e mobili: non ci si passa attraverso
+const OSTACOLI = [[-1.55, -.25, TVZ - 1.3, TVZ + 1.3], [-3.1, -1.6, TVZ - .7, TVZ + .7], [-4, -3.5, TVZ - 1.35, TVZ + 1.35], [SCR.x - .95, SCR.x + .95, SCR.z - .45, SCR.z + .42], [COM.x - .32, COM.x + .32, COM.z - .3, COM.z + .3]];
+const libero = (v) => !OSTACOLI.some(([x0, x1, z0, z1]) => v.x > x0 && v.x < x1 && v.z > z0 && v.z < z1);
+
+// ---------- percorso ----------
+const BATTUTE = await fetch('battute.json').then((r) => r.json());
+const PRONTE = {};
+for (const k of Object.keys(BATTUTE.marco)) fetch(`voci/${k}.m4a`).then((r) => r.ok ? r.blob() : null).then((b) => { if (b) PRONTE[k] = URL.createObjectURL(b); }).catch(() => {});
+const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+function sottotitolo(nome, testo) { $('sub').style.display = 'block'; $('sub').querySelector('b').textContent = nome; $('sub').querySelector('span').textContent = testo; }
+function marco(k) { const testo = BATTUTE.marco[k]; sottotitolo('Marco', testo); $('m-av').classList.add('parla');
+  return new Promise((ok) => { const fine = () => { $('sub').style.display = 'none'; $('m-av').classList.remove('parla'); ok(); };
+    VOCE.onended = fine; VOCE.onerror = () => setTimeout(fine, 1500 + testo.length * 45); VOCE.src = PRONTE[k] || `voci/${k}.m4a`; VOCE.play().catch(() => setTimeout(fine, 1500 + testo.length * 45)); }); }
+// Luca in cuffia: voci/luca-<chiave>.m4a per le frasi del percorso, voci/luca-errore-NN.m4a per le correzioni (numerate nell'ordine in cui compaiono nella call)
+const VOCI_LUCA = {};
+for (const [k, t] of Object.entries(BATTUTE.luca)) VOCI_LUCA[t] = `luca-${k}`;
+for (const k of [...Object.keys(BATTUTE.luca).map((k) => `luca-${k}`), ...Array.from({ length: 14 }, (_, i) => `luca-errore-${String(i + 1).padStart(2, '0')}`)])
+  fetch(`voci/${k}.m4a`).then((r) => r.ok ? r.blob() : null).then((b) => { if (b) PRONTE[k] = URL.createObjectURL(b); }).catch(() => {});
+function luca(testo) { const k = VOCI_LUCA[testo], riserva = 1400 + testo.length * 50; sottotitolo('Luca, in cuffia', testo);
+  return new Promise((ok) => { const fine = () => { $('sub').style.display = 'none'; ok(); };
+    if (!k) return setTimeout(fine, riserva);
+    VOCE.onended = fine; VOCE.onerror = () => setTimeout(fine, riserva); VOCE.src = PRONTE[k] || `voci/${k}.m4a`; VOCE.play().catch(() => setTimeout(fine, riserva)); }); }
+const obiettivo = (t) => { $('obiettivo').style.display = t ? 'block' : 'none'; $('obiettivo').textContent = t; };
+const comandi = (on) => { $('joy').style.display = $('look').style.display = on ? 'block' : 'none'; bloccato = !on; };
+const SCENE = { pc: [new THREE.Vector3(SCR.x + .45, 1.55, SCR.z + 1.15), new THREE.Vector3(SCR.x - .1, .9, SCR.z)], divano: [new THREE.Vector3(-1.2, 1.4, TVZ + .35), new THREE.Vector3(TVX, 1.5, TVZ)] };
+// segnale che lampeggia sopra la cosa da raggiungere
+const matS = new THREE.MeshBasicMaterial({ color: '#f0b35b', transparent: true, depthTest: false });
+const freccia = new THREE.Mesh(new THREE.ConeGeometry(.1, .22, 24), matS); freccia.rotation.x = Math.PI; freccia.renderOrder = 9; scene.add(freccia);
+let bersaglio = null; const punta = (v, y) => { bersaglio = v; freccia.visible = !!v; if (v) freccia.userData.y = y; };
+const stato = { fase: 'intro', giuste: 0 };
+
+async function videochiamata() {
+  stato.fase = 'call'; comandi(false); meta = null; obiettivo(''); punta(null);
+  io.position.set(SCR.x - .15, 0, SCR.z + .72); io.rotation.y = Math.PI; io.userData.fai('sit'); scena = SCENE.pc;
+  await luca(BATTUTE.luca.seduto);
+  fbq('trackCustom', 'CasaVideochiamata'); $('ov-call').style.display = 'flex'; const t0 = Date.now();
+  const timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('timer').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 1000);
+  // la videochiamata di vendita: riaggancio, situazione, problema, presentazione su misura, investimento, obiezione, chiusura
+  const TURNI = [
+    ['v-ciao', 'Marco è collegato. Come inizi?', [
+      ['Perfetto, ti condivido subito lo schermo con il corso e il prezzo.', 'Troppo presto: Marco non ti ha ancora detto niente. Prima fai parlare lui.'],
+      ['Ciao Marco! Al telefono mi parlavi del nuovo ruolo e dell\'inglese. Prima di farti vedere qualcosa: com\'è andata questa settimana?', null],
+      ['Allora, il nostro corso è il migliore sul mercato, lo usano migliaia di persone.', 'Stai parlando di te. Marco vuole parlare di lui. Riprova.']]],
+    ['v-venerdi', 'Ti racconta la call di venerdì. Come rispondi?', [
+      ['Capita a tutti, non ti preoccupare.', 'Così chiudi il discorso. Fai una domanda per capire quanto pesa per lui.'],
+      ['Con noi in un mese parli come un madrelingua!', 'È una promessa che non puoi mantenere. Non si vende così.'],
+      ['Ti capisco. E se continua così, cosa rischi con quel ruolo?', null]]],
+    ['v-rischio', 'Adesso sai cosa c\'è in gioco. Cosa fai?', [
+      ['Allora devi iscriverti subito, non hai scelta.', 'È pressione: Marco si chiude. Riassumi quello che ti ha detto e chiedigli se puoi mostrargli il corso.'],
+      ['Quindi vuoi arrivare pronto a quella promozione. Ti faccio vedere come lavoreresti, va bene?', null],
+      ['Beh, quattrocento euro non sono poi tanti.', 'Per lui sono tanti. Usa le sue parole, non le tue.']]],
+    ['v-vediamo', 'Cosa gli fai vedere?', [
+      ['Tutti i 48 moduli del corso, uno per uno.', 'Lo annoi. Fagli vedere solo quello che risolve il suo problema.'],
+      ['Piattaforma, app, chat, badge, classifiche…', 'Troppe cose che non gli servono. Collega il discorso alla call di venerdì.'],
+      ['Due lezioni a settimana la sera con un insegnante, e prove di call di lavoro come quella di venerdì.', null]]],
+    ['v-quanto', 'Ti chiede il prezzo. Cosa dici?', [
+      ['Il percorso richiede un investimento di 1.500 €, anche a rate. Rispetto ai 400 € al mese della promozione, come ti sembra?', null],
+      ['1.500 €, ma se paghi oggi ti faccio il 30% di sconto!', 'Gli sconti improvvisati bruciano la fiducia. Di\' il prezzo con calma e collegalo al suo obiettivo.'],
+      ['Eh… il prezzo te lo mando per email.', 'Se scappi dal prezzo, Marco pensa che ci sia qualcosa che non va. Diglielo.']]],
+    ['v-pensare', 'Ci deve pensare. Come rispondi?', [
+      ['Va bene, ci sentiamo quando hai deciso.', 'Così la vendita muore lì. Scopri cosa c\'è dietro il «ci devo pensare».'],
+      ['Giusto parlarne con lei. Secondo te cosa ti chiederà? Così ci pensiamo insieme adesso.', null],
+      ['Guarda che i posti finiscono stasera!', 'Urgenza finta: Marco se ne accorge e si fida di meno.']]],
+    ['v-moglie', 'Marco ha detto sì. Cosa fai?', [
+      ['Sei sicuro sicuro? Se vuoi pensaci ancora.', 'Ha detto sì: non farlo tornare indietro. Chiudi e fissa il passo dopo.'],
+      ['Ottimo! Già che ci sei, ti interessa anche il corso di spagnolo?', 'Una cosa alla volta. Prima chiudi questa.'],
+      ['Perfetto. Ti mando adesso il link per l\'iscrizione e fissiamo la prima lezione per martedì sera.', null]]],
+  ];
+  TURNI.flatMap(([, , opz]) => opz.map(([, e]) => e).filter(Boolean)).forEach((e, i) => { VOCI_LUCA[e] = `luca-errore-${String(i + 1).padStart(2, '0')}`; });
+  for (const [m, domanda, opz] of TURNI) {
+    $('call-q').textContent = ''; $('call-opz').innerHTML = ''; await marco(m); let primo = true;
+    for (;;) { const i = await new Promise((ok) => { $('call-q').textContent = domanda; const b = $('call-opz'); b.innerHTML = '';
+        opz.forEach(([t], j) => { const x = document.createElement('button'); x.className = 'opz'; x.textContent = t; x.onclick = () => ok(j); b.append(x); }); });
+      $('call-opz').innerHTML = ''; const err = opz[i][1]; if (!err) break; primo = false; await luca(err); }
+    if (primo) stato.giuste++;
+  }
+  $('call-q').textContent = ''; await marco('v-fatto'); clearInterval(timer); $('ov-call').style.display = 'none';
+  segna('vendita'); fbq('trackCustom', 'CasaVenditaChiusa', { punteggio: stato.giuste });
+  $('vinto-punti').textContent = `Risposte giuste al primo colpo: ${stato.giuste} su ${TURNI.length}.`;
+  $('ov-vinto').style.display = 'flex'; await new Promise((ok) => $('continua').onclick = ok); $('ov-vinto').style.display = 'none';
+  scena = null; io.position.set(SCR.x - .15, 0, SCR.z + 1.3); guardaVerso(COM); io.userData.fai('idle'); comandi(true);
+  luca(BATTUTE.luca.chiusa); stato.fase = 'tele'; obiettivo('Prendi il telecomando sul comodino'); punta(COM, .9);
+}
+
+// la video-guida finta: capitoli con barra di avanzamento, disegnati sulla TV
+const CAPITOLI = [['Chi sono e perché ti parlo', 'Luca Frassine · vendo da casa dal 2021'], ['Cosa fa un venditore da remoto', 'Chiami solo chi ha chiesto informazioni'], ['La videochiamata che hai appena fatto', 'Domande, presentazione, investimento, chiusura'],
+  ['Chi ti paga e come funziona la provvigione', 'Esempi indicativi, non promesse'], ['Quante ore servono se hai già un lavoro', 'La sera, da casa'], ['Il passo dopo', 'Il provino con Luca']];
+const DURATA = CAPITOLI.length * 6;
+let video = null, inizioVideo = 0;
+function disegnaVideo() { const t = (performance.now() - inizioVideo) / 1000, i = Math.min(Math.floor(t / 6), CAPITOLI.length - 1), [tit, sotto] = CAPITOLI[i];
+  const g = tvG; g.fillStyle = '#10131a'; g.fillRect(0, 0, 1280, 720); g.fillStyle = '#C8102E'; g.fillRect(80, 200, 90, 10);
+  g.fillStyle = '#9aa3b5'; g.font = '700 30px Barlow'; g.fillText(`CAPITOLO ${i + 1} DI ${CAPITOLI.length}`, 80, 170);
+  g.fillStyle = '#fff'; g.font = '800 78px "Barlow Condensed"'; g.fillText(tit.toUpperCase(), 80, 300); g.fillStyle = '#f0b35b'; g.font = '600 40px Barlow'; g.fillText(sotto, 80, 370);
+  g.fillStyle = 'rgba(255,255,255,.15)'; g.fillRect(80, 640, 1120, 8); g.fillStyle = '#e5484d'; g.fillRect(80, 640, 1120 * Math.min(t / DURATA, 1), 8);
+  g.fillStyle = '#9aa3b5'; g.font = '600 26px Barlow'; const s = Math.min(Math.floor(t), DURATA); g.fillText(`0:${String(s).padStart(2, '0')} / 0:${DURATA}`, 80, 690);
+  g.fillStyle = 'rgba(240,179,91,.9)'; g.fillRect(1010, 40, 210, 44); g.fillStyle = '#15171b'; g.font = '700 24px Barlow'; g.fillText('VIDEO DI PROVA', 1028, 70);
+  tvTex.needsUpdate = true; return t >= DURATA; }
+let fineVideo = null, ytPlayer = null;
+// il riquadro del player segue lo schermo della TV proiettato sulla telecamera del divano
+function piazzaYT() { const el = $('tv-yt'); if (el.style.display !== 'block') return; const r = renderer.domElement.getBoundingClientRect(), p = [];
+  for (const [dz, y] of [[-1.2, .675], [1.2, -.675]]) { const v = new THREE.Vector3(TVX + .04, 1.55 + y, TVZ + dz).project(camera); p.push([(v.x + 1) / 2 * r.width + r.left, (1 - v.y) / 2 * r.height + r.top]); }
+  const x = Math.min(p[0][0], p[1][0]), y = Math.min(p[0][1], p[1][1]); Object.assign(el.style, { left: x + 'px', top: y + 'px', width: Math.abs(p[1][0] - p[0][0]) + 'px', height: Math.abs(p[1][1] - p[0][1]) + 'px' }); }
+function caricaAPI() { return new Promise((ok, ko) => { if (window.YT && YT.Player) return ok(); window.onYouTubeIframeAPIReady = ok; const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = ko; document.head.appendChild(sc); setTimeout(ko, 8000); }); }
+async function apriYT(fine) { await caricaAPI(); $('tv-yt').style.display = 'block'; tvSpenta(''); piazzaYT(); video = 'yt';
+  if (ytPlayer) { ytPlayer.seekTo(0); ytPlayer.playVideo(); return; }
+  ytPlayer = new YT.Player('tv-player', { videoId: YT_ID, host: 'https://www.youtube-nocookie.com', playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+    events: { onReady: (e) => e.target.playVideo(), onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED && fineVideo) fineVideo(); } } }); }
+function chiudiYT() { if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); $('tv-yt').style.display = 'none'; }
+async function guardaVideo() {
+  stato.fase = 'video'; comandi(false); meta = null; obiettivo(''); punta(null);
+  telecomando.visible = false; io.position.set(-1.05, 0, TVZ + .3); io.rotation.y = -Math.PI / 2; io.userData.fai('sit'); scena = SCENE.divano;
+  await luca(BATTUTE.luca.divano); fbq('trackCustom', 'CasaVideoGuida'); segna('video');
+  $('esci').style.display = 'block';
+  await new Promise((ok) => { fineVideo = ok; $('esci').onclick = ok;
+    apriYT(ok).catch(() => { inizioVideo = performance.now(); video = 'finto'; }); });
+  chiudiYT(); video = null; fineVideo = null; $('esci').style.display = 'none'; tvSpenta('Grazie per aver guardato');
+  scena = null; $('banner-kit').style.display = 'none'; io.position.set(-2.95, 0, TVZ + 2.05); guardaVerso(KIT); io.userData.fai('idle'); comandi(true); telecomando.visible = true;
+  luca(BATTUTE.luca.kit); stato.fase = 'kit'; obiettivo('Il Kit è sul tavolino davanti a te'); punta(KIT, .75);
+}
+function apriKit() { stato.fase = 'fine'; obiettivo(''); punta(null); fbq('trackCustom', 'CasaKit'); $('ov-kit').style.display = 'flex'; }
+$('compra').onclick = $('banner-compra').onclick = () => { chiudiYT(); segna('kit'); fbq('track', 'InitiateCheckout', { value: 47, currency: 'EUR' }); };
+$('rivedi').onclick = () => { $('ov-kit').style.display = 'none'; guardaVideo(); };
+
+luca(BATTUTE.luca.inizio); stato.fase = 'pc'; obiettivo('👉 Vai alla scrivania: Marco ti aspetta'); punta(new THREE.Vector3(lap.position.x, 0, lap.position.z), 1.25);
+let strada = .45; const orologio = new THREE.Clock(), dietro = new THREE.Vector3(), mira = new THREE.Vector3(), guardo = new THREE.Vector3();
+// gira il personaggio e la camera verso un punto
+function guardaVerso(v) { const a = Math.atan2(v.x - io.position.x, v.z - io.position.z); yawCam = a - Math.PI; io.rotation.y = a; pitchCam = 0; }
+const vicino = (v, r) => Math.hypot(io.position.x - v.x, io.position.z - v.z) < r;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(orologio.getDelta(), .05);
+  for (const m of mixer) m.update(dt);
+  io.userData.fermo();
+  yawCam -= (lookV.x + ((tasti.e ? 1 : 0) - (tasti.q ? 1 : 0))) * 2.2 * dt; pitchCam = THREE.MathUtils.clamp(pitchCam + lookV.y * 1.4 * dt, -.5, .6);
+  const ang = Math.PI + yawCam, avanti = new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)), destra = new THREE.Vector3(-avanti.z, 0, avanti.x);
+  const fw = -joyV.y + ((tasti.w || tasti.arrowup) ? 1 : 0) - ((tasti.s || tasti.arrowdown) ? 1 : 0), sx = joyV.x + ((tasti.d || tasti.arrowright) ? 1 : 0) - ((tasti.a || tasti.arrowleft) ? 1 : 0);
+  const dir = avanti.clone().multiplyScalar(fw).addScaledVector(destra, sx); let cammina = false; const prima = io.position.clone();
+  if (bloccato) dir.set(0, 0, 0);
+  if (dir.lengthSq() > .02) { meta = null; const l = Math.min(dir.length(), 1); dir.normalize(); dentro(io.position.addScaledVector(dir, 1.5 * l * dt)); cammina = true;
+    const r = Math.atan2(dir.x, dir.z); io.rotation.y += Math.atan2(Math.sin(r - io.rotation.y), Math.cos(r - io.rotation.y)) * .2; }
+  else if (meta && !bloccato) { dentro(meta); const d = meta.clone().sub(io.position); const l = d.length(); if (l < .05) meta = null; else { d.normalize(); io.position.addScaledVector(d, Math.min(l, 1.4 * dt)); cammina = true; const r = Math.atan2(d.x, d.z); io.rotation.y += Math.atan2(Math.sin(r - io.rotation.y), Math.cos(r - io.rotation.y)) * .2; } }
+  if (!bloccato && !libero(io.position)) { io.position.copy(prima); meta = null; }
+  if (!bloccato) io.userData.fai(cammina ? 'walk' : 'idle');
+  if (cammina) { strada += io.position.distanceTo(prima); if (strada > .55) { strada = 0; passo(); } } else strada = .45;
+  if (bersaglio) { const t = orologio.elapsedTime; freccia.position.set(bersaglio.x, freccia.userData.y + Math.abs(Math.sin(t * 3)) * .15, bersaglio.z); matS.opacity = .55 + .45 * Math.abs(Math.sin(t * 4)); }
+  if (stato.fase === 'pc' && vicino(new THREE.Vector3(SCR.x - .15, 0, SCR.z + .75), 1.0)) videochiamata();
+  if (stato.fase === 'tele' && vicino(COM, 1.0)) guardaVideo();
+  if (stato.fase === 'kit' && vicino(new THREE.Vector3(KIT.x, 0, KIT.z), .95)) apriKit();
+  if (video === 'finto' && disegnaVideo() && fineVideo) fineVideo();
+  if (video === 'yt') { piazzaYT(); if (ytPlayer && ytPlayer.getCurrentTime && ytPlayer.getCurrentTime() >= BANNER_KIT_DA && $('banner-kit').style.display !== 'flex') $('banner-kit').style.display = 'flex'; }
+  dietro.set(io.position.x - avanti.x * 2.2, 2.0 - pitchCam * .9, io.position.z - avanti.z * 2.2);
+  dietro.x = THREE.MathUtils.clamp(dietro.x, -W / 2 + .2, W / 2 - .2); dietro.z = THREE.MathUtils.clamp(dietro.z, -D / 2 + .2, D / 2 - .2);
+  if (scena) { camera.position.lerp(scena[0], .06); guardo.lerp(scena[1], .08); camera.lookAt(guardo); }
+  else { camera.position.lerp(dietro, .1); mira.set(io.position.x + avanti.x * 1.5, 1.3 + pitchCam * 1.6, io.position.z + avanti.z * 1.5); guardo.copy(mira); camera.lookAt(mira); }
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
