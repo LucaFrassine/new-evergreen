@@ -266,7 +266,7 @@ fbq('track','PageView');
     invia({ nome: nome, email: r.email, whatsapp: r.whatsapp, esito: esito,
       blocco: $('rBlocco').textContent, profilo: profilo[0], profiloTesto: profilo[1],
       fase1: $('rF1').textContent, fase2: $('rF2').textContent, fase3: $('rF3').textContent,
-      risposte: Object.keys(r).filter(function (k) { return k !== 'email' && k !== 'whatsapp'; }).map(function (k) { return k + ': ' + r[k]; }).join('\n') });
+      risposte: Object.keys(r).reduce(function (o, k) { if (k !== 'email' && k !== 'whatsapp') o[k] = r[k]; return o; }, {}) });
     mostra('risultato');
   }
 })();

@@ -98,5 +98,11 @@ const req = (body, query) => ({ method: body ? 'POST' : 'GET', body, query: quer
   r = res(); await require(dir + '/quiz.js')(req({ nome: 'Anna', email: 'nuovo@x.it', whatsapp: '3331234567', esito: 'gratis', link: 'https://male.it' }), r); assert.equal(r.code, 200);
   const q = JSON.parse(chiamate.filter(c => c.url.endsWith('/contacts/') && c.o.method === 'POST').at(-1).o.body);
   assert.equal(q.phone, '+393331234567'); assert(q.customFields.some(f => f.field_value === 'https://youtu.be/MEFPuR38Dkc'));
+  // quiz: riassunto nelle note con le risposte etichettate; piano: solo contatti del quiz
+  r = res(); await require(dir + '/quiz.js')(req({ nome: 'Mario', email: 'm@x.it', whatsapp: '3331234567', esito: 'kit', profilo: 'Il Riservato', risposte: { ore: 'Da 5 a 10', adesso_parole: 'basta' } }), r);
+  const notaQuiz = JSON.parse(chiamate.filter(c => c.url.endsWith('/contacts/c1/notes')).at(-1).o.body).body;
+  assert(notaQuiz.includes('• Ore libere a settimana: Da 5 a 10') && notaQuiz.includes('piano.html?c=c1') && notaQuiz.includes('Esito: KIT'));
+  r = res(); await require(dir + '/piano.js')({ method: 'GET', query: { c: 'c1abcdefghijk' }, headers: {} }, r); assert.equal(r.code, 404); // tag candidatura-no, non optin-quiz
+  r = res(); await require(dir + '/piano.js')({ method: 'GET', query: { c: '../x' }, headers: {} }, r); assert.equal(r.code, 400);
   console.log('tutte le prove superate');
 })().catch(e => { console.error('PROVA FALLITA', e); process.exit(1); });

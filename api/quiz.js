@@ -19,6 +19,12 @@ const PASSI = {
     'https://youtu.be/MEFPuR38Dkc', 'Guarda cosa dice Manuel'],
 };
 const testo = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+// Etichette delle domande del quiz, nell'ordine in cui le vede la persona: servono per il riassunto nelle note.
+const DOMANDE = [['blocco', 'Cosa pensa che lo blocchi'], ['lavoro', 'Lavoro'], ['ore', 'Ore libere a settimana'],
+  ['esperienza', 'Ha mai venduto'], ['telefono', 'Chiamare uno sconosciuto'], ['obiettivo', 'Obiettivo a 12 mesi'],
+  ['adesso', 'Perché adesso'], ['adesso_parole', 'Con parole sue'], ['quando', 'Quando partirebbe'], ['partenza', 'Come vuole partire']];
+const ESITI = { chiamata: 'CHIAMATA (parte presto, almeno 5 ore, vuole qualcuno che lo segua)', kit: 'KIT 47 €', gratis: 'PIANO GRATIS (vuole partire da solo)' };
+const BASE = 'https://evergreen.lucafrassine.com';
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -34,12 +40,16 @@ module.exports = async (req, res) => {
   const valori = {
     blocco: testo(b.blocco, 1000), profilo: testo(b.profilo, 60), profiloTesto: testo(b.profiloTesto, 500),
     fase1: testo(b.fase1, 500), fase2: testo(b.fase2, 500), fase3: testo(b.fase3, 500),
-    passo, link, bottone, esito: b.esito, risposte: testo(b.risposte, 2000),
+    passo, link, bottone, esito: b.esito, risposte: '',
   };
+  const r = b.risposte && typeof b.risposte === 'object' ? b.risposte : {};
+  const righe = DOMANDE.filter(([k]) => testo(r[k], 300)).map(([k, l]) => `• ${l}: ${testo(r[k], 300)}`);
+  valori.risposte = righe.join('\n').slice(0, 2000);
   const customFields = Object.entries(valori).map(([k, v]) => ({ id: CAMPI[k], field_value: v }));
   const tags = ['optin-quiz', 'quiz-' + b.esito];
   try {
     const c = await trovaContatto(email);
+    let id = c && c.id;
     if (c) {
       // prima i campi, poi i tag: così l'email del workflow trova già il piano
       // il telefono solo se manca: un numero già su un altro contatto farebbe fallire l'aggiornamento
@@ -48,10 +58,19 @@ module.exports = async (req, res) => {
     } else {
       const nuovo = { locationId: process.env.GHL_LOCATION_ID, email, firstName: nome, phone, tags, customFields, source: 'Funnel quiz' };
       // un numero già usato da un altro contatto fa rifiutare la creazione: si riprova senza, per non perdere il contatto
-      await ghl('POST', '/contacts/', nuovo).catch(() => ghl('POST', '/contacts/', { ...nuovo, phone: undefined }));
+      const creato = await ghl('POST', '/contacts/', nuovo).catch(() => ghl('POST', '/contacts/', { ...nuovo, phone: undefined }));
+      id = creato.contact && creato.contact.id;
+    }
+    // Riassunto schematico nelle note del contatto, per la chiamata di Luca
+    if (id) {
+      const nota = ['📋 RIASSUNTO QUIZ', `Esito: ${ESITI[b.esito]}`, `Profilo: ${valori.profilo}`, '',
+        'BLOCCO', valori.blocco, '', 'RISPOSTE', ...righe, '',
+        'CONTATTI', `WhatsApp: ${phone}`, `Email: ${email}`, '', `Piano: ${BASE}/piano.html?c=${id}`].join('\n');
+      await ghl('POST', `/contacts/${id}/notes`, { body: nota }).catch(() => {}); // la nota non deve bloccare il piano
     }
     res.status(200).json({ ok: true });
   } catch (e) {
     res.status(502).json({ errore: 'Piano non salvato.' });
   }
 };
+module.exports.CAMPI = CAMPI;

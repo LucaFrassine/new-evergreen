@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Il tuo Piano Seconda Entrata · Luca Frassine</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="funnel.css">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1453532389593829');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1453532389593829&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+<style>
+.dom{font-size:clamp(30px,6vw,44px);margin:10px 0 10px}
+.esito{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+.esito h2{font-size:28px;margin:4px 0 8px}
+.fase{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:14px 0}.fase b{display:block}
+.sett{margin:10px 0 0;padding:0;list-style:none}.sett li{margin:10px 0}.sett li b{display:inline}
+.frase{background:#fff7f8;border-radius:8px;padding:10px 14px;margin:8px 0;font-size:17px}
+.carica{text-align:center;color:var(--muted);padding:60px 0}
+</style>
+</head>
+<body class="scuro" style="min-height:100vh">
+<div class="topbar"><div class="wrap"><div class="logo"><b>VENDORA</b>Luca Frassine</div><div class="help">Il tuo piano</div></div></div>
+<section style="padding-top:28px">
+<div class="wrap" style="max-width:640px">
+<div id="carica" class="carica">Sto preparando il tuo piano…</div>
+<div id="errore" style="display:none" class="esito">Non trovo il tuo piano. Apri il link dall'email «Il tuo piano», oppure <a href="quiz.html">rifai il test</a>.</div>
+
+<div id="piano" style="display:none">
+  <div class="eyebrow">Il tuo Piano Seconda Entrata</div>
+  <h1 class="dom"><span class="nome"></span>, ecco i tuoi 90 giorni.</h1>
+  <p class="muted">Costruito sulle risposte che hai dato al test. Questo link è solo tuo: tienilo, ti serve per tutti i 90 giorni.</p>
+
+  <div class="esito" style="border-color:var(--red)"><div class="eyebrow" style="font-size:12px">Il tuo blocco n. 1</div><p id="blocco" style="margin:6px 0 0;font-size:18px"></p></div>
+  <div class="esito"><div class="eyebrow" style="font-size:12px">Il tuo profilo</div><h2 id="profilo"></h2><p id="profiloTesto" style="margin:0"></p></div>
+
+  <div class="esito">
+    <div class="eyebrow" style="font-size:12px">Il copione per la tua prima telefonata</div>
+    <p style="margin:8px 0 4px">È la traccia che userai da qui alla fase 3. Immagina di chiamare, per un'azienda, una persona che ha chiesto informazioni.</p>
+    <p style="margin:14px 0 0"><b>Le prime 3 frasi</b></p>
+    <div class="frase">«Buongiorno [nome del cliente], sono [il tuo nome] di [azienda]. La chiamo perché ha chiesto informazioni su [prodotto]: è un buon momento per parlarne?»</div>
+    <div class="frase">«Le faccio qualche domanda, così capisco se possiamo esserle utili davvero.»</div>
+    <div class="frase">«E se alla fine vedo che non fa per lei, glielo dico io.»</div>
+    <p style="margin:14px 0 0"><b>Le 3 domande</b></p>
+    <div class="frase">1. «Cosa l'ha spinta a chiedere informazioni proprio adesso?»</div>
+    <div class="frase">2. «Oggi come fa, e cosa non la convince?»</div>
+    <div class="frase">3. «Se trovassimo la soluzione giusta, cosa cambierebbe per lei?»</div>
+    <p style="margin:14px 0 0"><b>Il consiglio per il tuo profilo</b><br><span id="consiglio"></span></p>
+  </div>
+
+  <div class="esito">
+    <div class="eyebrow" style="font-size:12px">Da fare questa settimana</div>
+    <p style="margin:6px 0 0">Scegli 3 aziende della tua zona che vendono a distanza (assicurazioni, energia, software, formazione) e guarda se cercano commerciali da remoto. Ti serviranno nella fase 3, quando ti proporrai.</p>
+  </div>
+
+  <div class="esito">
+    <div class="eyebrow" style="font-size:12px">I tuoi 90 giorni<span id="tempo"></span></div>
+    <div class="fase"><b>Giorni 1-30 · Le basi</b><span id="fase1"></span>
+      <ul class="sett">
+        <li><b>Settimana 1 · Capire il lavoro.</b> Un venditore da remoto chiama per un'azienda persone che hanno già chiesto informazioni, al telefono o in videochiamata. Scrivi su un foglio 3 cose che venderesti volentieri e 3 che non venderesti mai.</li>
+        <li><b>Settimana 2 · Il copione.</b> Riscrivi il copione qui sopra con parole tue e dillo ad alta voce finché non ti serve più guardarlo.</li>
+        <li><b>Settimana 3 · Registrati.</b> Fai finta di chiamare e registra la tua voce con il telefono. Dove esiti, lì c'è da allenarsi.</li>
+        <li><b>Settimana 4 · La prima prova.</b> Chiedi a qualcuno di casa di fare il cliente: tu usi le 3 frasi e le 3 domande.</li>
+      </ul></div>
+    <div class="fase"><b>Giorni 31-60 · Le prime chiamate</b><span id="fase2"></span>
+      <ul class="sett">
+        <li><b>Settimane 5-6 · Tre clienti finti.</b> Il frettoloso, che vuole chiudere subito; il chiacchierone, che parla di tutto tranne di quello che ti serve; il dubbioso, che alla fine dice «ci devo pensare».</li>
+        <li><b>Settimana 7 · La regola 70/30.</b> Registra una prova e conta chi ha parlato di più. Il cliente deve parlare per il 70% del tempo: le domande lavorano per te.</li>
+        <li><b>Settimana 8 · Telefonate vere, senza rischi.</b> Chiama le aziende della tua lista e chiedi come lavorano con i venditori da remoto. È un allenamento vero, e ti serve per la fase 3.</li>
+      </ul></div>
+    <div class="fase"><b>Giorni 61-90 · Proporti a un'azienda</b><span id="fase3"></span>
+      <ul class="sett">
+        <li><b>Settimana 9 · La tua presentazione.</b> Scrivi 5 righe: chi sei, quante ore hai a settimana, cosa hai imparato nei role play.</li>
+        <li><b>Settimane 10-11 · Proponiti.</b> Contatta le aziende della tua lista, una alla volta. Usa le stesse 3 domande: anche qui ascolta più di quanto parli.</li>
+        <li><b>Settimana 12 · Il punto.</b> Rileggi questi 90 giorni: cosa ti è riuscito e dove ti sei fermato. Lì c'è il tuo prossimo passo.</li>
+      </ul></div>
+  </div>
+
+  <div class="esito" style="border-color:var(--red)">
+    <div class="eyebrow" style="font-size:12px">Il tuo prossimo passo</div>
+    <p id="passo" style="margin:6px 0 14px"></p>
+    <a class="btn" id="bottone" href="#" target="_blank" rel="noopener"></a>
+  </div>
+
+  <div class="esito" style="font-size:16px">
+    <p><b>Chi ti scrive:</b> Luca Frassine, formo venditori da remoto. Non porta a porta, non call center: si vende per aziende al telefono e in videochiamata, da casa.</p>
+    <p style="margin:0"><b>Cosa non ti prometto:</b> cifre, guadagni facili, «lascia il lavoro». Nessuno può garantirti che un'azienda ti scelga: dipende da quanto ti alleni. Questo piano ti dice cosa fare e in che ordine.</p>
+  </div>
+</div>
+</div>
+</section>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var CONSIGLI = {
+    'Il Riservato': 'Prima di ogni prova leggi le 3 frasi ad alta voce 10 volte. Alla decima non le stai più leggendo: le stai dicendo. Il coraggio arriva dopo, non prima.',
+    'Il Ripartente': 'Dopo ogni prova scrivi una riga: cosa è andato storto. È la differenza con l\'ultima volta: stavolta sai dove correggerti.',
+    'Il Pronto': 'Sai già fare la parte difficile. Allenati sulla prima frase: a distanza, senza stretta di mano, decide se ti ascoltano.',
+    'Il Comunicatore': 'Il tuo rischio è parlare troppo. Dopo ogni domanda conta fino a tre prima di riprendere la parola.',
+    'Il Principiante': 'Le prime 10 volte segui il copione parola per parola. Le tue parole arrivano dopo, quando la traccia ce l\'hai in testa.'
+  };
+  var ORE = { 'Meno di 5': '3-4 ore', 'Da 5 a 10': '5-6 ore', 'Da 10 a 20': '8-10 ore', 'Più di 20': '10 ore' };
+  var c = new URLSearchParams(location.search).get('c') || '';
+  fetch('/api/piano?c=' + encodeURIComponent(c)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (p) {
+    document.querySelectorAll('.nome').forEach(function (x) { x.textContent = p.nome || 'Ciao'; });
+    ['blocco', 'profilo', 'profiloTesto', 'fase1', 'fase2', 'fase3', 'passo', 'bottone'].forEach(function (k) { $(k).textContent = p[k] || ''; });
+    $('consiglio').textContent = CONSIGLI[p.profilo] || CONSIGLI['Il Principiante'];
+    var ore = (p.risposte.match(/Ore libere a settimana: (.+)/) || [])[1];
+    if (ORE[ore]) $('tempo').textContent = ' · con ' + ORE[ore] + ' a settimana';
+    if (/^https:\/\//.test(p.link)) $('bottone').href = p.link; else $('bottone').style.display = 'none';
+    $('carica').style.display = 'none'; $('piano').style.display = '';
+  }).catch(function () { $('carica').style.display = 'none'; $('errore').style.display = ''; });
+})();
+</script>
+</body>
+</html>
