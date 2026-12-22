@@ -41,6 +41,11 @@ const req = (body, query) => ({ method: body ? 'POST' : 'GET', body, query: quer
   assert(segnato); r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r); assert.equal(r.body.file.length, 7);
   segnato = false; upgradeFallisce = true; r = res(); await require(dir + '/upgrade.js')(req({ s: 'cs_test_abcdefghijkl' }), r); assert.equal(r.body.url, 'https://checkout.stripe.com/x');
   assert(decodeURIComponent(chiamate.filter(c => c.url.endsWith('checkout/sessions')).at(-1).o.body).includes('&u={CHECKOUT_SESSION_ID}'));
+  // Ripiego da 39 €: stesso addebito con un clic, chiave e importo suoi; prodotti sconosciuti rifiutati
+  upgradeFallisce = false; r = res(); await require(dir + '/upgrade.js')(req({ s: 'cs_test_abcdefghijkl', p: 'ripiego' }), r); assert.deepEqual(r.body, { ok: true });
+  const rip = chiamate.filter(c => c.url.endsWith('/payment_intents')).at(-1).o; assert.equal(rip.headers['Idempotency-Key'], 'ripiego-cs_test_abcdefghijkl'); assert(rip.body.includes('amount=3900'));
+  r = res(); await require(dir + '/upgrade.js')(req({ s: 'cs_test_abcdefghijkl', p: 'altro' }), r); assert.equal(r.code, 400);
+  segnato = false;
   giaUpgrade = true; upgradeFallisce = false; r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r); assert.equal(r.body.file.length, 7); assert.equal(r.body.completo, true);
   r = res(); await require(dir + '/domande.js')(req({ email: 'm@x.it', lavoro: 'Sì, part-time', tempo: '1-2 ore' }), r); assert.deepEqual(r.body, { ok: true });
   assert(chiamate.at(-1).o.body.includes('KlotPlNEfr6g1XcyLkvc') && chiamate.at(-1).o.body.includes('1-2 ore'));

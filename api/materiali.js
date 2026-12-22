@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
     for (const p of a.prodotti) for (const [nome, percorso] of PRODOTTI[p].file) file.push({ nome, url: await linkFirmato(percorso) });
     res.status(200).json({
       nome: a.sess.metadata.nome || '', email: a.sess.customer_details?.email || '',
-      prodotti: a.prodotti, totaleKit: a.sess.amount_total / 100, completo: a.prodotti.includes('upgrade'), file,
+      prodotti: a.prodotti, totaleKit: a.sess.amount_total / 100, completo: a.prodotti.includes('upgrade'), ripiego: a.prodotti.includes('ripiego'), file,
     });
   } catch (e) {
     res.status(502).json({ errore: 'Materiali momentaneamente non disponibili. Scrivici su WhatsApp.' });

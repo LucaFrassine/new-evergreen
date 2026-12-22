@@ -40,6 +40,9 @@ fbq('init','1453532389593829');fbq('track','PageView');
       <li><b>Scrivi il tuo primo approccio</b> con lo script, usando parole tue. Poi leggilo ad alta voce 10 volte.</li>
       <li><b>Fai una simulazione</b> con qualcuno che fa il cliente. Registrala e riascoltala: chi ha parlato di più?</li>
     </ol>
+    <div class="card" style="margin-top:10px;border-left:4px solid var(--red)">
+      <b>Ricorda: hai 14 giorni.</b> Se entri nel percorso completo con me entro 14 giorni dall'acquisto del Kit, i 47 € te li scalo. Il modo più semplice per capire se fa per te è una chiamata con me: <a href="candidatura.html?c=benvenuto">candidati qui</a>.
+    </div>
     <div class="card" style="margin-top:10px">
       <b>Un consiglio.</b> Nei prossimi giorni ti scrivo con un esercizio alla volta. Rispondi pure alle email: le leggo io.
     </div>
@@ -84,6 +87,10 @@ fbq('init','1453532389593829');fbq('track','PageView');
       if (j.completo && window.fbq && !localStorage.getItem('eg_purchase_up_' + s)) {
         fbq('track', 'Purchase', { value: 97, currency: 'EUR', content_name: 'Kit Completo' }, { eventID: 'up-' + s });
         localStorage.setItem('eg_purchase_up_' + s, '1');
+      }
+      if (j.ripiego && window.fbq && !localStorage.getItem('eg_purchase_rip_' + s)) {
+        fbq('track', 'Purchase', { value: 39, currency: 'EUR', content_name: 'Manuale 18 Domande' }, { eventID: 'rip-' + s });
+        localStorage.setItem('eg_purchase_rip_' + s, '1');
       }
     } catch (e) {}
   }).catch(function (e) {

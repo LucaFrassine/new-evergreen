@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prima di entrare · Luca Frassine</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="funnel.css">
+<script src="funnel-config.js"></script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1453532389593829');fbq('track','PageView');
+</script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><div class="logo"><b>VENDORA</b>Luca Frassine</div><div class="help">Hai bisogno di aiuto? Scrivici su WhatsApp <a href="https://wa.me/393482596299">348 259 6299</a></div></div></div>
+<!-- Ripiego: arriva qui chi ha detto no al Kit Completo da 97 €. Solo il manuale, 39 €, con un clic sulla carta del Kit. -->
+<section class="scuro" style="padding-bottom:30px">
+  <div class="wrap" style="text-align:center">
+    <div class="eyebrow">Il tuo Kit è attivo</div>
+    <h1 style="font-size:clamp(34px,5.5vw,54px);margin:12px 0 10px">Va bene. Allora prendi <span class="red">almeno questo.</span></h1>
+    <p class="muted" style="max-width:620px;margin:0 auto">L'Analisi 1:1 non fa per te adesso, e lo capisco. Ma la parte che decide la vendita, le domande e la chiusura, non lasciarla al caso.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="card">
+      <ul class="stack">
+        <li><div><b>Manuale «18 Domande 1 Chiusura»</b><span class="d">Come si conduce una trattativa dal primo rapporto alla chiusura: le 18 domande della qualifica, nell'ordine giusto, e il punteggio per capire quando presentare e quando no.</span></div></li>
+      </ul>
+      <div class="prezzo">
+        <div class="muted" style="font-size:16px">Su Vendora il manuale è a <span class="barrato">147 €</span></div>
+        <div class="ora">39 €</div>
+        <div class="nota">Solo in questa pagina · un clic, sulla carta che hai appena usato</div>
+        <p id="errore" style="color:var(--red);font-weight:600;display:none;text-align:center"></p>
+      </div>
+      <a class="btn si" id="si" href="#">Sì, aggiungo il manuale · 39 €<small>con un clic, sulla stessa carta del Kit</small></a>
+      <a class="link-no" id="no" href="kit-benvenuto.html">No grazie, vado al mio Kit</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>I risultati dipendono dall'impegno, dall'esperienza e dalla situazione di ogni persona, e non sono garantiti. Vendere è una professione che richiede studio e pratica.</p>
+    <p><a href="https://docs.google.com/document/d/1YSi7Bkkm6seKDexQgJScU1cCEy6tEpZIyARKbVbBBV4/edit" rel="noopener">Privacy Policy</a> · <a href="https://docs.google.com/document/d/1V9-z7tf6dZW7sQOv6s7376In8VPD3TxdzeaU8ynjfuc/edit" rel="noopener">Termini e Condizioni</a></p>
+    <p>© 2026 Luca Frassine. Questo sito non fa parte di Meta e non è da essa approvato o sponsorizzato.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var s = new URLSearchParams(location.search).get('s') || '';
+  var benvenuto = 'kit-benvenuto.html?s=' + encodeURIComponent(s);
+  document.getElementById('no').href = benvenuto;
+  document.getElementById('si').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    var btn = this, err = document.getElementById('errore');
+    if (btn.dataset.inCorso) return; btn.dataset.inCorso = '1'; btn.style.opacity = .7;
+    fetch('/api/upgrade', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ s: s, p: 'ripiego' }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.ok) location.href = benvenuto; // il Purchase dei 39 € parte dalla pagina di benvenuto
+        else if (j.url) location.href = j.url;
+        else throw new Error(j.errore);
+      })
+      .catch(function (e) { err.textContent = (e && e.message) || 'Qualcosa è andato storto.'; err.style.display = 'block'; delete btn.dataset.inCorso; btn.style.opacity = 1; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -12,7 +12,12 @@ const PRODOTTI = {
              file: [['Manuale «18 Domande 1 Chiusura»', '1787748882951_1779444891765_18_Domande_1_Chiusura_.pdf'],
                     ['Workbook 18 Domande (Excel)', '1787748787986_1779444828847_18_Domande_1_Chiusura_WORKBOOK.xlsx'],
                     ['Script della Qualifica', '1788764418196_Script_Qualifica_Vendora.pdf']] },
+  // ripiego: offerto a chi dice no ai 97 €
+  ripiego: { nome: 'Manuale «18 Domande 1 Chiusura»', centesimi: 3900,
+             file: [['Manuale «18 Domande 1 Chiusura»', '1787748882951_1779444891765_18_Domande_1_Chiusura_.pdf']] },
 };
+// Prodotti comprati dopo il Kit con un clic, ognuno con un pagamento a parte collegato alla sessione del Kit.
+const EXTRA = ['upgrade', 'ripiego'];
 
 // Stripe accetta i parametri come form: {a:{b:1}} → a[b]=1
 function form(obj, prefisso, out = []) {
@@ -40,25 +45,32 @@ async function stripe(metodo, percorso, dati, idempotenza) {
 
 const SESSIONE_VALIDA = /^cs_(test|live)_[A-Za-z0-9]{10,}$/;
 
-// Segna l'upgrade pagato sul pagamento del Kit: lo si legge subito, senza aspettare la ricerca di Stripe.
-const segnaUpgrade = (pi, idUpgrade) => stripe('POST', `payment_intents/${pi}`, { metadata: { upgrade: idUpgrade } });
+// Segna l'aggiunta pagata sul pagamento del Kit: la si legge subito, senza aspettare la ricerca di Stripe.
+const segnaExtra = (pi, prodotto, id) => stripe('POST', `payment_intents/${pi}`, { metadata: { [prodotto]: id } });
 
-// Sessione di checkout pagata, con i prodotti comprati (kit, bump e, se c'è, l'upgrade pagato dopo).
-// u: sessione del pagamento dell'upgrade quando la banca ha chiesto la conferma (3D Secure).
+// Sessione di checkout pagata, con i prodotti comprati (kit, bump e le aggiunte pagate dopo: upgrade, ripiego).
+// u: sessione del pagamento di un'aggiunta quando la banca ha chiesto la conferma (3D Secure).
 async function acquisto(s, u) {
   if (!SESSIONE_VALIDA.test(s || '')) return null;
   const sess = await stripe('GET', `checkout/sessions/${s}`, { expand: ['payment_intent'] });
   if (sess.payment_status !== 'paid' || sess.metadata?.funnel !== 'gennaio') return null;
   const prodotti = (sess.metadata.prodotti || 'kit').split(',');
-  let up = !!sess.payment_intent?.metadata?.upgrade;
-  if (!up && SESSIONE_VALIDA.test(u || '')) {
+  const segnati = sess.payment_intent?.metadata || {};
+  const preso = new Set(EXTRA.filter((p) => segnati[p]));
+  if (SESSIONE_VALIDA.test(u || '')) {
     const su = await stripe('GET', `checkout/sessions/${u}`, { expand: ['payment_intent'] });
-    up = su.payment_status === 'paid' && su.payment_intent?.metadata?.sessione === s;
-    if (up) await segnaUpgrade(sess.payment_intent.id, su.payment_intent.id);
+    const m = su.payment_intent?.metadata || {};
+    if (su.payment_status === 'paid' && m.sessione === s && EXTRA.includes(m.prodotto) && !preso.has(m.prodotto)) {
+      preso.add(m.prodotto);
+      await segnaExtra(sess.payment_intent.id, m.prodotto, su.payment_intent.id);
+    }
   }
   // la ricerca di Stripe si aggiorna con circa un minuto di ritardo: resta come ultima verifica
-  if (!up) up = (await stripe('GET', 'payment_intents/search', { query: `metadata['sessione']:'${s}' AND status:'succeeded'` })).data.length > 0;
-  if (up) prodotti.push('upgrade');
+  if (preso.size < EXTRA.length) {
+    const trovati = (await stripe('GET', 'payment_intents/search', { query: `metadata['sessione']:'${s}' AND status:'succeeded'` })).data;
+    for (const pi of trovati) preso.add(pi.metadata?.prodotto || 'upgrade'); // i primi upgrade non avevano «prodotto»
+  }
+  for (const p of EXTRA) if (preso.has(p)) prodotti.push(p);
   return { sess, prodotti };
 }
 
@@ -91,7 +103,7 @@ async function trovaContatto(email) {
 }
 
 // Tag dell'acquisto sulla scheda GHL (la crea se chi compra non c'è). In Automato i workflow partono da questi tag.
-const TAG = { kit: 'kit-gennaio', bump: 'kit-bump', upgrade: 'kit-completo' };
+const TAG = { kit: 'kit-gennaio', bump: 'kit-bump', upgrade: 'kit-completo', ripiego: 'kit-18domande' };
 // Prima il link personale ai materiali (campo «Link Kit gennaio»), poi i tag: così l'email del workflow trova già il link.
 const CAMPO_LINK = 'AaaNR35rNejNdRUCpqqZ';
 async function taggaAcquisto(a, base) {
@@ -129,8 +141,10 @@ async function acquistoAMeta(a, req) {
   // event_id uguale a quello del pixel nel browser: se arrivano tutti e due, Meta ne conta uno
   if (!fatti.capi_kit) eventi.push(['capi_kit', { event_name: 'Purchase', event_id: 'kit-' + a.sess.id, event_time: a.sess.created,
     event_source_url: base + '/upgrade.html', custom_data: { value: a.sess.amount_total / 100, currency: 'EUR' } }]);
-  if (a.prodotti.includes('upgrade') && !fatti.capi_up) eventi.push(['capi_up', { event_name: 'Purchase', event_id: 'up-' + a.sess.id,
-    event_time: Math.floor(Date.now() / 1000), event_source_url: base + '/kit-benvenuto.html', custom_data: { value: PRODOTTI.upgrade.centesimi / 100, currency: 'EUR' } }]);
+  for (const [p, segno, id] of [['upgrade', 'capi_up', 'up-'], ['ripiego', 'capi_rip', 'rip-']]) {
+    if (a.prodotti.includes(p) && !fatti[segno]) eventi.push([segno, { event_name: 'Purchase', event_id: id + a.sess.id,
+      event_time: Math.floor(Date.now() / 1000), event_source_url: base + '/kit-benvenuto.html', custom_data: { value: PRODOTTI[p].centesimi / 100, currency: 'EUR' } }]);
+  }
   if (!eventi.length) return;
   const data = eventi.map(([, e]) => ({ ...e, action_source: 'website', user_data: utente }));
   const r = await fetch(`https://graph.facebook.com/v21.0/${process.env.META_PIXEL_ID || '1453532389593829'}/events?access_token=${encodeURIComponent(token)}`, {
@@ -142,4 +156,4 @@ async function acquistoAMeta(a, req) {
 
 const origine = (req) => `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
 
-module.exports = { acquistoAMeta, PRODOTTI, stripe, acquisto, segnaUpgrade, ghl, trovaContatto, taggaAcquisto, linkFirmato, origine, SESSIONE_VALIDA };
+module.exports = { acquistoAMeta, PRODOTTI, EXTRA, stripe, acquisto, segnaExtra, ghl, trovaContatto, taggaAcquisto, linkFirmato, origine, SESSIONE_VALIDA };
