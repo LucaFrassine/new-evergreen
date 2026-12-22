@@ -94,14 +94,14 @@
   <div class="schermo" data-s="pronto">
     <div class="eyebrow">Test completato</div>
     <h1 class="dom"><span id="pNome"></span>, il tuo piano è pronto.</h1>
-    <p class="perche">Te lo mando su WhatsApp.</p>
-    <!-- Mercato italiano: WhatsApp per primo, email facoltativa (agenti Hormozi e Cardone, contesto italiano) -->
+    <p class="perche">Te lo mando su WhatsApp e per email.</p>
+    <!-- WhatsApp per primo (mercato italiano), email obbligatoria per la sequenza di 60 giorni (Luca, Kennedy) -->
     <form id="fWa">
       <label for="wa"><b>Il tuo WhatsApp</b></label>
       <input class="campo" id="wa" type="tel" autocomplete="tel" placeholder="Es. 333 123 4567" required>
       <div class="errore" id="eWa">Scrivi un numero di cellulare valido.</div>
-      <label for="mail"><b>La tua email</b> <span class="muted">(facoltativa, per avere una copia)</span></label>
-      <input class="campo" id="mail" type="email" autocomplete="email" placeholder="nome@esempio.it">
+      <label for="mail"><b>La tua email</b> <span class="muted">(ti mando lì anche il piano scritto)</span></label>
+      <input class="campo" id="mail" type="email" autocomplete="email" placeholder="nome@esempio.it" required>
       <button class="btn" type="submit">Mostrami il mio piano →</button>
       <p class="nota" style="margin-top:12px">Ti scrive Luca in persona dal 348 259 6299, non un call center.</p>
     </form>
