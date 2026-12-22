@@ -45,10 +45,10 @@
   <div class="schermo on" data-s="ingresso">
     <div class="eyebrow">Test gratuito · 2 minuti</div>
     <h1 style="font-size:clamp(32px,6vw,48px);margin:10px 0 12px">Scopri <span class="red">l'unica cosa che ti blocca</span> dal crearti una seconda entrata accanto al tuo lavoro.</h1>
-    <p class="muted">9 domande sulla tua situazione: lavoro, ore libere, esperienza. Alla fine ricevi <b>Il Piano Seconda Entrata: 90 giorni</b>, costruito sulle tue risposte.</p>
+    <p class="muted">9 domande sulla tua situazione: lavoro, ore libere, esperienza. Alla fine ricevi <b>il tuo Piano Seconda Entrata</b>: cosa fare nei primi 90 giorni, quante ore richiede e da dove cominciare questa settimana. Utile anche se decidi di fare da solo.</p>
     <div class="passi">
       <div><b class="n">1</b><span><b>Il tuo blocco n. 1</b><br><span class="muted">Subito, alla fine del test</span></span></div>
-      <div><b class="n">2</b><span><b>Il tuo piano di 90 giorni</b><br><span class="muted">Su WhatsApp e per email</span></span></div>
+      <div><b class="n">2</b><span><b>Il tuo piano di 90 giorni</b><br><span class="muted">Su WhatsApp</span></span></div>
       <div><b class="n">3</b><span><b>Una chiamata con Luca</b><br><span class="muted">Se il tuo profilo è adatto</span></span></div>
     </div>
     <form id="fNome">
@@ -57,6 +57,17 @@
       <button class="btn" type="submit">Inizia il test →</button>
       <p class="nota">Gratis · Nessuna carta · Le tue risposte restano private</p>
     </form>
+    <div class="esito" style="margin-top:26px;font-size:16px">
+      <p><b>Chi ti scrive:</b> Luca Frassine, formo venditori da remoto. Non porta a porta, non call center: si vende per aziende al telefono e in videochiamata, da casa.</p>
+      <p style="margin-bottom:6px"><b>L'hanno fatto prima di te:</b></p>
+      <ul class="check" style="font-size:15px">
+        <li>Manuel Pierobon, 45 anni, Belluno · dipendente su turni, due bambini</li>
+        <li>Mauro Merchiori, 59 anni, Monza Brianza · ex dirigente commerciale</li>
+        <li>Daniele Ceccotti, 55 anni · piccolo imprenditore</li>
+      </ul>
+      <p><a href="https://youtu.be/MEFPuR38Dkc" target="_blank" rel="noopener"><b>Guarda la testimonianza di Manuel →</b></a></p>
+      <p style="margin:0"><b>Cosa non ti prometto:</b> cifre, guadagni facili, «lascia il lavoro». Ti dico cosa serve e quanto tempo richiede.</p>
+    </div>
   </div>
 
   <!-- Domande: generate da DOMANDE qui sotto -->
@@ -83,18 +94,16 @@
   <div class="schermo" data-s="pronto">
     <div class="eyebrow">Test completato</div>
     <h1 class="dom"><span id="pNome"></span>, il tuo piano è pronto.</h1>
-    <p class="perche">Dove te lo mando?</p>
-    <!-- Prima l'email (passo più facile: chi si ferma qui resta nelle email), poi WhatsApp. Come Hormozi e Cardone. -->
-    <form id="fMail">
-      <label for="mail"><b>La tua email</b> <span class="muted">(il piano arriva qui)</span></label>
-      <input class="campo" id="mail" type="email" autocomplete="email" placeholder="nome@esempio.it" required>
-      <button class="btn" type="submit">Continua →</button>
-    </form>
-    <form id="fWa" style="display:none">
-      <label for="wa"><b>Il tuo WhatsApp</b> <span class="muted">(ti mando anche lì il piano e, se il tuo profilo è adatto, Luca ti chiama per guardarlo insieme)</span></label>
+    <p class="perche">Te lo mando su WhatsApp.</p>
+    <!-- Mercato italiano: WhatsApp per primo, email facoltativa (agenti Hormozi e Cardone, contesto italiano) -->
+    <form id="fWa">
+      <label for="wa"><b>Il tuo WhatsApp</b></label>
       <input class="campo" id="wa" type="tel" autocomplete="tel" placeholder="Es. 333 123 4567" required>
       <div class="errore" id="eWa">Scrivi un numero di cellulare valido.</div>
+      <label for="mail"><b>La tua email</b> <span class="muted">(facoltativa, per avere una copia)</span></label>
+      <input class="campo" id="mail" type="email" autocomplete="email" placeholder="nome@esempio.it">
       <button class="btn" type="submit">Mostrami il mio piano →</button>
+      <p class="nota" style="margin-top:12px">Ti scrive Luca in persona dal 348 259 6299, non un call center.</p>
     </form>
     <p class="nota">Lasciando i dati accetti di essere contattato da Luca Frassine su WhatsApp, per telefono e per email. Puoi disiscriverti quando vuoi.</p>
   </div>
@@ -107,15 +116,15 @@
     <div class="esito" style="border-color:var(--red)"><div class="eyebrow" style="font-size:12px">Il tuo blocco n. 1</div><p id="rBlocco" style="margin:6px 0 0;font-size:19px"></p></div>
     <div class="esito"><div class="eyebrow" style="font-size:12px">Il tuo profilo</div><h2 id="rProfilo"></h2><p id="rProfiloTxt" style="margin:0"></p></div>
     <div class="esito"><div class="eyebrow" style="font-size:12px">Il Piano Seconda Entrata: 90 giorni</div>
+      <div class="fase" style="border-color:var(--ok)"><b>Da fare questa settimana</b>Scegli 3 aziende della tua zona che vendono a distanza (assicurazioni, energia, software, formazione) e guarda se cercano commerciali da remoto. Nella fase 2 ti serviranno.</div>
       <div class="fase"><b>Giorni 1-30 · Le basi</b><span id="rF1"></span></div>
       <div class="fase"><b>Giorni 31-60 · Le prime chiamate</b><span id="rF2"></span></div>
-      <div class="fase"><b>Giorni 61-90 · Il primo incarico</b><span id="rF3"></span></div>
+      <div class="fase"><b>Giorni 61-90 · Proporti a un'azienda</b><span id="rF3"></span></div>
     </div>
     <p class="muted">Sono Luca Frassine e formo venditori da remoto. Il piano che hai qui è il primo passo che faccio fare a tutti.</p>
     <div id="rAdatto" style="display:none">
-      <div class="esito" style="border-color:var(--red);font-size:19px"><span class="nomeQui"></span>, il tuo profilo è adatto. <b>Ti chiamo io, Luca, entro 5 minuti dal 348 259 6299.</b> Salvalo adesso: se non lo conosci, non rispondi. Guardiamo insieme il tuo blocco n. 1 e la fase 1 del piano, e ti dico se il percorso fa per te. Se non fa per te, te lo dico.</div>
-      <a class="btn" href="tel:+393482596299">Salva il numero di Luca<small>348 259 6299</small></a>
-      <a class="link-no" data-link="calendarioCall" href="#" target="_blank" rel="noopener">Non puoi rispondere adesso? Scegli tu l'orario.</a>
+      <div class="esito" style="border-color:var(--red);font-size:19px"><span class="nomeQui"></span>, il tuo profilo è adatto. <b>Ti scrivo io, Luca, su WhatsApp dal 348 259 6299</b> con un vocale: salvalo, così vedi il messaggio. Se vuoi, ci sentiamo 20 minuti: guardiamo il tuo blocco n. 1 e la fase 1, e ti dico onestamente se il percorso fa per te. Se non fa per te, te lo dico.</div>
+      <a class="btn" data-link="calendarioCall" href="#" target="_blank" rel="noopener">Scegli tu l'orario della chiamata<small>Con Luca · gratuita</small></a>
     </div>
     <div id="rKit" style="display:none">
       <div class="esito"><span class="nomeQui"></span>, il primo passo del tuo piano è il <b>Kit Seconda Entrata</b>: il manuale «Da Zero a Venditore» e lo script per la prima telefonata. Prendilo adesso e inizia dalla fase 1. Su WhatsApp ti scrivo io, Luca, dal 348 259 6299: salvalo, così vedi il messaggio.</div>
@@ -150,8 +159,8 @@
       ['Le spese aumentano e lo stipendio no', 'Voglio più sicurezza per la mia famiglia', 'Il mio lavoro non mi basta più', 'Voglio costruire qualcosa di mio'], true],
     ['quando', '{n}, se il piano ti convince, quando partiresti?', '',
       ['Subito', 'Entro un mese', 'Più avanti', 'Di solito rimando']],
-    ['budget', 'Ultima, {n}: se trovi la strada giusta, quanto metteresti per partire con qualcuno che ti segue?', 'Così ti propongo la strada adatta a te, anche gratuita.',
-      ['Per ora niente, parto da solo', 'Fino a 100 €', 'Da 100 a 500 €', 'Da 500 a 1.500 €', 'Oltre 1.500 €']]
+    ['partenza', 'Ultima, {n}: come preferisci partire?', 'Non c\'è una risposta giusta: ti mando la strada adatta a te.',
+      ['Da solo, con il piano gratuito', 'Da solo, con materiale pratico da seguire', 'Con qualcuno che mi segue passo passo, anche se richiede un investimento', 'Con qualcuno che mi segue, ma prima devo parlarne in famiglia']]
   ];
   var TOT = DOMANDE.filter(function (d) { return d !== 'testim'; }).length;
   var r = {}, nome = '', i = 0, storia = [];
@@ -189,9 +198,8 @@
     e.preventDefault();
     var n = $('wa').value.replace(/[^\d+]/g, '');
     if (!/^(\+?39)?3\d{8,9}$/.test(n)) { $('eWa').style.display = 'block'; return; }
-    $('eWa').style.display = 'none'; r.whatsapp = n; risultato();
+    $('eWa').style.display = 'none'; r.whatsapp = n; r.email = $('mail').value.trim(); risultato();
   };
-  $('fMail').onsubmit = function (e) { e.preventDefault(); r.email = $('mail').value.trim(); $('fMail').style.display = 'none'; $('fWa').style.display = ''; $('wa').focus(); };
 
   // Profilo, blocco e piano dalle risposte (regole semplici: il piano scritto dall'AI è il passo dopo la prova)
   function risultato () {
@@ -226,13 +234,13 @@
     $('rF3').textContent = {
       'Un\'entrata stabile accanto allo stipendio': 'Scegliere un\'azienda che lavori con te accanto al tuo orario, e proporti.',
       'Arrivare a cambiare lavoro': 'Scegliere l\'azienda giusta e prepararti a farne un lavoro vero.',
-      'Qualche centinaio di euro in più al mese': 'Proporti per un primo incarico piccolo, da gestire la sera.'
+      'Qualche centinaio di euro in più al mese': 'Proporti a un\'azienda per una collaborazione piccola, da gestire la sera.'
     }[r.obiettivo] || 'Scegliere l\'azienda giusta per te e proporti come venditore da remoto.';
-    // Tre uscite: chiamata se parte presto, ha almeno 5 ore e mette almeno 500 € (Hormozi);
-    // Kit e WhatsApp di Luca se il budget è piccolo (Cardone: nessuno resta senza un passo); piano gratis se «niente».
+    // Tre uscite: chiamata se parte presto, ha almeno 5 ore e vuole qualcuno che lo segua (anche se ne deve parlare in famiglia);
+    // Kit e WhatsApp di Luca agli altri (nessuno resta senza un passo); piano gratis a chi vuole partire da solo e gratis.
     var presto = (r.quando === 'Subito' || r.quando === 'Entro un mese') && r.ore !== 'Meno di 5';
-    var esito = r.budget === 'Per ora niente, parto da solo' ? 'gratis'
-      : (presto && (r.budget === 'Da 500 a 1.500 €' || r.budget === 'Oltre 1.500 €')) ? 'chiamata' : 'kit';
+    var seguito = /^Con qualcuno/.test(r.partenza);
+    var esito = r.partenza === 'Da solo, con il piano gratuito' ? 'gratis' : (presto && seguito) ? 'chiamata' : 'kit';
     document.querySelectorAll('.nomeQui').forEach(function (x) { x.textContent = nome; });
     $('rAdatto').style.display = esito === 'chiamata' ? '' : 'none';
     $('rKit').style.display = esito === 'kit' ? '' : 'none';
