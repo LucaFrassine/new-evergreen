@@ -13,7 +13,7 @@ const CAMPI = {
 const PASSI = {
   chiamata: ['Il tuo profilo è adatto per guardare il piano insieme. Ti scrivo io su WhatsApp dal 348 259 6299: salvalo, così vedi il messaggio. Se preferisci, scegli tu l\'orario: sono 20 minuti, guardiamo il tuo blocco n. 1 e la fase 1, e ti dico onestamente se il percorso fa per te.',
     'https://go.automatoai.it/widget/booking/jKxXkAFXjEx4s6r3wTm2', 'Scegli l\'orario della chiamata'],
-  kit: ['Il primo passo del tuo piano è il Kit Seconda Entrata: il manuale «Da Zero a Venditore» e lo script per la prima telefonata. Richiede un investimento di 47 €, pagamento unico, e lo usi già nella fase 1.',
+  kit: ['Per allenarti nella fase 1 c\'è il Kit Seconda Entrata: il manuale «Da Zero a Venditore» e lo script completo per la prima telefonata. Richiede un investimento di 47 €, pagamento unico.',
     'https://evergreen.lucafrassine.com/checkout.html', 'Prendi il Kit · 47 €'],
   gratis: ['Comincia dalla fase 1 questa settimana: il piano basta per partire. Quando vorrai una guida, la strada c\'è. Intanto guarda la storia di Manuel, dipendente su turni con due bambini.',
     'https://youtu.be/MEFPuR38Dkc', 'Guarda cosa dice Manuel'],

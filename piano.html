@@ -41,6 +41,7 @@ fbq('track','PageView');
   <div class="eyebrow">Il tuo Piano Seconda Entrata</div>
   <h1 class="dom"><span class="nome"></span>, ecco i tuoi 90 giorni.</h1>
   <p class="muted">Costruito sulle risposte che hai dato al test. Questo link è solo tuo: tienilo, ti serve per tutti i 90 giorni.</p>
+  <p id="parole" class="frase" style="display:none"></p>
 
   <div class="esito" style="border-color:var(--red)"><div class="eyebrow" style="font-size:12px">Il tuo blocco n. 1</div><p id="blocco" style="margin:6px 0 0;font-size:18px"></p></div>
   <div class="esito"><div class="eyebrow" style="font-size:12px">Il tuo profilo</div><h2 id="profilo"></h2><p id="profiloTesto" style="margin:0"></p></div>
@@ -75,7 +76,7 @@ fbq('track','PageView');
       </ul></div>
     <div class="fase"><b>Giorni 31-60 · Le prime chiamate</b><span id="fase2"></span>
       <ul class="sett">
-        <li><b>Settimane 5-6 · Tre clienti finti.</b> Il frettoloso, che vuole chiudere subito; il chiacchierone, che parla di tutto tranne di quello che ti serve; il dubbioso, che alla fine dice «ci devo pensare».</li>
+        <li><b>Settimane 5-6 · Tre clienti finti.</b> Il frettoloso, che vuole chiudere subito; il chiacchierone, che parla di tutto tranne di quello che ti serve; il dubbioso, che alla fine dice «ci devo pensare». Qui quasi tutti si fermano: il piano ti dà l'allenamento, ma come rispondere a ciascuno si impara solo con qualcuno che ti ascolta e ti corregge.</li>
         <li><b>Settimana 7 · La regola 70/30.</b> Registra una prova e conta chi ha parlato di più. Il cliente deve parlare per il 70% del tempo: le domande lavorano per te.</li>
         <li><b>Settimana 8 · Telefonate vere, senza rischi.</b> Chiama le aziende della tua lista e chiedi come lavorano con i venditori da remoto. È un allenamento vero, e ti serve per la fase 3.</li>
       </ul></div>
@@ -86,6 +87,11 @@ fbq('track','PageView');
         <li><b>Settimana 12 · Il punto.</b> Rileggi questi 90 giorni: cosa ti è riuscito e dove ti sei fermato. Lì c'è il tuo prossimo passo.</li>
       </ul></div>
   </div>
+
+  <div class="esito" style="font-size:16px"><div class="eyebrow" style="font-size:12px">Chi ha seguito questa strada</div><p style="margin:6px 0 0">Persone vere, con nome e cognome. Le loro storie sono su YouTube:<br>
+    <a href="https://youtu.be/MEFPuR38Dkc" target="_blank" rel="noopener">Manuel Pierobon</a>, 45 anni, dipendente su turni ·
+    <a href="https://youtu.be/mLvceQ0DszA" target="_blank" rel="noopener">Mauro Merchiori</a>, 59 anni, ex dirigente commerciale ·
+    <a href="https://youtu.be/mqNGUvzMru8" target="_blank" rel="noopener">Daniele Ceccotti</a>, 55 anni, piccolo imprenditore</p></div>
 
   <div class="esito" style="border-color:var(--red)">
     <div class="eyebrow" style="font-size:12px">Il tuo prossimo passo</div>
@@ -118,6 +124,8 @@ fbq('track','PageView');
     $('consiglio').textContent = CONSIGLI[p.profilo] || CONSIGLI['Il Principiante'];
     var ore = (p.risposte.match(/Ore libere a settimana: (.+)/) || [])[1];
     if (ORE[ore]) $('tempo').textContent = ' · con ' + ORE[ore] + ' a settimana';
+    var parole = (p.risposte.match(/Con parole sue: (.+)/) || p.risposte.match(/Perché adesso: (.+)/) || [])[1];
+    if (parole) { $('parole').textContent = 'Hai scritto: «' + parole + '». Il piano parte da lì.'; $('parole').style.display = ''; }
     if (/^https:\/\//.test(p.link)) $('bottone').href = p.link; else $('bottone').style.display = 'none';
     $('carica').style.display = 'none'; $('piano').style.display = '';
   }).catch(function () { $('carica').style.display = 'none'; $('errore').style.display = ''; });
