@@ -5,14 +5,15 @@ const PRODOTTI = {
   kit:     { nome: 'Kit Seconda Entrata', centesimi: 4700,
              file: [['Manuale «Da Zero a Venditore»', '1787748979099_1782483246316_Manuale_Formativo_Vendita_LucaFrassine.pdf'],
                     ['Script del Primo Approccio', '1788764417494_Script_Primo_Approccio_Vendora.pdf']] },
-  bump:    { nome: 'Script delle chiamate (a freddo e calda)', centesimi: 2700,
-             file: [['Script della Chiamata a Freddo', '1788764414479_Script_Chiamata_Fredda_Vendora.pdf'],
+  bump:    { nome: 'Dove trovare le aziende + messaggi pronti', centesimi: 2700,
+             file: [['Dove trovare le aziende + messaggi pronti', '1798021568000_Dove_trovare_le_aziende_messaggi_pronti.pdf'],
+                    ['Script della Chiamata a Freddo', '1788764414479_Script_Chiamata_Fredda_Vendora.pdf'],
                     ['Script della Chiamata Calda', '1788764416896_Script_Chiamata_Calda_Vendora.pdf']] },
-  upgrade: { nome: 'Kit Completo (con Analisi 1:1)', centesimi: 9700,
+  upgrade: { nome: 'Analisi 1:1 con Luca (+ Kit Completo)', centesimi: 14700,
              file: [['Manuale «18 Domande 1 Chiusura»', '1787748882951_1779444891765_18_Domande_1_Chiusura_.pdf'],
                     ['Workbook 18 Domande (Excel)', '1787748787986_1779444828847_18_Domande_1_Chiusura_WORKBOOK.xlsx'],
                     ['Script della Qualifica', '1788764418196_Script_Qualifica_Vendora.pdf']] },
-  // ripiego: offerto a chi dice no ai 97 €
+  // ripiego: offerto a chi dice no all'Analisi da 147 €
   ripiego: { nome: 'Manuale «18 Domande 1 Chiusura»', centesimi: 3900,
              file: [['Manuale «18 Domande 1 Chiusura»', '1787748882951_1779444891765_18_Domande_1_Chiusura_.pdf']] },
 };

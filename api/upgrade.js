@@ -1,4 +1,4 @@
-// Aggiunta con un clic dopo il Kit: upgrade (97 €) o ripiego (39 €), addebitati sulla carta salvata nel pagamento del Kit.
+// Aggiunta con un clic dopo il Kit: upgrade (Analisi 1:1, 147 €) o ripiego (39 €), addebitati sulla carta salvata nel pagamento del Kit.
 // Se la banca chiede una conferma (3D Secure), apre un pagamento Stripe solo per l'aggiunta.
 const { PRODOTTI, EXTRA, stripe, acquisto, segnaExtra, origine } = require('./_lib');
 
@@ -10,7 +10,7 @@ module.exports = async (req, res) => {
   let a;
   try { a = await acquisto(s); } catch (e) { a = null; }
   if (!a) return res.status(400).json({ errore: 'Acquisto del Kit non trovato.' });
-  // il Kit Completo contiene già il manuale del ripiego
+  // l'Analisi 1:1 contiene già il manuale del ripiego
   if (a.prodotti.includes(p) || a.prodotti.includes('upgrade')) return res.status(200).json({ ok: true });
   const pi = a.sess.payment_intent;
   const base = origine(req);

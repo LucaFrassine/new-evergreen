@@ -82,10 +82,10 @@ fbq('init','1453532389593829');fbq('track','PageView');
       var cal = document.querySelector('[data-link="calendarioAnalisi"]');
       if (cal && q.toString()) cal.href = window.FUNNEL.calendarioAnalisi + '?' + q.toString();
     }
-    // Purchase dell'upgrade (97 €) una volta sola per acquisto, anche dopo la conferma 3D Secure
+    // Purchase dell'upgrade (Analisi 1:1, 147 €) una volta sola per acquisto, anche dopo la conferma 3D Secure
     try {
       if (j.completo && window.fbq && !localStorage.getItem('eg_purchase_up_' + s)) {
-        fbq('track', 'Purchase', { value: 97, currency: 'EUR', content_name: 'Kit Completo' }, { eventID: 'up-' + s });
+        fbq('track', 'Purchase', { value: 147, currency: 'EUR', content_name: 'Analisi 1:1' }, { eventID: 'up-' + s });
         localStorage.setItem('eg_purchase_up_' + s, '1');
       }
       if (j.ripiego && window.fbq && !localStorage.getItem('eg_purchase_rip_' + s)) {

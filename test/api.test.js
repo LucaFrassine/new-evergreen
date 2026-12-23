@@ -31,14 +31,14 @@ const req = (body, query) => ({ method: body ? 'POST' : 'GET', body, query: quer
   assert.equal(r.code, 200); const corpo = decodeURIComponent(chiamate.at(-1).o.body);
   assert(corpo.includes('line_items[1][price_data][unit_amount]=2700') && corpo.includes('setup_future_usage]=off_session') && corpo.includes('upgrade.html?s={CHECKOUT_SESSION_ID}'));
   r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r);
-  assert.equal(r.code, 200); assert.equal(r.body.file.length, 4);
+  assert.equal(r.code, 200); assert.equal(r.body.file.length, 5);
   assert.deepEqual(JSON.parse(chiamate.find(c => c.url.endsWith('/contacts/c1/tags')).o.body).tags, ['kit-gennaio', 'kit-bump']);
   const iLink = chiamate.findIndex(c => c.url.endsWith('/contacts/c1') && c.o.body.includes('kit-benvenuto.html?s=cs_test_abcdefghijkl'));
   assert(iLink >= 0 && iLink < chiamate.findIndex(c => c.url.endsWith('/contacts/c1/tags'))); assert.equal(r.body.completo, false); assert.equal(r.body.totaleKit, 74);
   r = res(); await require(dir + '/materiali.js')(req(null, { s: "cs_test_x' OR" }), r); assert.equal(r.code, 404);
   r = res(); await require(dir + '/upgrade.js')(req({ s: 'cs_test_abcdefghijkl' }), r); assert.deepEqual(r.body, { ok: true });
   assert.equal(chiamate.filter(c => c.url.endsWith('/payment_intents')).at(-1).o.headers['Idempotency-Key'], 'upgrade-cs_test_abcdefghijkl');
-  assert(segnato); r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r); assert.equal(r.body.file.length, 7);
+  assert(segnato); r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r); assert.equal(r.body.file.length, 8);
   segnato = false; upgradeFallisce = true; r = res(); await require(dir + '/upgrade.js')(req({ s: 'cs_test_abcdefghijkl' }), r); assert.equal(r.body.url, 'https://checkout.stripe.com/x');
   assert(decodeURIComponent(chiamate.filter(c => c.url.endsWith('checkout/sessions')).at(-1).o.body).includes('&u={CHECKOUT_SESSION_ID}'));
   // Ripiego da 39 €: stesso addebito con un clic, chiave e importo suoi; prodotti sconosciuti rifiutati
@@ -46,20 +46,20 @@ const req = (body, query) => ({ method: body ? 'POST' : 'GET', body, query: quer
   const rip = chiamate.filter(c => c.url.endsWith('/payment_intents')).at(-1).o; assert.equal(rip.headers['Idempotency-Key'], 'ripiego-cs_test_abcdefghijkl'); assert(rip.body.includes('amount=3900'));
   r = res(); await require(dir + '/upgrade.js')(req({ s: 'cs_test_abcdefghijkl', p: 'altro' }), r); assert.equal(r.code, 400);
   segnato = false;
-  giaUpgrade = true; upgradeFallisce = false; r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r); assert.equal(r.body.file.length, 7); assert.equal(r.body.completo, true);
+  giaUpgrade = true; upgradeFallisce = false; r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r); assert.equal(r.body.file.length, 8); assert.equal(r.body.completo, true);
   r = res(); await require(dir + '/domande.js')(req({ email: 'm@x.it', lavoro: 'Sì, part-time', tempo: '1-2 ore' }), r); assert.deepEqual(r.body, { ok: true });
   assert(chiamate.at(-1).o.body.includes('KlotPlNEfr6g1XcyLkvc') && chiamate.at(-1).o.body.includes('1-2 ore'));
   r = res(); await require(dir + '/domande.js')(req({ email: 'm@x.it', lavoro: '<script>', tempo: '1-2 ore' }), r); assert.equal(r.code, 400);
   r = res(); await require(dir + '/domande.js')(req({ email: 'nuovo@x.it', lavoro: 'Sì, part-time', tempo: '1-2 ore' }), r); assert.equal(r.code, 404);
-  // Purchase a Meta dal server: spento senza chiave, poi due eventi (Kit 74 € e upgrade 97 €) con gli stessi event_id del pixel
+  // Purchase a Meta dal server: spento senza chiave, poi due eventi (Kit 74 € e upgrade 147 €) con gli stessi event_id del pixel
   assert(!chiamate.some(c => c.url.startsWith('https://graph.facebook.com/')));
   process.env.META_CAPI_TOKEN = 'tok'; r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r);
   assert(!chiamate.some(c => c.url.startsWith('https://graph.facebook.com/'))); // pagamento di prova senza codice test: niente
   process.env.META_TEST_EVENT_CODE = 'TEST1'; r = res(); await require(dir + '/materiali.js')(req(null, { s: 'cs_test_abcdefghijkl' }), r);
-  assert.equal(r.body.file.length, 7);
+  assert.equal(r.body.file.length, 8);
   const meta = JSON.parse(chiamate.find(c => c.url.startsWith('https://graph.facebook.com/v21.0/1453532389593829/events')).o.body);
   assert.equal(meta.test_event_code, 'TEST1');
-  assert.deepEqual(meta.data.map(e => [e.event_name, e.event_id, e.custom_data.value]), [['Purchase', 'kit-cs_test_abcdefghijkl', 74], ['Purchase', 'up-cs_test_abcdefghijkl', 97]]);
+  assert.deepEqual(meta.data.map(e => [e.event_name, e.event_id, e.custom_data.value]), [['Purchase', 'kit-cs_test_abcdefghijkl', 74], ['Purchase', 'up-cs_test_abcdefghijkl', 147]]);
   assert.equal(meta.data[0].user_data.em[0], require('crypto').createHash('sha256').update('m@x.it').digest('hex'));
   assert(chiamate.some(c => c.url.endsWith('/payment_intents/pi_1') && decodeURIComponent(c.o.body).includes('metadata[capi_kit]=1') && decodeURIComponent(c.o.body).includes('metadata[capi_up]=1')));
   // Candidatura: l'esito lo decide il server
